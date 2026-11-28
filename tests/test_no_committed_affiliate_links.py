@@ -19,13 +19,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Pre-existing exposure: the real link has been in this public page since
-# commit e341d28 (~2026-08), before the never-commit rule was enforced.
-# The id is already public in git history; removing the line does not
-# un-expose it. Rotation is a founder action.
-LEGACY_ALLOWED = {
-    "customer_site/guide-systemeio-affiliate.html": "2026-10-20: pre-existing since e341d28; rotate the id before removing this entry",
-}
+# The page that once carried the real link was fixed on 2026-11-19
+# (commit 0e4440a5), so no tracked file matches the real id shape any more.
+# The id is still public in git history; rotation stays a founder action,
+# but it is no longer a committed-link exposure and must not be allowlisted.
+LEGACY_ALLOWED = {}
 
 REAL_LINK_RE = re.compile(r"sa=(sa)?[0-9a-f]{30,}\b")
 

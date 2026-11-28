@@ -18,9 +18,11 @@ automatically once they pass the tests". Scope is exactly that:
   python scripts/auto_publish_site.py --dry-run   # report only
 """
 import argparse
+import io
 import json
 import os
 import re
+import tarfile
 import shutil
 import subprocess
 import sys
@@ -224,7 +226,16 @@ def run(dry_run=False):
             return tree_publish(origin, head, dry_run, len(commits))
         return {"action": "none", "detail": f"{len(commits)} unpublished commits; {why}"}
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(f'git archive {head} | tar -x -C "{d}"', cwd=ROOT, shell=True, check=True)
+        archive = subprocess.run(["git", "archive", "--format=tar", head], cwd=ROOT,
+                                 capture_output=True, check=True).stdout
+        with tarfile.open(fileobj=io.BytesIO(archive)) as tf:
+            tf.extractall(d, filter="data")
+        # scan_for_secrets.py enumerates with `git ls-files`, which needs a repo.
+        # Give the exported tree one so the gate scans exactly this commit's files.
+        subprocess.run(["git", "init", "-q"], cwd=d, check=True, capture_output=True)
+        subprocess.run(["git", "add", "-A"], cwd=d, check=True, capture_output=True)
+        subprocess.run(["git", "-c", "user.name=gate", "-c", "user.email=gate@local",
+                        "commit", "-qm", "exported tree"], cwd=d, check=True, capture_output=True)
         nm = ROOT / "node_modules"
         if nm.exists():
             os.symlink(nm, Path(d) / "node_modules", target_is_directory=True) if os.name != "nt" else \
