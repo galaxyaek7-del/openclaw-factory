@@ -6,12 +6,14 @@ The product chain is frozen with the rest of production, so Scout and QA produce
 KPIs (data/agent_tasks.jsonl, scripts/agent_kpis.py) could not show whether the v2 Scout prompt keeps working. This runs
 the research chain (scripts/run_research_chain.js): today's sensed trends -> brief -> QA review. It never builds or publishes
 anything (its last step is a protected stub), costs cents, and runs at most once a day (a failed attempt may be retried
-up to 3 times a day, never a success twice). Loop step contract: prints one JSON line {action, detail}.
+up to 3 times a day, never a success twice; a tick with no trends yet does not count as an attempt). Loop step contract:
+prints one JSON line {action, detail}.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -19,7 +21,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "research_chain_state.json"
+OPPORTUNITIES = ROOT / "OPPORTUNITIES.md"
 MAX_ATTEMPTS = 3
+# Same shape lib/research_chain.js todaysTrends() reads: "- [YYYY-MM-DDTHH:MM..] topic — gate"
+TREND_LINE = re.compile(r"^- \[(\d{4}-\d{2}-\d{2})T[^\]]*\] (.+?) — ", re.M)
+
+
+def has_trends(today, path=OPPORTUNITIES):
+    """True when today's Sensing run already wrote at least one trend.
+
+    2026-11-29: the loop ticks every ~10 min and starts long before the Sensing
+    engine appends the day's trends. Without this precondition a tick at 00:10
+    spent all 3 daily attempts on an empty input ("trends 0"), and the chain was
+    locked out for the rest of the day even after real trends arrived.
+    """
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(m.group(1) == today for m in TREND_LINE.finditer(text))
 
 
 def decide(state, today):
@@ -43,7 +63,7 @@ def summarize(stdout):
     return bool(d.get("status") in ("stopped", "done")), f"chain {d.get('status')}; trends {d.get('trends_used')}; brief {'yes' if brief else 'none'}; QA {(qa or {}).get('verdict')}"
 
 
-def run_once(now=None, state_path=STATE, runner=None):
+def run_once(now=None, state_path=STATE, runner=None, trends_fn=None):
     now = now or datetime.now(timezone.utc)
     today = now.date().isoformat()
     try:
@@ -53,6 +73,10 @@ def run_once(now=None, state_path=STATE, runner=None):
     why = decide(state, today)
     if why != "run":
         return {"action": "none", "detail": why}
+    # A run with no input is not an attempt: waiting for the day's trends must
+    # not burn the retry budget (see has_trends docstring).
+    if not (trends_fn or has_trends)(today):
+        return {"action": "none", "detail": "no trends sensed for today yet; waiting, attempt not used"}
     if runner is None:
         def runner():
             return subprocess.run(["node", str(ROOT / "scripts" / "run_research_chain.js"), today], cwd=str(ROOT), capture_output=True, text=True,
