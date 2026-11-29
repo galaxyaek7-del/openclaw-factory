@@ -40,6 +40,18 @@ def test_pinterest_summary_counts_due_and_next():
     assert s["due"] == 1 and s["later"] == 2 and s["next"] == ("2026-11-07", "C")
 
 
+def test_pinterest_queue_summary_uses_the_live_queue_not_the_stale_ledger():
+    q = {"items": [
+        {"offer_id": "x", "status": "READY", "when_local": "2026-11-29T10:00:00", "title": "X"},
+        {"offer_id": "y", "status": "REJECTED", "when_local": "2026-11-30T10:00:00", "title": "Y"},
+        {"offer_id": "z", "status": "READY", "when_local": "2026-12-01T10:00:00", "title": "Z"},
+        {"offer_id": "w", "status": "UNKNOWN_IMAGE_UNREACHABLE", "when_local": "2026-12-02T10:00:00", "title": "W"},
+    ]}
+    s = fd.pinterest_queue_summary(q, "2026-11-29")
+    assert s == {"due": 1, "later": 1, "next": ("2026-12-01", "Z")}
+    assert fd.pinterest_queue_summary({"items": []}, "2026-11-29") == {"due": 0, "later": 0, "next": None}
+
+
 def test_sends_once_a_day_not_before_7_and_retries_a_failed_send(tmp_path):
     st = tmp_path / "s.json"
     calls = []

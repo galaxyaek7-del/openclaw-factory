@@ -63,6 +63,27 @@ def pinterest_summary(rows, today):
     return {"due": len(due), "later": len(later), "next": later[0] if later else None}
 
 
+def pinterest_queue_summary(queue, today):
+    """READY pins from the live Metricool queue: due on or before today, later, the next one.
+
+    2026-11-29: the digest read data/pinterest_manual_posts.jsonl (last written
+    2026-11-07) and reported "26 due, 0 scheduled" while the live queue held
+    112 READY pins starting 2026-11-30. The queue is the source of truth; the
+    manual ledger stays only as a fallback for old snapshots.
+    """
+    seen, ready = set(), []
+    for it in (queue or {}).get("items") or []:
+        key = it.get("offer_id")
+        d = str(it.get("when_local", ""))[:10]
+        if str(it.get("status")) != "READY" or not key or key in seen or len(d) != 10:
+            continue
+        seen.add(key)
+        ready.append((d, it.get("title") or key))
+    due = [p for p in ready if p[0] <= today]
+    later = sorted(p for p in ready if p[0] > today)
+    return {"due": len(due), "later": len(later), "next": later[0] if later else None}
+
+
 _NEEDS = {"A1": "يلزم حساب Amazon Associates (منك)", "K1": "يلزم OAuth ليوتيوب وإقرار مراجعة الحلقة (منك)",
           "6": "يلزم إنشاء لوحة Pinterest (منك)", "9": "يلزم ربط Telegram (منك)"}
 _TOOL_AR = {"tools DEGRADED": "متدهورة", "tools FAILED": "فاشلة", "tools UNKNOWN": "غير معروفة"}
@@ -133,6 +154,9 @@ def gather(today):
     except Exception:  # noqa: BLE001
         demand = None
     pins = pinterest_summary(_jsonl(ROOT / "data" / "pinterest_manual_posts.jsonl"), today)
+    queue = _json(ROOT / "data" / "pinterest_queue.json", None)
+    if queue and queue.get("items"):
+        pins = pinterest_queue_summary(queue, today)
     try:
         import connector_intake
         connectors = connector_intake.summary(ROOT / "data" / "connector_intake.jsonl")
