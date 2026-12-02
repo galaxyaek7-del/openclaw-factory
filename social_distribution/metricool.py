@@ -134,8 +134,25 @@ def duplicate_of(call: dict, scheduled_posts: list, attempts_path=ATTEMPTS) -> s
     return None
 
 
-def record_attempt(call: dict, *, created: bool, response: str, post_id=None, verified_by: str, attempts_path=ATTEMPTS) -> dict:
+def _offer_id_from_call(call: dict) -> str | None:
+    """The offer id the payload was built from, recoverable from utm_content.
+
+    build_pinterest_review_post writes utm_content as "<offer_id lower>-pinterest-v1",
+    so this is exact for every payload this module produces. It is lowercased: callers
+    that compare against a registry id must compare case-insensitively.
+    """
+    try:
+        content = tracking.parse_link(json.loads(call["info"])["pinterestData"]["pinLink"]).get("utm_content", "")
+    except Exception:  # noqa: BLE001 -- a hand-made call without our UTM shape
+        return None
+    m = re.match(r"^(.*)-pinterest-v1$", content or "", re.IGNORECASE)
+    return (m.group(1) if m else (content or "")).lower() or None
+
+
+def record_attempt(call: dict, *, created: bool, response: str, post_id=None, verified_by: str,
+                   offer_id: str | None = None, attempts_path=ATTEMPTS) -> dict:
     row = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "fingerprint": fingerprint(call),
+           "offer_id": (offer_id or _offer_id_from_call(call)),
            "blogId": call["blogId"], "date": call["date"], "approvalSystem": call["approvalSystem"],
            "created": created, "post_id": post_id, "response": response[:500], "verified_by": verified_by}
     Path(attempts_path).parent.mkdir(parents=True, exist_ok=True)

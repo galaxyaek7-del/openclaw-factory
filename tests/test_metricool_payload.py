@@ -120,6 +120,14 @@ class TestDuplicates(unittest.TestCase):
         self.assertEqual(mc.fingerprint(build()), mc.fingerprint(build()))
         self.assertNotEqual(mc.fingerprint(build()), mc.fingerprint(build(when_local="2026-10-28T10:00:00")))
 
+    def test_attempt_records_the_offer_id(self):
+        row = mc.record_attempt(build(), created=True, response="ok", post_id="P1", verified_by="t",
+                                attempts_path=self.ledger)
+        self.assertEqual(row["offer_id"], "b14-001")          # from utm_content, lowercased
+        explicit = mc.record_attempt(build(), created=True, response="ok", post_id="P2", verified_by="t",
+                                     offer_id="B14-001", attempts_path=self.ledger)
+        self.assertEqual(explicit["offer_id"], "B14-001")
+
 
 if __name__ == "__main__":
     unittest.main()
