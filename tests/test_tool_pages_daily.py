@@ -16,26 +16,30 @@ class DailyGate(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.state = Path(self.dir.name) / "state.json"
+        self.tools = Path(self.dir.name) / "tools.html"
+        self.tools.write_text('<a href="b19-a.html">A</a><a href="b19-b.html">B</a>', encoding="utf-8")
 
     def tearDown(self):
         self.dir.cleanup()
 
     def test_new_pages_report_updated_and_set_the_gate(self):
-        out = tpd.run_once(today="2026-10-29", state_path=self.state,
+        out = tpd.run_once(today="2026-10-29", state_path=self.state, tools_path=self.tools,
                            runner=lambda: {"pages": 30, "sitemap_added": 3, "skipped_unpublished": []})
         self.assertEqual(out["action"], "updated")
         self.assertIn("3 new in sitemap", out["detail"])
-        again = tpd.run_once(today="2026-10-29", state_path=self.state, runner=lambda: self.fail("ran twice"))
+        again = tpd.run_once(today="2026-10-29", state_path=self.state, tools_path=self.tools,
+                             runner=lambda: self.fail("ran twice"))
         self.assertEqual(again["action"], "none")
 
     def test_nothing_new_is_none(self):
-        out = tpd.run_once(today="2026-10-30", state_path=self.state,
+        out = tpd.run_once(today="2026-10-30", state_path=self.state, tools_path=self.tools,
                            runner=lambda: {"pages": 30, "sitemap_added": 0, "skipped_unpublished": ["B16-008"]})
         self.assertEqual(out["action"], "none")
         self.assertIn("1 unpublished skipped", out["detail"])
 
     def test_missing_generator_is_reported_not_failed(self):
-        out = tpd.run_once(today="2026-10-29", state_path=self.state, generator=Path(self.dir.name) / "absent.py")
+        out = tpd.run_once(today="2026-10-29", state_path=self.state, tools_path=self.tools,
+                           generator=Path(self.dir.name) / "absent.py")
         self.assertEqual(out["action"], "none")
         self.assertIn("generator not present", out["detail"])
         self.assertFalse(self.state.exists())
@@ -43,9 +47,29 @@ class DailyGate(unittest.TestCase):
     def test_generator_error_is_reported_and_retried_next_tick(self):
         def boom():
             raise RuntimeError("bad page")
-        out = tpd.run_once(today="2026-10-29", state_path=self.state, runner=boom)
+        out = tpd.run_once(today="2026-10-29", state_path=self.state, tools_path=self.tools, runner=boom)
         self.assertEqual(out["action"], "failed")
         self.assertFalse(self.state.exists())
+
+    def test_dropping_a_b19_card_restores_the_file_and_does_not_commit(self):
+        def runner():
+            self.tools.write_text('<a href="b19-a.html">A</a>', encoding="utf-8")
+            return {"pages": 1, "sitemap_added": 1, "skipped_unpublished": []}
+        out = tpd.run_once(today="2026-12-02", state_path=self.state, tools_path=self.tools, runner=runner)
+        self.assertEqual(out["action"], "failed")
+        self.assertIn("b19-b.html", out["detail"])
+        self.assertIn("b19-b.html", self.tools.read_text(encoding="utf-8"))
+        self.assertFalse(self.state.exists())
+
+    def test_a_new_b19_card_is_not_a_loss(self):
+        def runner():
+            self.tools.write_text('<a href="b19-a.html">A</a><a href="b19-b.html">B</a>'
+                                  '<a href="b19-c.html">C</a>', encoding="utf-8")
+            return {"pages": 1, "sitemap_added": 1, "skipped_unpublished": []}
+        out = tpd.run_once(today="2026-12-03", state_path=self.state, tools_path=self.tools, runner=runner,
+                           committer=lambda: {"committed": 0, "paths": []})
+        self.assertEqual(out["action"], "updated")
+        self.assertTrue(self.state.exists())
 
     def test_without_once_flag_it_does_nothing(self):
         self.assertEqual(tpd.main([]), 2)

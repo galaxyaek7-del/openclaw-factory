@@ -441,6 +441,10 @@ delivery error was a local DNS failure (`getaddrinfo failed`), so the alert went
 200, Gumroad read OK (137 products), `/health` network OK. `gf_ops.alerts.send_alert`
 now retries transient network failures (3 attempts, config errors excluded) and
 re-delivers undelivered OPS alerts (≤24 h, once) via `data/ops_alerts_redelivered.json`;
-27 local tests pass. `gf_ops/` and `tests/test_gf_ops_alerts.py` are untracked and absent
-from `origin/main`, so this fix is local-only pending a founder decision to track the
-module.
+27 local tests pass. `gf_ops/` and `tests/test_gf_ops_alerts.py` were untracked and absent from
+`origin/main`; with the founder's authority they are now tracked (`68c4c62a`) with the
+other 7 modules and 8 test files (77 tests pass), so the retry/replay fix is durable.
+
+B19 guard (2026-12-02): `scripts/tool_pages_daily.py` now refuses to commit a generator
+run that drops an existing `b19-*.html` card. It restores `tools.html`, leaves the daily
+gate unset and retries on the next tick; 2 new tests bring that file to 11/11.
