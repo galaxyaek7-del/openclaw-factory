@@ -51,19 +51,36 @@ def file_info(product):
     return info if isinstance(info, dict) else {}
 
 
+def attached_files(product):
+    """Files from GET /v2/products/:id. The list endpoint often omits
+    file_info, so a single-product read is the authoritative confirmation."""
+    files = _field(product, "files")
+    return files if isinstance(files, list) else []
+
+
 def delivers(product):
     """True when a buyer would actually receive something.
 
-    A real file (any non-empty file_info, whatever its key casing) or an
-    explicit delivery URL. An empty dict is the failure this module exists for.
+    A real file (any non-empty file_info, whatever its key casing), a
+    single-product `files` array, or an explicit delivery URL. An empty list
+    endpoint result is not proof of an empty download.
     """
     if file_info(product):
+        return True
+    if attached_files(product):
         return True
     return bool(_field(product, "custom_delivery_url"))
 
 
-def audit_products(products):
-    """Published, not-deleted listings a buyer could pay for and get nothing."""
+def audit_products(products, confirm=None):
+    """Published, not-deleted listings a buyer could pay for and get nothing.
+
+    `confirm(product)` must return the GET /v2/products/:id record. The list
+    endpoint cannot see attachments for multi-file products, so a candidate is
+    only reported undeliverable after a successful single-product read also
+    finds no file/delivery URL. If confirmation fails, the listing is not
+    hidden on an unverified claim.
+    """
     found = []
     for p in products or []:
         if not isinstance(p, dict):
@@ -72,6 +89,16 @@ def audit_products(products):
             continue
         if delivers(p):
             continue
+        detail = None
+        if confirm is not None:
+            try:
+                detail = confirm(p)
+            except Exception:
+                detail = None
+            if detail is None:
+                continue
+            if delivers(detail):
+                continue
         url = str(p.get("short_url") or p.get("url") or "")
         slug = url.rstrip("/").split("/")[-1].lower()
         found.append({
@@ -82,13 +109,13 @@ def audit_products(products):
     return sorted(found, key=lambda e: e["slug"])
 
 
-def export_undeliverable(products, path=None):
+def export_undeliverable(products, path=None, confirm=None):
     """Write the generated copy the storefront reads. Returns the payload."""
     payload = {
         "generated_by": "deliverability.py --export",
-        "source": "live Gumroad listings: published, priced, no file and no delivery URL",
+        "source": "live Gumroad listings confirmed via single-product read: published, priced, no file and no delivery URL",
         "products": {e["slug"]: {k: v for k, v in e.items() if k != "slug"}
-                     for e in audit_products(products)},
+                     for e in audit_products(products, confirm=confirm)},
     }
     target = Path(path) if path else EXPORT_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -109,9 +136,13 @@ def undeliverable_slugs(path=None):
 
 if __name__ == "__main__":
     if "--export" in sys.argv:
-        from channels.gumroad_publisher import load_token, list_products
+        from channels import gumroad_publisher as g
 
-        payload = export_undeliverable(list_products(load_token()))
+        token = g.load_token()
+        payload = export_undeliverable(
+            g.list_products(token),
+            confirm=lambda p: g.get_product(token, p.get("id")),
+        )
         print("wrote %s (%d undeliverable listing(s))"
               % (EXPORT_PATH, len(payload["products"])))
         for slug, entry in payload["products"].items():

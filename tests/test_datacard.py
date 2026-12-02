@@ -140,11 +140,12 @@ class CatalogRelease(unittest.TestCase):
                 encoding="utf-8")
             sys.path.insert(0, str(ROOT / "scripts"))
             import build_catalog_dataset as b
-            card, result = b.build(root=root, release="2026-10-29")
+            release = date.today().isoformat()
+            card, result = b.build(root=root, release=release)
             self.assertEqual("PASS", result["status"], result["findings"])
             self.assertEqual(1, card["files"][0]["rows"])
             self.assertTrue(os.path.exists(os.path.join(root, "data_products", "releases", "gf-public-catalog",
-                                                        "2026-10-29", "validation.json")))
+                                                        release, "validation.json")))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 

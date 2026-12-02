@@ -5,11 +5,15 @@ no `custom_delivery_url` (/l/svlky $8.00, /l/ieashv $11.99). The first audit
 pass reported all 109 listings as fileless, which was the audit's bug: Gumroad
 returns `file_info` with capitalised keys, so a `name`/`size` lookup matched
 nothing. That false positive is pinned here too, because an audit that cannot
-read the real field would either hide the two genuine defects among 109 false
-ones or, worse, be "fixed" by loosening the rule until it never fires.
+read the real field would either hide genuine defects among 109 false ones or,
+worse, be "fixed" by loosening the rule until it never fires.
 
-The rule this file locks: published + priced + no file + no delivery URL means
-the storefront must not advertise it.
+2026-11-12: the list endpoint also omits multi-file `file_info`, so those two
+were still false positives. A single-product read shows both have attached
+files. The rule now requires confirmation before the storefront hides a listing.
+
+The rule this file locks: published + priced + confirmed no file + no delivery
+URL means the storefront must not advertise it.
 """
 
 from __future__ import annotations
@@ -44,6 +48,10 @@ class TestDelivers(unittest.TestCase):
     def test_a_non_dict_file_info_is_not_trusted(self):
         self.assertFalse(deliverability.delivers({"file_info": "17.6 KB"}))
 
+    def test_single_product_files_are_a_real_file(self):
+        self.assertTrue(deliverability.delivers(
+            {"files": [{"filetype": "pdf", "size": 1024}]}))
+
 
 class TestAudit(unittest.TestCase):
     def test_reports_only_published_undeliverable_listings(self):
@@ -77,16 +85,27 @@ class TestAudit(unittest.TestCase):
     def test_absent_file_means_nothing_is_excluded(self):
         self.assertEqual(deliverability.undeliverable_slugs("/nonexistent/x.json"), ())
 
-    def test_committed_copy_lists_the_two_priced_defects(self):
-        # iaiyt and owtmpe are in the copy too, but they are already excluded
-        # for their own reasons (hold policy, seller-labelled unsellable); these
-        # two are the ones nothing else was catching.
+    def test_single_product_read_rescues_a_list_endpoint_omission(self):
+        product = {"name": "Multi-file", "published": True, "price": 1199,
+                   "short_url": "https://aekraft.gumroad.com/l/ieashv", "file_info": {}}
+        found = deliverability.audit_products(
+            [product], confirm=lambda p: {"files": [{"filetype": "pdf", "size": 1}]})
+        self.assertEqual(found, [])
+
+    def test_failed_confirmation_does_not_hide_a_listing(self):
+        product = {"name": "Unconfirmed", "published": True, "price": 800,
+                   "short_url": "https://aekraft.gumroad.com/l/svlky", "file_info": {}}
+
+        def confirm(_):
+            raise RuntimeError("network")
+
+        self.assertEqual(deliverability.audit_products([product], confirm=confirm), [])
+
+    def test_committed_copy_has_no_known_live_false_positives(self):
         doc = json.load(open(deliverability.EXPORT_PATH, encoding="utf-8"))
         products = doc["products"]
-        self.assertIn("svlky", products)
-        self.assertIn("ieashv", products)
-        self.assertEqual(products["svlky"]["price_cents"], 800)
-        self.assertEqual(products["ieashv"]["price_cents"], 1199)
+        self.assertNotIn("svlky", products)
+        self.assertNotIn("ieashv", products)
         for slug, entry in products.items():
             self.assertRegex(slug, r"^[a-z0-9]+$")
             self.assertIn("title", entry)
