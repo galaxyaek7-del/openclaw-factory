@@ -137,7 +137,7 @@ test('a rate-limited attempt is retried after a wait, and is classified', async 
     buildMessage: () => 'brief me',
     parse: (text) => (text.includes('##TITLE##') ? { title: 'T' } : null),
   }];
-  const out = await runChain({ taskId: 'retry-429', steps, client, statePath: p.state, maxAttempts: 2 });
+  const out = await runChain({ taskId: 'retry-429', steps, client, statePath: p.state, agentLogPath: p.agents, maxAttempts: 2 });
   assert.equal(out.status, 'done');
   assert.equal(out.steps[0].attempt, 2);
   // starts[0] and starts[1] are the two models of chain attempt 1 (the
@@ -156,7 +156,7 @@ test('a failed 429 that never recovers records failure_kind=rate_limited', async
   } } } };
   const steps = [{ id: 'scout', agent: 'scout', config: { system: 'scout', trigger: 'x' },
     buildMessage: () => 'x', parse: () => null }];
-  const out = await runChain({ taskId: 'retry-429-fail', steps, client, statePath: p.state, maxAttempts: 2 });
+  const out = await runChain({ taskId: 'retry-429-fail', steps, client, statePath: p.state, agentLogPath: p.agents, maxAttempts: 2 });
   assert.equal(out.status, 'failed');
   const row = chainState(p).find((r) => r.status === 'failed');
   assert.equal(row.failure_kind, 'rate_limited');
@@ -174,7 +174,7 @@ test('a format miss is retried with a corrective instruction, not the same words
     buildMessage: () => 'brief me',
     parse: (text) => (text.includes('##TITLE##') ? { title: 'T' } : null),
   }];
-  const out = await runChain({ taskId: 'retry-contract', steps, client, statePath: p.state, maxAttempts: 2 });
+  const out = await runChain({ taskId: 'retry-contract', steps, client, statePath: p.state, agentLogPath: p.agents, maxAttempts: 2 });
   assert.equal(out.status, 'done');
   assert.notEqual(messages[0], messages[1], 'the second attempt must say what was wrong');
   assert.match(messages[1], /did not satisfy the required format/);

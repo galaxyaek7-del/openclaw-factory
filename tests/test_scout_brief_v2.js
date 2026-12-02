@@ -21,7 +21,10 @@ c = rc('v2');
 assert.ok(c.researchSteps()[0].config.system.includes('Excel workbooks'), 'flag selects v2 system prompt');
 assert.ok(c.scoutContract(good).brief.price === 29);
 assert.ok(c.researchSteps()[1].config.system.includes('BRIEF'), 'flag also selects the matched QA reviewer');
-assert.strictEqual(c.scoutContract('##TITLE##\nNONE\n##TOPIC##\nx'), null, 'a decline never becomes a brief');
+const dec = c.scoutContract('##TITLE##\nNONE\n##TOPIC##\nx');
+assert.ok(dec && dec.scout_declined && !dec.brief, 'a decline is a valid stop, never a brief');
+assert.ok(/declined/.test(c.researchSteps()[0].stopIf(dec)), 'the step stops instead of retrying as a contract miss');
+assert.strictEqual(c.researchSteps()[0].stopIf({}), null);
 rc(undefined);
 console.log('test_scout_brief_v2: ok');
 

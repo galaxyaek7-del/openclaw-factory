@@ -389,3 +389,58 @@ unpublished `vhofn`, `akxaae` is the only live listing, and the `vhofn` card is
 gone from the storefront. The stale untracked
 `tests/test_playbook_listing_conflict.py` was updated locally to the same truth
 but is not added (its `books/` deliverables are not in CI).
+
+
+## Cycle 27 — readiness to first revenue (2026-12-01/02)
+
+CI red at `71cd6f4e` was traced to three independent causes, all reproduced in clean
+worktrees: (1) `test_deliverability` still asserted the two priced defects after the data
+file was emptied; (2) `test_datacard` used a fixed release date that aged past the
+30-day refresh; (3) `test_site_reachability` failed because a `tool_pages_daily`
+regeneration (`5bc9111e`) reverted the ten B19 links `17e02888` had added to
+`customer_site/tools.html`. Fixes: the deliverability pair, a dynamic datacard date, and
+the restored `tools.html` (the running loop committed the restore as `fda2609b`). With
+`CI=true` + `GITHUB_ACTIONS=true`, all eight Python groups, all 24 JS commands, the five
+meta-checks and the performance smoke pass locally; `server.js`/`src/` are unchanged since
+the 32/32 API-contract run. D1 shipped 2026-12-02: the three files were committed as
+`cf1b610d` and pushed (`71cd6f4e..cf1b610d`); CI run `46904884372` finished PASS with
+36/36 jobs. The `b19-*.html` pages, `catalog.json`, `tools.html` and `sitemap.xml` went
+out with the same push, so `main` is 0 ahead / 0 behind `origin/main`.
+
+B8 fixed 2026-12-02 (founder-approved): `preserve_b19_cards()` in the private generator
+(`books/_batch15_src/site_pages.py`, run by `scripts/tool_pages_daily.py`) now re-emits the
+ten existing `b19-*.html` cards it does not rebuild, and the meta description counts them.
+A plain generator run leaves `customer_site/tools.html` byte-identical to `HEAD` (52 cards,
+10 B19 links); `node tests/test_site_reachability.js` 2/2 and
+`tests/test_tool_pages_daily.py` 9/9 pass.
+
+Scout decline fix (2026-12-02): a correct v2 `##TITLE## NONE` was scored as a step-contract
+failure, so the chain retried it with a format warning that pushes the model to invent a
+niche. The decline now stops the scout step (`scout declined: ...`), `agent_kpis` reports it
+as `declines` (not a failure), and the retry e2e tests no longer write to
+`data/agent_executions.jsonl`. Verified: mock chain 1 call/status stopped; JS e2e 8/8,
+product chain 9/9, Python 12. Historical failures keep the doctor flag until 2026-12-15.
+
+Distribution: the 2026-12-01 Pinterest batch went stale at 10:07 on 2026-12-02; the loop
+regenerated `data/pinterest_queue.json` at 10:03:33 and `scripts/build_pinterest_batch.py`
+rebuilt `data/pinterest_submission_batch_2026-12-02.json` (25 items, 12-03 → 12-27, `GO`,
+0 stale; B14-001 first, B13-001 second). All 25 images and all 25 destinations verified
+200 on 2026-12-02; first ten documented in
+`docs/reports/PINTEREST_PRODUCT_VERIFICATION.md`. Submission still needs the claude.ai
+Metricool connector (token 401; `createScheduledPost` denied).
+
+Revenue: `commercial_governance.record_transaction()` is the only writer of
+`data/verified_transactions.jsonl`, has no caller and no CLI, so a real sale cannot become
+verified revenue without an authorized manual call. Full report:
+`docs/reports/OPERATIONAL_RECOVERY_2026-12-01_CYCLE27.md`.
+
+Alerting incident (2026-12-02T00:07Z): the daily autonomy check recorded a regression
+alert for Telegram (`getMe` URLError) and Gumroad (read RuntimeError); the recorded
+delivery error was a local DNS failure (`getaddrinfo failed`), so the alert went to
+`data/ops_alerts_fallback.jsonl` instead of Telegram. Live recovery: `getMe`/`getChat`
+200, Gumroad read OK (137 products), `/health` network OK. `gf_ops.alerts.send_alert`
+now retries transient network failures (3 attempts, config errors excluded) and
+re-delivers undelivered OPS alerts (≤24 h, once) via `data/ops_alerts_redelivered.json`;
+27 local tests pass. `gf_ops/` and `tests/test_gf_ops_alerts.py` are untracked and absent
+from `origin/main`, so this fix is local-only pending a founder decision to track the
+module.

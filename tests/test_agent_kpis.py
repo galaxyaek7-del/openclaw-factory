@@ -24,6 +24,15 @@ def test_success_rate_and_degraded_flag_need_enough_tasks():
     assert many["b"]["flags"] == ["DEGRADED"] and many["b"]["top_stop_reason"].startswith("qa REVISE")
 
 
+def test_a_scout_decline_is_not_a_failure():
+    ts = [task("scout", "done") for _ in range(6)] + [
+        task("scout", "stopped", error="scout declined: no money decision behind this input") for _ in range(4)]
+    r = rows(ts)["scout"]
+    assert r["declines"] == 4
+    assert r["task_success_rate"] == 1.0
+    assert "DEGRADED" not in r["flags"]
+
+
 def test_contract_failures_and_timeouts_are_named_separately():
     r = rows([task("s", "failed", error="output did not satisfy the step contract"), task("s", "failed", error="Request timed out."), task("s", "done")])
     assert r["s"]["contract_failures"] == 1 and r["s"]["timeouts"] == 1
