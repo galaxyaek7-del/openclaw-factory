@@ -1,5 +1,6 @@
 """Cycle 97 — GF-OPS workflow definition validator."""
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -12,6 +13,15 @@ if str(ROOT) not in sys.path:
 from gf_ops import validate_workflows as vw  # noqa: E402
 
 
+def _gf_definitions_present():
+    try:
+        return any(fn.startswith("GF-") and fn.endswith(".json") for fn in os.listdir(vw.WF_DIR))
+    except OSError:
+        return False
+
+
+@unittest.skipUnless(_gf_definitions_present(),
+                     "n8n_workflows/GF-*.json are local-only (absent from this checkout)")
 class TestRealDefinitions(unittest.TestCase):
     def test_all_committed_definitions_valid(self):
         report = vw.validate_all()
