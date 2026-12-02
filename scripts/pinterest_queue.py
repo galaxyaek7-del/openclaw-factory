@@ -19,6 +19,7 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -129,7 +130,16 @@ def run(*, start: date, hour=10, fetch=True, board=None, offers_doc=None, pins_d
     # The fingerprint includes the scheduled time, so a re-plan that moves a pin
     # changes its fingerprint and a submitted pin would look new -- the exact way
     # an automated re-plan posts the same pin twice. Offer id is the stable key.
-    created_offers = {a.get("offer_id") for a in attempts if a.get("created")}
+    created_offers = {str(a.get("offer_id")).lower() for a in attempts if a.get("created") and a.get("offer_id")}
+    # A created pin keeps the day Metricool already booked and must not consume a
+    # new slot; the plan continues from the day after the last booked pin. Without
+    # this, every already-created pin pushed the rest of the schedule one day forward.
+    booked = {}
+    for a in attempts:
+        if a.get("created") and a.get("offer_id") and a.get("date"):
+            booked[str(a["offer_id"]).lower()] = datetime.fromisoformat(a["date"]).date()
+    if booked and max(booked.values()) + timedelta(days=1) > start:
+        start = max(booked.values()) + timedelta(days=1)
     items = []
     day = start
     by_id = {o["offer_id"]: o for o in offers_doc["offers"]}
@@ -140,6 +150,9 @@ def run(*, start: date, hour=10, fetch=True, board=None, offers_doc=None, pins_d
             continue
         pin, offer = pins_doc["pins"][oid], dict(by_id[oid])
         offer.update(cover_url=pin["public_url"], pin_text=pin_text(offer), title=offer["title"][:100])
+        if oid.lower() in booked:
+            candidates.append((oid, pin, offer, f"{booked[oid.lower()]}T{hour:02d}:00:00"))
+            continue
         candidates.append((oid, pin, offer, f"{day}T{hour:02d}:00:00"))
         day += timedelta(days=1)
 
@@ -172,7 +185,7 @@ def run(*, start: date, hour=10, fetch=True, board=None, offers_doc=None, pins_d
                     approval_system="any", brand_record=brand_record, now=now,
                     expected_brand_id=brand_record.get("brand_id"))
                 fp = metricool.fingerprint(call)
-                item.update(status="ALREADY_CREATED" if (fp in created or oid in created_offers) else "READY",
+                item.update(status="ALREADY_CREATED" if (fp in created or oid.lower() in created_offers) else "READY",
                             call=call, fingerprint=fp)
             except metricool.PostRejected as e:
                 item.update(status="REJECTED", reason=str(e))
@@ -210,7 +223,16 @@ if __name__ == "__main__":
     # refusing to run from the loop.
     ap.add_argument("--once", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args()
-    start = date.fromisoformat(a.start) if a.start else datetime.now(timezone.utc).date()
+    if a.start:
+        start = date.fromisoformat(a.start)
+    else:
+        # "Today" is only a valid first slot before the posting hour: a run at
+        # 17:00 assigned the founder's first pin to today 10:00 and Metricool
+        # rejected it as "not in the future" on every regeneration.
+        local_now = datetime.now(timezone.utc).astimezone(ZoneInfo(TZ))
+        start = local_now.date()
+        if local_now.hour >= a.hour:
+            start += timedelta(days=1)
     q = run(start=start, hour=a.hour, fetch=not a.no_fetch)
     s = q["summary"]
     if not q.get("checks_complete", True) and QUEUE.exists():

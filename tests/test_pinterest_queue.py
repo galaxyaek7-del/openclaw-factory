@@ -124,6 +124,22 @@ class TestQueue(unittest.TestCase):
         self.assertEqual(q2["items"][0]["status"], "ALREADY_CREATED")
         self.assertEqual(q2["items"][1]["status"], "READY")
 
+    def test_already_created_survives_a_date_shift(self):
+        q = self.run_q()
+        metricool.record_attempt(q["items"][0]["call"], created=True, response="ok", post_id="P9",
+                                 verified_by="getScheduledPosts", attempts_path=self.td / "a.jsonl")
+        q2 = self.run_q(start=date(2026, 10, 28))   # new slot = new fingerprint; the offer must still match
+        self.assertEqual(q2["items"][0]["status"], "ALREADY_CREATED")
+
+    def test_plan_continues_after_the_last_booked_day(self):
+        q = self.run_q()
+        metricool.record_attempt(q["items"][0]["call"], created=True, response="ok", post_id="P9",
+                                 verified_by="getScheduledPosts", attempts_path=self.td / "a.jsonl")
+        q2 = self.run_q()
+        self.assertEqual(q2["items"][0]["when_local"], "2026-10-27T10:00:00")   # keeps its booked day
+        self.assertEqual(q2["items"][1]["when_local"], "2026-10-28T10:00:00")   # next free day, no gap
+        self.assertEqual(q2["items"][1]["status"], "READY")
+
     def test_network_failure_is_unknown_not_a_board(self):
         with mock.patch.object(pq, "fetch_profile", side_effect=ConnectionError("timeout")):
             q = self.run_q(html=None)
