@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-11-28T00:00:00Z",
+  "gates": {
+    "profit_score": "advisory",
+    "niche_quarantine": "advisory",
+    "launch_checklist": {
+      "technical_tests_pass": true,
+      "orchestrator_review": true,
+      "explicit_founder_approval": true
+    },
+    "per_item_publish_approval": true
+  },
+  "constraints": {
+    "total_new_spend": 0,
+    "no_credential_exposure": true,
+    "no_unauthorized_financial_transactions": true,
+    "no_destructive_file_or_git_operations": true,
+    "no_revenue_claim_without_external_evidence": true,
+    "gate_guard": "green"
+  },
+  "signed_by": "founder",
+  "decision_ref": "DEC-2026-11-28-GATE-REFORM"
+}

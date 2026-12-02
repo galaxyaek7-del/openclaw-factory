@@ -4633,6 +4633,99 @@ v1Router.use((req, res) => {
   res.status(404).json({ success: false, version: 'v1', error: { code: 'unknown_service', message: `no such service: ${req.path}` } });
 });
 
+
+// -- OFFER REGISTRY & LAUNCH CHECKLIST (Founder Gate Reform 2026-11-28) --
+app.get('/offer_registry.html', requireMissionControlAuth, (req, res) => {
+  res.sendFile(path.join(__dirname, 'offer_registry.html'));
+});
+
+const OFFER_REGISTRY_PATH = path.join(__dirname, 'data', 'offer_registry.json');
+const GATES_LOCK_PATH = path.join(__dirname, 'data', 'gates.lock.json');
+const DECISIONS_PATH = path.join(__dirname, 'data', 'decisions.jsonl');
+
+function readOfferRegistry() {
+  try {
+    if (fs.existsSync(OFFER_REGISTRY_PATH)) {
+      return JSON.parse(fs.readFileSync(OFFER_REGISTRY_PATH, 'utf8'));
+    }
+  } catch (e) {}
+  return [];
+}
+
+function writeOfferRegistry(offers) {
+  fs.writeFileSync(OFFER_REGISTRY_PATH, JSON.stringify(offers, null, 2), 'utf8');
+}
+
+function readGatesLock() {
+  try {
+    if (fs.existsSync(GATES_LOCK_PATH)) {
+      return JSON.parse(fs.readFileSync(GATES_LOCK_PATH, 'utf8'));
+    }
+  } catch (e) {}
+  return {};
+}
+
+function writeGatesLock(lockData) {
+  lockData.updated_at = new Date().toISOString();
+  fs.writeFileSync(GATES_LOCK_PATH, JSON.stringify(lockData, null, 2), 'utf8');
+}
+
+app.get('/api/v1/offer-registry', requireMissionControlAuth, (req, res) => {
+  const offers = readOfferRegistry();
+  const gatesLock = readGatesLock();
+  res.json({ success: true, offers, gates_lock: gatesLock });
+});
+
+app.post('/api/v1/offer-approval', requireMissionControlAuth, (req, res) => {
+  const { offer_id, action, founder_signature } = req.body || {};
+  if (!offer_id || !action) {
+    return res.status(400).json({ success: false, error: 'offer_id and action required' });
+  }
+  const offers = readOfferRegistry();
+  const offer = offers.find(o => o.offer_id === offer_id);
+  if (!offer) {
+    return res.status(404).json({ success: false, error: 'Offer not found' });
+  }
+
+  const now = new Date().toISOString();
+  if (action === 'approve') {
+    offer.status = 'approved';
+    offer.checklist = offer.checklist || {};
+    offer.checklist.explicit_founder_approval = true;
+  } else if (action === 'reject') {
+    offer.status = 'rejected';
+    offer.checklist = offer.checklist || {};
+    offer.checklist.explicit_founder_approval = false;
+  } else {
+    return res.status(400).json({ success: false, error: 'Invalid action (must be approve or reject)' });
+  }
+
+  writeOfferRegistry(offers);
+
+  const decisionRecord = {
+    timestamp: now,
+    action: `offer_${action}`,
+    offer_id: offer.offer_id,
+    offer_name: offer.offer_name,
+    founder_signature: founder_signature || 'founder_dashboard_click',
+    status: offer.status
+  };
+  try {
+    fs.appendFileSync(DECISIONS_PATH, JSON.stringify(decisionRecord) + '\n', 'utf8');
+  } catch (e) {}
+
+  const gatesLock = readGatesLock();
+  gatesLock.last_approval_action = {
+    offer_id: offer.offer_id,
+    action,
+    timestamp: now,
+    signed_by: founder_signature || 'founder'
+  };
+  writeGatesLock(gatesLock);
+
+  res.json({ success: true, offer, gates_lock: gatesLock });
+});
+
 app.use('/api/v1', requireMissionControlAuth, v1Router);
 
 // Superseded by /api/v1/* above but kept working: mission_control.html
