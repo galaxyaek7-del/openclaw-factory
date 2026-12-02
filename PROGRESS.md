@@ -448,3 +448,12 @@ other 7 modules and 8 test files (77 tests pass), so the retry/replay fix is dur
 B19 guard (2026-12-02): `scripts/tool_pages_daily.py` now refuses to commit a generator
 run that drops an existing `b19-*.html` card. It restores `tools.html`, leaves the daily
 gate unset and retries on the next tick; 2 new tests bring that file to 11/11.
+
+Pinterest five-first (2026-12-02): `scripts/build_pinterest_batch.py` now accepts
+`--offers`/`--start`/`--queue`, so the C1 recommendation can be built without hand-editing
+dates; the builder and its test are now tracked and the fixtures are deterministic.
+`scripts/pinterest_queue.py` keeps a booked pin on its own day and starts an unbooked plan
+on the next day once the posting hour has passed. The five-first batch
+`data/pinterest_submission_batch_2026-12-02_five.json` is `GO` (B14-001 12-03, B14-006
+12-04, B14-008 12-05, B15-006 12-06, B15-007 12-07; 0 stale, 0 images unverified).
+Nothing submitted; the Metricool connector is still required.
