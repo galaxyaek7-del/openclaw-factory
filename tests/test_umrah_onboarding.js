@@ -107,6 +107,15 @@ test('the form offers a one-click example', () => {
   assert.match(HTML, /املأ بمثال/);
 });
 
+test('the form can import an existing local agency JSON', () => {
+  assert.match(HTML, /id="import-file"/);
+  assert.match(HTML, /type="file"/);
+  assert.match(HTML, /FileReader/);
+  assert.match(HTML, /__import/);
+  assert.match(HTML, /استيراد مسودة/);
+  assert.doesNotMatch(HTML, /fetch\(|XMLHttpRequest/);
+});
+
 test('the built-in example is itself a valid SIMULATION agency', () => {
   const m = HTML.match(/<script type="application\/json" id="example-agency">([\s\S]*?)<\/script>/);
   assert.ok(m, 'example JSON block missing');

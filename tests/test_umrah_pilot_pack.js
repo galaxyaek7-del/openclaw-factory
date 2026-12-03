@@ -1,0 +1,109 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { buildPilotPack, externalResources } = require('../services/umrah_assistant/build_pilot_pack.js');
+
+const EXAMPLE = path.join(__dirname, '..', 'services', 'umrah_assistant', 'agency_example.json');
+
+function tempDir() {
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'umrah-pilot-'));
+}
+
+function cleanup(dir) {
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+
+function hash(value) {
+  return crypto.createHash('sha256').update(value).digest('hex');
+}
+
+test('builds a complete offline pilot pack from a valid agency', () => {
+  const root = tempDir();
+  try {
+    const out = path.join(root, 'pack');
+    const result = buildPilotPack({
+      agencyFile: EXAMPLE,
+      outDir: out,
+      generatedAt: '2026-12-03T00:00:00.000Z'
+    });
+    for (const file of ['demo/index.html', 'checklist.html', 'README.txt', 'manifest.json']) {
+      assert.ok(fs.existsSync(path.join(out, file)), file + ' missing');
+    }
+
+    const demo = fs.readFileSync(path.join(out, 'demo', 'index.html'), 'utf8');
+    const checklist = fs.readFileSync(path.join(out, 'checklist.html'), 'utf8');
+    const readme = fs.readFileSync(path.join(out, 'README.txt'), 'utf8');
+    const manifest = JSON.parse(fs.readFileSync(path.join(out, 'manifest.json'), 'utf8'));
+
+    assert.match(demo, /وكالة النور للسياحة والعمرة/);
+    assert.match(checklist, /وكالة النور للسياحة والعمرة/);
+    assert.match(checklist, /285\s*000/);
+    assert.match(checklist, /بيانات زبائن/);
+    assert.match(checklist, /تأكيد المالك/);
+    assert.match(readme, /3 دقائق/);
+    assert.doesNotMatch(checklist, /https?:\/\//);
+    assert.doesNotMatch(readme, /https?:\/\//);
+
+    assert.equal(manifest.status, 'SIMULATION');
+    assert.equal(manifest.no_network, true);
+    assert.equal(manifest.no_publish, true);
+    assert.equal(manifest.no_send, true);
+    assert.equal(manifest.demo.bytes, Buffer.byteLength(demo, 'utf8'));
+    assert.equal(manifest.demo.sha256, hash(demo));
+    assert.equal(result.manifest.demo.sha256, hash(demo));
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('refuses incomplete agency data before creating the output', () => {
+  const root = tempDir();
+  try {
+    const bad = path.join(root, 'bad.json');
+    const agency = JSON.parse(fs.readFileSync(EXAMPLE, 'utf8'));
+    agency._status = 'REAL';
+    agency.phone = 'REMPLIR';
+    fs.writeFileSync(bad, JSON.stringify(agency), 'utf8');
+    const out = path.join(root, 'pack');
+
+    assert.throws(
+      () => buildPilotPack({ agencyFile: bad, outDir: out }),
+      /agency data not usable/
+    );
+    assert.equal(fs.existsSync(out), false);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('the same agency and timestamp produce the same demo and checklist', () => {
+  const root = tempDir();
+  try {
+    const first = path.join(root, 'first');
+    const second = path.join(root, 'second');
+    const generatedAt = '2026-12-03T00:00:00.000Z';
+    buildPilotPack({ agencyFile: EXAMPLE, outDir: first, generatedAt });
+    buildPilotPack({ agencyFile: EXAMPLE, outDir: second, generatedAt });
+
+    const demoA = fs.readFileSync(path.join(first, 'demo', 'index.html'), 'utf8');
+    const demoB = fs.readFileSync(path.join(second, 'demo', 'index.html'), 'utf8');
+    const checklistA = fs.readFileSync(path.join(first, 'checklist.html'), 'utf8');
+    const checklistB = fs.readFileSync(path.join(second, 'checklist.html'), 'utf8');
+
+    assert.equal(demoA, demoB);
+    assert.equal(checklistA, checklistB);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('external resource detection separates loads from plain links', () => {
+  assert.equal(externalResources('<img src="https://example.test/a.png">'), true);
+  assert.equal(externalResources('<script src="https://example.test/a.js"></script>'), true);
+  assert.equal(externalResources('<style>@import url("https://example.test/a.css");</style>'), true);
+  assert.equal(externalResources('<a href="https://example.test">example</a>'), false);
+  assert.equal(externalResources('<a href="tel:+213550396207">call</a>'), false);
+});

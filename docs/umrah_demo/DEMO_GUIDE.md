@@ -12,9 +12,11 @@
 | `docs/umrah_demo/ONE_PAGER.pdf` (و`.html`) | ورقة العرض، صفحة واحدة عربي + فرنسي. المربعات الصفراء تملؤها أنت (اسمك، هاتفك، مدة التجربة والسعر) |
 | `docs/umrah_demo/PRICING_PROPOSALS.md` | ثلاثة اقتراحات أسعار بالدينار. القرار لك |
 | `docs/umrah_demo/OBJECTIONS.md` | أهم 10 اعتراضات من أصحاب الوكالات مع الأجوبة |
-| `services/umrah_assistant/onboarding.html` | نموذج محلي (بلا شبكة) لتعبئة بيانات وكالة حقيقية، يتحقق منها ثم ينزّل ملف JSON. فيه زر «املأ بمثال» (SIMULATION) للتجربة السريعة |
+| `services/umrah_assistant/onboarding.html` | نموذج محلي (بلا شبكة) لتعبئة بيانات وكالة حقيقية، يتحقق منها ثم ينزّل ملف JSON. فيه زر «املأ بمثال» (SIMULATION) للتجربة السريعة، وزر «استيراد مسودة JSON» لتعبئة الحقول من ملف محلي ثم إكمال الناقص |
+| `services/umrah_assistant/build_pilot_pack.js` | **حزمة طيار**: يتحقق من بيانات الوكالة، يبني ديمو مخصص، ويولّد `checklist.html` للمراجعة والتوقيع + `README.txt` + `manifest.json`. المخرجات في `agencies/<slug>_pilot` (مستبعدة من git) |
 | `tests/test_umrah_assistant.js` | 23 اختباراً (`node --test tests/test_umrah_assistant.js`) |
-| `tests/test_umrah_onboarding.js` | 9 اختبارات للنموذج ومخطط البيانات (`node --test tests/test_umrah_onboarding.js`) |
+| `tests/test_umrah_onboarding.js` | 10 اختبارات للنموذج ومخطط البيانات والاستيراد المحلي (`node --test tests/test_umrah_onboarding.js`) |
+| `tests/test_umrah_pilot_pack.js` | 4 اختبارات لحزمة الطيار: البناء، رفض البيانات الناقصة، الحتمية، وكشف الموارد الخارجية (`node --test tests/test_umrah_pilot_pack.js`) |
 
 بعد أي تعديل على المحرك أو البيانات: `node services/umrah_assistant/build_demo.js` يعيد بناء `demo/index.html`.
 
@@ -55,6 +57,7 @@
 | رابط محادثة عام تضعه الوكالة في صفحتها | **NOT BUILT** (يحتاج استضافة؛ نشر للعموم بموافقتك) |
 | وصول بطاقة العميل إلى صاحب الوكالة فعلاً (تنبيه Telegram مثلاً) | **NOT BUILT**. يستفيد من إعداد Telegram (F5) الذي ستنفذه |
 | نموذج إدخال بيانات وكالة حقيقية | **BUILT (محلي)**: `services/umrah_assistant/onboarding.html` ينزّل ملف JSON؛ الفحص المرجعي `validate_agency.js`. التخزين/الرابط العام ما زالا **NOT BUILT** |
+| حزمة طيار (ديمو + checklist + manifest) | **BUILT (محلي)**: `build_pilot_pack.js` يبنيها بعد اجتياز الفحص؛ لا نشر ولا إرسال ولا بيانات زبائن |
 | الخصوصية وحماية بيانات الزبائن عند التشغيل الحقيقي | **UNKNOWN / غير محسوم**: يلزم قرار قبل أي زبون حقيقي |
 | فهم الدارجة المكتوبة بالحروف اللاتينية أو بأخطاء إملائية كثيرة | مبني بقوائم كلمات وليس ذكاءً مفتوحاً: سيخطئ أحياناً ويحوّل لصاحب الوكالة بدل التخمين. جرّب بنفسك وأخبرني بما فشل |
 
@@ -68,6 +71,23 @@
 6. أرسل `index.html` الناتج لصاحب الوكالة (أو أعرضه من هاتفك). الشريط الأعلى يقول له صراحة: «نسخة تجريبية لوكالتكم، بياناتكم كما زوّدتمونا بها، غير مربوطة بواتساب بعد».
 
 اطلب من صاحب الوكالة أن **يراجع** الأسعار والوثائق في الديمو قبل أي استعمال: المساعد يكرر بالضبط ما كتبته.
+
+## حزمة طيار جاهزة (محلية، بلا نشر)
+
+بعد تعبئة `agencies/<slug>.json` والتحقق منه:
+
+```powershell
+node services/umrah_assistant/build_pilot_pack.js --agency services/umrah_assistant/agencies/<slug>.json
+```
+
+يخرج في `services/umrah_assistant/agencies/<slug>_pilot/`:
+
+- `demo/index.html` — الديمو المخصص.
+- `checklist.html` — قائمة مراجعة قابلة للطباعة، يوقّعها صاحب الوكالة قبل أي استعمال.
+- `README.txt` — سكريبت 3 دقائق وقواعد الطيار.
+- `manifest.json` — بصمات الملفات وحالة الفحص (لا شبكة/لا نشر/لا إرسال).
+
+الحزمة ترفض البيانات الناقصة (`REMPLIR`، أسعار غير صحيحة) ولا تُنشئ مجلداً عند الفشل. لا تُرفع إلى git؛ `agencies/` مستبعد.
 
 ## ما يلزمني من صاحب الوكالة الأولى (إن قبلت التجربة)
 
