@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { buildPilotPack, externalResources } = require('../services/umrah_assistant/build_pilot_pack.js');
+const { buildPilotPack, buildCollectionSheet, externalResources } = require('../services/umrah_assistant/build_pilot_pack.js');
 
 const EXAMPLE = path.join(__dirname, '..', 'services', 'umrah_assistant', 'agency_example.json');
 
@@ -74,6 +74,41 @@ test('refuses incomplete agency data before creating the output', () => {
       /agency data not usable/
     );
     assert.equal(fs.existsSync(out), false);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('builds a collection sheet for incomplete data without a demo', () => {
+  const root = tempDir();
+  try {
+    const bad = path.join(root, 'bad.json');
+    const agency = JSON.parse(fs.readFileSync(EXAMPLE, 'utf8'));
+    agency._status = 'REAL';
+    agency.phone = 'REMPLIR';
+    fs.writeFileSync(bad, JSON.stringify(agency), 'utf8');
+    const out = path.join(root, 'collect');
+
+    const result = buildCollectionSheet({
+      agencyFile: bad,
+      outDir: out,
+      generatedAt: '2026-12-03T00:00:00.000Z'
+    });
+
+    assert.ok(fs.existsSync(result.collect));
+    assert.equal(fs.existsSync(path.join(out, 'demo')), false);
+    assert.equal(fs.existsSync(path.join(out, 'checklist.html')), false);
+
+    const html = fs.readFileSync(result.collect, 'utf8');
+    assert.match(html, /جمع بيانات/);
+    assert.match(html, /ما ينقص/);
+    assert.match(html, /REMPLIR/);
+    assert.match(html, /لا تُعرض/);
+    assert.doesNotMatch(html, /https?:\/\//);
+    assert.equal(result.manifest.status, 'INCOMPLETE');
+    assert.equal(result.manifest.no_demo, true);
+    assert.equal(result.manifest.no_network, true);
+    assert.ok(result.manifest.errors.length > 0);
   } finally {
     cleanup(root);
   }

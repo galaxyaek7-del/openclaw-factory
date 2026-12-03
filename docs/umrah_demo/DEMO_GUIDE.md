@@ -13,10 +13,10 @@
 | `docs/umrah_demo/PRICING_PROPOSALS.md` | ثلاثة اقتراحات أسعار بالدينار. القرار لك |
 | `docs/umrah_demo/OBJECTIONS.md` | أهم 10 اعتراضات من أصحاب الوكالات مع الأجوبة |
 | `services/umrah_assistant/onboarding.html` | نموذج محلي (بلا شبكة) لتعبئة بيانات وكالة حقيقية، يتحقق منها ثم ينزّل ملف JSON. فيه زر «املأ بمثال» (SIMULATION) للتجربة السريعة، وزر «استيراد مسودة JSON» لتعبئة الحقول من ملف محلي ثم إكمال الناقص |
-| `services/umrah_assistant/build_pilot_pack.js` | **حزمة طيار**: يتحقق من بيانات الوكالة، يبني ديمو مخصص، ويولّد `checklist.html` للمراجعة والتوقيع + `README.txt` + `manifest.json`. المخرجات في `agencies/<slug>_pilot` (مستبعدة من git) |
+| `services/umrah_assistant/build_pilot_pack.js` | **حزمة طيار**: يتحقق من بيانات الوكالة، يبني ديمو مخصص، ويولّد `checklist.html` للمراجعة والتوقيع + `README.txt` + `manifest.json`. المخرجات في `agencies/<slug>_pilot` (مستبعدة من git). و`--collect` ينتج ورقة جمع بيانات لمسودة ناقصة بلا ديمو |
 | `tests/test_umrah_assistant.js` | 23 اختباراً (`node --test tests/test_umrah_assistant.js`) |
 | `tests/test_umrah_onboarding.js` | 10 اختبارات للنموذج ومخطط البيانات والاستيراد المحلي (`node --test tests/test_umrah_onboarding.js`) |
-| `tests/test_umrah_pilot_pack.js` | 4 اختبارات لحزمة الطيار: البناء، رفض البيانات الناقصة، الحتمية، وكشف الموارد الخارجية (`node --test tests/test_umrah_pilot_pack.js`) |
+| `tests/test_umrah_pilot_pack.js` | 5 اختبارات لحزمة الطيار: البناء، رفض البيانات الناقصة، ورقة الجمع، الحتمية، وكشف الموارد الخارجية (`node --test tests/test_umrah_pilot_pack.js`) |
 
 بعد أي تعديل على المحرك أو البيانات: `node services/umrah_assistant/build_demo.js` يعيد بناء `demo/index.html`.
 
@@ -88,6 +88,16 @@ node services/umrah_assistant/build_pilot_pack.js --agency services/umrah_assist
 - `manifest.json` — بصمات الملفات وحالة الفحص (لا شبكة/لا نشر/لا إرسال).
 
 الحزمة ترفض البيانات الناقصة (`REMPLIR`، أسعار غير صحيحة) ولا تُنشئ مجلداً عند الفشل. لا تُرفع إلى git؛ `agencies/` مستبعد.
+
+### جمع بيانات مسودة ناقصة
+
+إذا كانت المسودة غير صالحة، لا تُبنَ حزمة ديمو. استخدم:
+
+```powershell
+node services/umrah_assistant/build_pilot_pack.js --agency services/umrah_assistant/agencies/honesty_travel.json --collect
+```
+
+يخرج `agencies/<slug>_collect/` وفيه `collect.html` + `manifest.json` بحالة `INCOMPLETE`: قائمة الأخطاء، أسئلة المكالمة، والقيم الحالية مع تمييز `REMPLIR`. لا ديمو ولا نشر ولا إرسال.
 
 ## ما يلزمني من صاحب الوكالة الأولى (إن قبلت التجربة)
 

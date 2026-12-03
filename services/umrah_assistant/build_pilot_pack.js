@@ -218,6 +218,200 @@ node services/umrah_assistant/validate_agency.js ${meta.agencyFile}
 `;
 }
 
+const PLACEHOLDER = /REMPLIR|FILL ME|TODO|XXXX|\bXX\b|\.\.\.|…/i;
+
+function fillValue(value) {
+  if (value === null || value === undefined || value === '') return '<span class="fill">REMPLIR</span>';
+  const text = String(value);
+  return PLACEHOLDER.test(text) ? `<span class="fill">${esc(text)}</span>` : esc(text);
+}
+
+function listText(value) {
+  const items = (Array.isArray(value) ? value : []).filter((item) => String(item).trim());
+  return items.length ? items.map((item) => esc(item)).join('<br>') : '<span class="fill">REMPLIR</span>';
+}
+
+function collectPackageRows(agency) {
+  const rows = (agency.packages || []).map((p) => {
+    const price = Number.isInteger(p.price_dzd) && p.price_dzd > 0
+      ? `${money(p.price_dzd)} دج`
+      : '<span class="fill">REMPLIR</span>';
+    const hotel = (h) => Number.isInteger(h?.stars) && h.stars >= 1 && h.stars <= 5 &&
+      Number.isInteger(h?.distance_m) && h.distance_m >= 0
+      ? `${h.stars}★ / ${h.distance_m} م`
+      : '<span class="fill">REMPLIR</span>';
+    return `<tr>
+      <td>${fillValue(p.names?.ar)}<br><span class="muted">${fillValue(p.names?.fr)}</span><br><code>${fillValue(p.id)}</code></td>
+      <td>${Number.isInteger(p.days) && p.days > 0 ? esc(p.days) : '<span class="fill">REMPLIR</span>'}</td>
+      <td>${price}</td>
+      <td>${fillValue(p.room?.ar)}<br><span class="muted">${fillValue(p.room?.fr)}</span></td>
+      <td>${hotel(p.makkah)}</td>
+      <td>${hotel(p.madinah)}</td>
+      <td>${fillValue(p.meals?.ar)}<br><span class="muted">${fillValue(p.meals?.fr)}</span></td>
+    </tr>`;
+  });
+  return rows.length ? rows.join('') : '<tr><td colspan="7" class="fill">لا باقات بعد</td></tr>';
+}
+
+function collectDepartureRows(agency) {
+  const rows = (agency.departures || []).map((d) => `<tr>
+    <td>${/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? esc(d.date) : '<span class="fill">REMPLIR</span>'}</td>
+    <td>${listText(d.packages)}</td>
+  </tr>`);
+  return rows.length ? rows.join('') : '<tr><td colspan="2" class="fill">لا مواعيد بعد</td></tr>';
+}
+
+function collectHtml(agency, errors, meta) {
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمع بيانات ${esc(agency.name?.ar || 'الوكالة')} — مسودة</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#666; --line:#d9d9d9; --bg:#faf9f6; --accent:#0f5c4a; --warn:#8a5a00; --fill:#8a5a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  header { background:var(--accent); color:#fff; padding:14px 18px; }
+  header h1 { font-size:1.15rem; margin:0 0 4px; }
+  header p { margin:0; font-size:.85rem; opacity:.95; }
+  main { max-width:1000px; margin:0 auto; padding:18px; }
+  h2 { font-size:1rem; margin:18px 0 8px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:.85rem; }
+  th,td { border:1px solid var(--line); padding:7px 8px; vertical-align:top; text-align:right; }
+  th { background:#f1efe9; }
+  code { background:#eee; padding:1px 5px; border-radius:5px; font-size:.8em; direction:ltr; display:inline-block; }
+  .muted { color:var(--muted); font-size:.8rem; }
+  .fill { color:var(--fill); font-weight:700; }
+  .warn { background:#fff4d6; border:1px solid #e6c56b; padding:10px 12px; border-radius:9px; color:var(--warn); font-weight:700; }
+  .meta { display:grid; grid-template-columns:repeat(2,1fr); gap:8px 18px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; font-size:.9rem; }
+  .meta div { border-bottom:1px dotted var(--line); padding:3px 0; }
+  .errors { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 24px 10px 10px; }
+  .errors li { margin:4px 0; }
+  footer { margin-top:18px; color:var(--muted); font-size:.8rem; border-top:1px solid var(--line); padding-top:10px; }
+  @media print { body { background:#fff; } header { color:#000; background:#fff; border-bottom:2px solid #000; } main { max-width:none; padding:0; } }
+  @media (max-width:700px) { .meta { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>جمع بيانات الوكالة — ${esc(agency.name?.ar || 'مسودة')}</h1>
+  <p>ورقة عمل محلية. ليست ديمو، ولا تُعرض على الوكالة كمنتج.</p>
+</header>
+<main>
+  <p class="warn">هذه المسودة غير صالحة لبناء الديمو بعد. املأ الحقول الناقصة، ثم أعد الفحص. لا تخترع سعراً أو موعداً.</p>
+
+  <section class="meta">
+    <div><strong>الوكالة:</strong> ${esc(agency.name?.ar)}</div>
+    <div><strong>Nom:</strong> ${esc(agency.name?.fr)}</div>
+    <div><strong>المدينة:</strong> ${esc(agency.city?.ar)}</div>
+    <div><strong>الهاتف:</strong> ${esc(agency.phone)}</div>
+    <div><strong>الحالة:</strong> ${esc(agency._status)}</div>
+    <div><strong>تاريخ الورقة:</strong> ${esc(meta.generatedAt.slice(0, 10))}</div>
+    <div><strong>ملاحظة المصدر:</strong> ${esc(agency._note || '—')}</div>
+  </section>
+
+  <section>
+    <h2>ما ينقص حالياً (من المدقق)</h2>
+    <ul class="errors">${errors.map((error) => `<li>${esc(error)}</li>`).join('')}</ul>
+  </section>
+
+  <section>
+    <h2>أسئلة المكالمة أو الزيارة</h2>
+    <ol>
+      <li>كم باقة عمرة تبيعونها الآن؟ اسم كل باقة (عربي/فرنسي) ومدتها بالأيام.</li>
+      <li>سعر الشخص لكل باقة بالدينار، ونوع الغرفة (ثنائية/ثلاثية/رباعية...).</li>
+      <li>فندق مكة: عدد النجوم والمسافة بالمتر. وفندق المدينة كذلك.</li>
+      <li>الوجبات المشمولة في كل باقة (فطور/عشاء...).</li>
+      <li>مواعيد السفر المتاحة بصيغة سنة-شهر-يوم، وأي باقة تصلح لكل موعد.</li>
+      <li>ما يشمله السعر وما لا يشمله، والوثائق المطلوبة، وطرق الدفع، وخطوات الحجز.</li>
+      <li>التسبيق للشخص، وآخر موعد لدفع الباقي قبل السفر.</li>
+      <li>ساعات العمل، ورقم يستلم عليه تنبيه الحجز إن وافق.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>الباقات في المسودة</h2>
+    <table>
+      <thead><tr><th>الباقة</th><th>الأيام</th><th>السعر/شخص</th><th>الغرفة</th><th>مكة</th><th>المدينة</th><th>الوجبات</th></tr></thead>
+      <tbody>${collectPackageRows(agency)}</tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>مواعيد السفر في المسودة</h2>
+    <table>
+      <thead><tr><th>التاريخ</th><th>الباقات</th></tr></thead>
+      <tbody>${collectDepartureRows(agency)}</tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>القوائم والملاحظات</h2>
+    <table>
+      <tbody>
+        <tr><th>ما يشمله السعر</th><td>${listText(agency.includes?.ar)}</td><td>${listText(agency.includes?.fr)}</td></tr>
+        <tr><th>ما لا يشمله</th><td>${listText(agency.excludes?.ar)}</td><td>${listText(agency.excludes?.fr)}</td></tr>
+        <tr><th>الوثائق المطلوبة</th><td>${listText(agency.documents?.ar)}</td><td>${listText(agency.documents?.fr)}</td></tr>
+        <tr><th>طرق الدفع</th><td>${listText(agency.payment_methods?.ar)}</td><td>${listText(agency.payment_methods?.fr)}</td></tr>
+        <tr><th>خطوات الحجز</th><td>${listText(agency.booking_steps?.ar)}</td><td>${listText(agency.booking_steps?.fr)}</td></tr>
+        <tr><th>التسبيق للشخص</th><td colspan="2">${Number.isInteger(agency.deposit_dzd) && agency.deposit_dzd > 0 ? `${money(agency.deposit_dzd)} دج` : '<span class="fill">REMPLIR</span>'}</td></tr>
+        <tr><th>باقي المبلغ قبل السفر</th><td colspan="2">${Number.isInteger(agency.balance_days_before) && agency.balance_days_before > 0 ? `${esc(agency.balance_days_before)} يوم` : '<span class="fill">REMPLIR</span>'}</td></tr>
+        <tr><th>ملاحظة الوثائق</th><td colspan="2">${fillValue(agency.documents_note?.ar)}</td></tr>
+        <tr><th>ملاحظة المقاعد</th><td colspan="2">${fillValue(agency.seats_note?.ar)}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>بعد جمع البيانات</h2>
+    <ol>
+      <li>املأ <code>${esc(meta.agencyFile)}</code>، أو استورد المسودة في <code>onboarding.html</code> ثم أكمل الناقص.</li>
+      <li>شغّل <code>node services/umrah_assistant/validate_agency.js ${esc(meta.agencyFile)}</code> حتى ينجح.</li>
+      <li>شغّل <code>node services/umrah_assistant/build_pilot_pack.js --agency ${esc(meta.agencyFile)}</code>.</li>
+    </ol>
+  </section>
+
+  <footer>
+    خصوصية: بيانات وكالة فقط، وليست بيانات زبائن. لا تُنشر هذه الورقة ولا تُرسل إلى أي شخص. تُحذف عند طلب الوكالة.
+  </footer>
+</main>
+</body>
+</html>`;
+}
+
+function buildCollectionSheet({ agencyFile, outDir, generatedAt = new Date().toISOString() }) {
+  const source = path.resolve(agencyFile);
+  const target = path.resolve(outDir);
+  const agency = JSON.parse(fs.readFileSync(source, 'utf8'));
+  const check = validate(agency);
+  if (check.ok) throw new Error('agency data is valid; build the pilot pack instead of a collection sheet');
+
+  fs.mkdirSync(target, { recursive: true });
+  const meta = { generatedAt, agencyFile: source, outDir: target };
+  const collectPath = path.join(target, 'collect.html');
+  const manifestPath = path.join(target, 'manifest.json');
+  const html = collectHtml(agency, check.errors, meta);
+  fs.writeFileSync(collectPath, html, 'utf8');
+
+  const manifest = {
+    schema: 1,
+    generated_at: generatedAt,
+    agency_file: path.relative(ROOT, source) || source,
+    agency_sha256: sha256(fs.readFileSync(source)),
+    status: 'INCOMPLETE',
+    errors: check.errors,
+    warnings: check.warnings,
+    no_network: !externalResources(html),
+    no_publish: true,
+    no_send: true,
+    no_demo: true,
+    files: ['collect.html', 'manifest.json']
+  };
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  return { outDir: target, collect: collectPath, manifest };
+}
+
 function buildPilotPack({ agencyFile, outDir, generatedAt = new Date().toISOString() }) {
   const source = path.resolve(agencyFile);
   const target = path.resolve(outDir);
@@ -270,23 +464,36 @@ function arg(name) {
 if (require.main === module) {
   const agencyArg = arg('--agency');
   if (!agencyArg) {
-    console.error('usage: node build_pilot_pack.js --agency <agency.json> [--out <dir>]');
+    console.error('usage: node build_pilot_pack.js --agency <agency.json> [--out <dir>] [--collect]');
     process.exit(2);
   }
   const agencyFile = path.resolve(agencyArg);
+  const collect = process.argv.includes('--collect');
   const slug = safeSlug(path.basename(agencyFile, path.extname(agencyFile)));
-  const outDir = path.resolve(arg('--out') || path.join(__dirname, 'agencies', `${slug}_pilot`));
+  const outDir = path.resolve(arg('--out') || path.join(__dirname, 'agencies', `${slug}_${collect ? 'collect' : 'pilot'}`));
+  const agenciesRoot = path.join(__dirname, 'agencies') + path.sep;
+  if (!outDir.startsWith(agenciesRoot)) {
+    console.warn('WARNING: output is outside services/umrah_assistant/agencies; do not commit agency data.');
+  }
   try {
-    const result = buildPilotPack({ agencyFile, outDir });
-    for (const warning of result.manifest.warnings) console.log('WARNING:', warning);
-    console.log('wrote pilot pack:', result.outDir);
-    console.log('demo:', result.demo.out, result.demo.bytes, 'bytes');
-    console.log('checklist:', path.join(result.outDir, 'checklist.html'));
-    console.log('no external resources:', result.manifest.no_network);
+    if (collect) {
+      const result = buildCollectionSheet({ agencyFile, outDir });
+      for (const warning of result.manifest.warnings) console.log('WARNING:', warning);
+      console.log('wrote collection sheet:', result.collect);
+      console.log('errors to collect:', result.manifest.errors.length);
+      console.log('no external resources:', result.manifest.no_network);
+    } else {
+      const result = buildPilotPack({ agencyFile, outDir });
+      for (const warning of result.manifest.warnings) console.log('WARNING:', warning);
+      console.log('wrote pilot pack:', result.outDir);
+      console.log('demo:', result.demo.out, result.demo.bytes, 'bytes');
+      console.log('checklist:', path.join(result.outDir, 'checklist.html'));
+      console.log('no external resources:', result.manifest.no_network);
+    }
   } catch (error) {
     console.error(error.message);
     process.exit(1);
   }
 }
 
-module.exports = { buildPilotPack, checklistHtml, externalResources };
+module.exports = { buildPilotPack, buildCollectionSheet, checklistHtml, collectHtml, externalResources };
