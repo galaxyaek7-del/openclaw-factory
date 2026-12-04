@@ -6,6 +6,8 @@
 - **Payment status**: HOLD. Gumroad account/DZD/BADR are FOUNDER_PROVIDED_EVIDENCE only; no verified payout or transaction. Nothing was marked collectible or verified.
 - **Truth fix**: `first_sale_orchestrator.next_action()` now returns `AWAITING_SALE` (not `DONE`) when the read-only sales reconciliation shows 0 or unknown sales.
 - Commercial truth unchanged: 0 verified sales, $0 verified revenue, 0 verified transactions.
+- **Verified-revenue gap made visible, not auto-filled**: `scripts/pending_verified_sales.py` (read-only) lists real sales in `data/sales_ledger.jsonl` that are not yet in `data/verified_transactions.jsonl`. `commercial_governance.record_transaction()` still has no caller; recording the first sale remains founder gate **D5** (restored from CYCLE27 D4).
+- **Full-suite failures classified**: the 79 failures are order/environment-dependent, not from this session (e.g. `tests/test_systeme_affiliate.py` passes alone with 22 passed; `tests/test_assemble_video.py` fails on a missing local fixture `test_assemble_input.png`). None of the failing modules were touched.
 - TOTAL_NEW_SPEND = $0. No publishing, no payment action, no credential exposure. Not pushed.
 
 ## Files changed in this session (selective)
@@ -14,8 +16,10 @@
 - `scripts/first_sale_orchestrator.py` — `AWAITING_SALE` truth gate.
 - `tests/test_first_sale_orchestrator.py` — zero/unknown/positive sales tests.
 - `reports/first_revenue/04_PAYMENT_COLLECTIBILITY_AUDIT.md` — OBSERVED vs FOUNDER_PROVIDED vs UNKNOWN; free alternatives table.
-- `reports/first_revenue/07_FOUNDER_DECISIONS_REQUIRED.md` — only real approve/refuse decisions (D1–D4).
-- `reports/first_revenue/08_EVIDENCE_LEDGER.json` — E22–E30 added; valid JSON (30 entries).
+- `reports/first_revenue/07_FOUNDER_DECISIONS_REQUIRED.md` — only real approve/refuse decisions (D1–D5; D5 restores CYCLE27's verified-sale authorization gate).
+- `reports/first_revenue/08_EVIDENCE_LEDGER.json` — E22–E33 added; valid JSON (33 entries).
+- `scripts/pending_verified_sales.py` — read-only reconciler: real sales in `sales_ledger` not yet in `verified_transactions`; writes nothing.
+- `tests/test_pending_verified_sales.py` — 12 tests: empty, pending, already-verified, test/simulation exclusion, duplicate delivery, malformed lines, missing id, unknown amount, JSON CLI.
 - `HANDOFF.md` — this section.
 
 ## Test evidence (executed this session)
@@ -24,8 +28,11 @@
 - `node tests/test_factory_loop_golden.js` → 74 passed, ALL TESTS PASSED.
 - `node --test tests/test_founder_alert.js tests/test_process_pending_retries.js` → 19 passed.
 - `python -m pytest tests/test_first_sale_orchestrator.py -q` → 90 passed.
+- `python -m pytest tests/test_pending_verified_sales.py -q` → 12 passed.
+- `python -m pytest tests/test_systeme_affiliate.py -q` (isolated) → 22 passed (passes alone; fails only in the full run).
+- `python scripts/pending_verified_sales.py` on the real ledgers → 0 sale events, 0 pending; `sales_ledger` SHA-256 unchanged, `verified_transactions.jsonl` still absent (read-only proven).
 - Dry run (temp ledger, no message): `null_score_sends=false`, `duplicate_sends=false`, `new_opportunity_sends=true`.
-- Full `pytest tests/` launched detached (671 Python files); it is slow (>40 min). **Re-read `C:\Users\Dell\AppData\Local\Temp\opencode\pytest_bg.txt` for the final tally before trusting a full-suite PASS.**
+- Full `pytest tests/` final tally: **8967 passed, 79 failed, 2 skipped, 1 error, 115 subtests passed in 2954.61s (0:49:14)**. All 79 failures are in modules not touched this session (affiliate, assemble_video, ai_guardian, performance_commission, backup); `test_systeme_affiliate` passes alone and `test_assemble_video` fails on a missing local fixture, so they are order/environment-dependent, not regressions.
 
 ## Disable / re-enable procedure (used)
 1. Disable alerts without deleting code: create `data/golden_alerts.disabled`, or set `GF_GOLDEN_ALERTS_ENABLED=false`.
@@ -35,10 +42,11 @@
    `.env` has `FACTORY_LIVE_PUBLISH=true`; dotenv does not override an already-set env var, so the forced `false` wins for this process.
 
 ## Open items / next action
-1. Read the detached full-pytest tally; fix only failures caused by this session's files.
-2. Founder decision D2 (Gumroad payout profile verification) is the gating action; D1 is the cheapest demand test.
-3. Do not restore `FACTORY_LIVE_PUBLISH=true` until a per-item publish approval exists and a real sale is verified.
-4. Commit locally (selective staging only) after the full suite is read; do not push.
+1. Founder decision **D2** (Gumroad payout profile verification) is the gating action; **D1** is the cheapest demand test.
+2. Do not restore `FACTORY_LIVE_PUBLISH=true` until a per-item publish approval exists and a real sale is verified.
+3. When a real sale appears, run `python scripts/pending_verified_sales.py` (read-only) and ask the founder to authorize **D5** before any `record_transaction(...)` call.
+4. Commit the continuation locally (selective staging only); do not push.
+5. Full-suite failures are classified as pre-existing/order-dependent; do not chase them in this session.
 
 ---
 

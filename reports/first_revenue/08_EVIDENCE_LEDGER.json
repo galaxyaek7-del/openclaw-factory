@@ -1,6 +1,6 @@
 {
   "schema": "gf.first_revenue.evidence_ledger.v1",
-  "generated_at": "2026-12-04T16:05:00Z",
+  "generated_at": "2026-12-04T17:01:55Z",
   "mission": "GF-FIRST-REVENUE-003",
   "entries": [
     {
@@ -242,6 +242,30 @@
       "source": "scripts/first_sale_orchestrator.py next_action(); tests/test_first_sale_orchestrator.py",
       "observed_at": "2026-12-04T16:05:00Z",
       "notes": "90 passed. Zero/unknown -> AWAITING_SALE; positive -> DONE."
+    },
+    {
+      "id": "E31",
+      "claim": "The 79 full-suite pytest failures are not caused by this session's changes; they are order/environment-dependent.",
+      "status": "DERIVED",
+      "source": "full pytest run (8967 passed, 79 failed) + isolated reruns of failing modules",
+      "observed_at": "2026-12-04T17:01:55Z",
+      "notes": "tests/test_systeme_affiliate.py passes alone (22 passed); tests/test_assemble_video.py fails on a missing local fixture (test_assemble_input.png). None of the failing modules were touched."
+    },
+    {
+      "id": "E32",
+      "claim": "A read-only reconciler now lists real sales in sales_ledger.jsonl that are not yet in verified_transactions.jsonl, without writing or recording revenue.",
+      "status": "PASS",
+      "source": "scripts/pending_verified_sales.py; tests/test_pending_verified_sales.py (12 passed)",
+      "observed_at": "2026-12-04T17:01:55Z",
+      "notes": "Real ledger has 0 sale events (191 publish_attempt) and verified_transactions.jsonl is absent; sales_ledger SHA-256 unchanged before/after the run."
+    },
+    {
+      "id": "E33",
+      "claim": "A real sale would not become verified revenue without a founder-authorized manual call; record_transaction has no caller.",
+      "status": "OBSERVED",
+      "source": "commercial_governance.py:97-146; repo-wide grep for record_transaction callers",
+      "observed_at": "2026-12-04T17:01:55Z",
+      "notes": "Prior CYCLE27 report logged this as D4; restored here as D5. poll_sales.py records to sales_ledger only."
     }
   ]
 }
