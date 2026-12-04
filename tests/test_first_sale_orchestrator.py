@@ -256,6 +256,26 @@ class TestNextActionSelection(unittest.TestCase):
         self.assertEqual(na["kind"], "RETRY")
         self.assertEqual(na["action"], "a")
 
+    def test_zero_sales_is_awaiting_sale_not_done(self):
+        a = od._task("sales_ledger_check", "reconcile", od.WORK_AUTONOMOUS)
+        a["status"] = od.COMPLETED
+        a["result"] = {"verdict": "ZERO_CONFIRMED", "sales": 0}
+        na = od.next_action(cust_state([a]))
+        self.assertEqual(na["kind"], "AWAITING_SALE")
+        self.assertIn("zero verified sales", na["reason"])
+
+    def test_unknown_sales_is_awaiting_sale_not_done(self):
+        a = od._task("sales_ledger_check", "reconcile", od.WORK_AUTONOMOUS)
+        a["status"] = od.COMPLETED
+        a["result"] = {"verdict": "UNKNOWN"}
+        self.assertEqual(od.next_action(cust_state([a]))["kind"], "AWAITING_SALE")
+
+    def test_positive_sales_is_done(self):
+        a = od._task("sales_ledger_check", "reconcile", od.WORK_AUTONOMOUS)
+        a["status"] = od.COMPLETED
+        a["result"] = {"verdict": "CONFIRMED", "sales": 1}
+        self.assertEqual(od.next_action(cust_state([a]))["kind"], "DONE")
+
 
 class TestPublishAuthorityAudit(unittest.TestCase):
     def test_read_only_audit_flags_parallel_paths(self):

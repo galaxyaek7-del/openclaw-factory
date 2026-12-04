@@ -92,6 +92,14 @@ const BOOKS_DIR = path.join(FACTORY_DIR, 'books');
 const GENERATION_LOG_FILE = path.join(BOOKS_DIR, '_generation_log.jsonl');
 const GOLDEN_JSON_FILE = path.join(FACTORY_DIR, 'golden_opportunities.json');
 const GOLDEN_HUNTER_EVENTS_FILE = path.join(FACTORY_DIR, 'data', 'golden_hunter_events.jsonl');
+// Persistent per-opportunity alert ledger: an opportunity is alerted at most
+// once, ever. Distinct from the events log (which is an append-only history)
+// and from any per-day state: the same niche must never re-alert on a later
+// tick or a later day. Only a successful delivery is recorded.
+const GOLDEN_ALERTS_SENT_FILE = path.join(FACTORY_DIR, 'data', 'golden_hunter_alerts_sent.json');
+// Operational kill switch: create this file (or set GF_GOLDEN_ALERTS_ENABLED=false)
+// to stop founder alerts without touching the scheduler or deleting any code.
+const GOLDEN_ALERTS_DISABLED_FILE = path.join(FACTORY_DIR, 'data', 'golden_alerts.disabled');
 const GOLDEN_FRESHNESS_MS = 24 * 60 * 60 * 1000; // ADR-009: >24h old = stale, skip without failing
 const NEEDS_ATTENTION_FILE = path.join(FACTORY_DIR, 'NEEDS_ATTENTION.md');
 const ATTENTION_STREAK_THRESHOLD = 3; // consecutive occurrences before flagging
@@ -906,6 +914,94 @@ function normalizeNiche(niche) {
   return String(niche || '').trim().toLowerCase();
 }
 
+// The same real opportunity is re-evaluated every tick. A delivered founder
+// alert must never repeat: this is alert state, never a decision or a
+// production gate. A failed delivery does not count, so a real outage can
+// still be retried on the next tick. Kept for backward compatibility and
+// audit reads; the authoritative gate is the persistent ledger below.
+function goldenHunterAlertAlreadySentToday(niche, logPath = GOLDEN_HUNTER_EVENTS_FILE, nowMs = Date.now()) {
+  const target = normalizeNiche(niche);
+  if (!target) return false;
+  const today = new Date(nowMs).toISOString().slice(0, 10);
+  return readGoldenHunterEvents(logPath).some(e => {
+    if (e.action !== 'founder_alert' || normalizeNiche(e.niche) !== target) return false;
+    if (e.event !== 'delivered' && e.event !== 'relay_acknowledged_unconfirmed') return false;
+    return String(e.timestamp || '').slice(0, 10) === today;
+  });
+}
+
+// A stable identity for "this opportunity": prefer an explicit id when the
+// scorer/candidate provides one, otherwise the normalized niche (the same
+// key the alert text and the dedup history already use).
+function goldenAlertKey(niche, opportunityScore) {
+  const s = opportunityScore || {};
+  const explicit = [s.opportunity_id, s.opportunityId, s.id, s.candidate_id]
+    .find(v => v !== undefined && v !== null && String(v).trim());
+  if (explicit !== undefined) return `id:${String(explicit).trim()}`;
+  const n = normalizeNiche(niche);
+  return n ? `niche:${n}` : '';
+}
+
+function readGoldenAlertsSent(sentPath = GOLDEN_ALERTS_SENT_FILE) {
+  try {
+    const raw = JSON.parse(fs.readFileSync(sentPath, 'utf8'));
+    if (raw && typeof raw === 'object' && raw.sent && typeof raw.sent === 'object') return raw;
+  } catch (_) { /* missing or malformed -> empty ledger, never throw */ }
+  return { sent: {} };
+}
+
+function goldenAlertAlreadySent(niche, opportunityScore, sentPath = GOLDEN_ALERTS_SENT_FILE) {
+  const key = goldenAlertKey(niche, opportunityScore);
+  if (!key) return false;
+  return Boolean(readGoldenAlertsSent(sentPath).sent[key]);
+}
+
+// Recorded only after a real delivery (delivered === true, or an
+// n8n-relay acknowledgement reported as 'unconfirmed'). A failed send must
+// not poison the ledger, or a transient outage would silence a real alert.
+function recordGoldenAlertSent(niche, opportunityScore, sentPath = GOLDEN_ALERTS_SENT_FILE, nowMs = Date.now()) {
+  const key = goldenAlertKey(niche, opportunityScore);
+  if (!key) return null;
+  const data = readGoldenAlertsSent(sentPath);
+  const now = new Date(nowMs).toISOString();
+  const prev = data.sent[key] || { first_sent_at: now, count: 0 };
+  data.sent[key] = {
+    niche: String(niche || '').trim(),
+    first_sent_at: prev.first_sent_at || now,
+    last_sent_at: now,
+    count: (prev.count || 0) + 1,
+  };
+  data.updated_at = now;
+  try {
+    fs.mkdirSync(path.dirname(sentPath), { recursive: true });
+    const tmp = `${sentPath}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
+    fs.renameSync(tmp, sentPath);
+  } catch (err) {
+    console.error('[factory_loop] failed to record sent golden alert:', err.message);
+    return null;
+  }
+  return data.sent[key];
+}
+
+// Kill switch checked at the alert call site, independent of the scheduler.
+// `GF_GOLDEN_ALERTS_ENABLED=false` or the presence of
+// data/golden_alerts.disabled stops alerts without stopping the loop or
+// deleting anything.
+function goldenAlertsEnabled(env = process.env, disabledPath = GOLDEN_ALERTS_DISABLED_FILE) {
+  if (String(env.GF_GOLDEN_ALERTS_ENABLED || '').trim().toLowerCase() === 'false') return false;
+  try { if (fs.existsSync(disabledPath)) return false; } catch (_) { /* no file -> enabled */ }
+  return true;
+}
+
+function shouldNotifyGoldenHunter(niche, opportunityScore, logPath = GOLDEN_HUNTER_EVENTS_FILE, nowMs = Date.now(),
+  sentPath = GOLDEN_ALERTS_SENT_FILE, env = process.env, disabledPath = GOLDEN_ALERTS_DISABLED_FILE) {
+  return Boolean(goldenAlertsEnabled(env, disabledPath)
+    && opportunityScore && opportunityScore.ok && opportunityScore.accepted
+    && Number.isFinite(opportunityScore.score)
+    && !goldenAlertAlreadySent(niche, opportunityScore, sentPath));
+}
+
 // Only a real (dry_run:false) prior attempt blocks retrying the same niche
 // — a dry-run "would have produced X" entry is informational only and must
 // never permanently block the real attempt once FACTORY_AUTO_PRODUCE is
@@ -1185,11 +1281,27 @@ function checkProductionEngineHealth({ timeoutMs = 15000, scriptPath = path.join
 // never awaited by its caller (huntGolden()) and never throws: a
 // notification is observability, not part of the production decision
 // itself — it must never be able to delay or fail a real tick.
-async function notifyGoldenHunterAccepted(niche, opportunityScore) {
+async function notifyGoldenHunterAccepted(niche, opportunityScore, {
+  sentPath = GOLDEN_ALERTS_SENT_FILE,
+  env = process.env,
+  disabledPath = GOLDEN_ALERTS_DISABLED_FILE,
+} = {}) {
   try {
+    // A digital candidate is deliberately accepted without a numeric oracle
+    // score (score: null). Sending that as "null/100" is a false alert, so the
+    // notification gate is separate from the production gate.
+    if (!opportunityScore || !Number.isFinite(opportunityScore.score)) {
+      return { attempted: false, suppressed: true, reason: 'non_numeric_score' };
+    }
+    if (!goldenAlertsEnabled(env, disabledPath)) {
+      return { attempted: false, suppressed: true, reason: 'alerts_disabled' };
+    }
+    if (goldenAlertAlreadySent(niche, opportunityScore, sentPath)) {
+      return { attempted: false, suppressed: true, reason: 'already_sent' };
+    }
     const payload = buildGoldenHunterNotifyPayload(niche, opportunityScore);
     // Cycle 95: direct Telegram first (real message_id), n8n only as fallback.
-    return await founderAlert.sendFounderAlert(payload, {
+    const result = await founderAlert.sendFounderAlert(payload, {
       n8nOptions: {
         webhookUrl: N8N_TELEGRAM_WEBHOOK_URL,
         envVarName: 'N8N_TELEGRAM_WEBHOOK_URL',
@@ -1197,6 +1309,12 @@ async function notifyGoldenHunterAccepted(niche, opportunityScore) {
       },
       log: (entry) => appendGoldenHunterEvent({ action: 'founder_alert', niche, ...entry }),
     });
+    // Only a real delivery earns a ledger entry: a failed send must be
+    // retryable on the next tick, not silently marked as sent.
+    if (result && (result.delivered === true || result.delivered === 'unconfirmed')) {
+      recordGoldenAlertSent(niche, opportunityScore, sentPath);
+    }
+    return result;
   } catch (err) {
     return { attempted: false, error: err.message };
   }
@@ -1551,7 +1669,7 @@ async function huntGolden(reachable) {
       + (best ? ` — الأفضل "${best.niche}" (${best.score}/100)` : '') + `; المتبقي في الحوض: ${Math.max(0, ranked.length - evaluated.length)}` };
   }
 
-  if (opportunityScore.ok && opportunityScore.accepted) {
+  if (shouldNotifyGoldenHunter(top.niche, opportunityScore)) {
     notifyGoldenHunterAccepted(top.niche, opportunityScore).catch(() => {});
   }
 
@@ -5537,7 +5655,15 @@ function formatRetryPayloadForDirectSend(payload) {
   return lines.join('\n');
 }
 
-async function processPendingRetries() {
+function isRetryableNotificationPayload(payload) {
+  if (!payload || typeof payload !== 'object') return false;
+  if (payload.event === 'golden_opportunity_accepted') {
+    return Number.isFinite(payload.opportunity_score);
+  }
+  return true;
+}
+
+async function processPendingRetries({ sentPath = GOLDEN_ALERTS_SENT_FILE } = {}) {
   // Audit closure (2026-08-15): dedupe the live queue BEFORE processing. The
   // enqueueRetry() dedup prevents new duplicates, but entries enqueued before
   // that fix (the real 4x arm_publish:gumroad:PROD-20260806T230644 dupes) must
@@ -5549,6 +5675,46 @@ async function processPendingRetries() {
   let replayed = 0;
 
   for (const retry of due) {
+    if (retry.task.startsWith('telegram_notify:') && retry.context && retry.context.payload
+        && !isRetryableNotificationPayload(retry.context.payload)) {
+      factoryState.clearRetry(retry.task);
+      appendRecoveryAction({
+        event_type: 'invalid_retry_dropped',
+        component: retry.task,
+        error: 'non-numeric opportunity_score; a null/100 alert must not be replayed',
+        retry: retry.attempt || 1,
+        fallback: 'dropped',
+        recoverable: false,
+        status: 'DROPPED',
+        queued_at: retry.queued_at,
+        timestamp: new Date().toISOString(),
+      });
+      continue;
+    }
+    // Never replay a golden alert that already reached the founder: the
+    // persistent ledger is authoritative across days and restarts. This
+    // closes the loop where a queued retry re-sends an old "null/100" or a
+    // duplicate opportunity after the live gate was fixed.
+    if (retry.task.startsWith('telegram_notify:') && retry.context && retry.context.payload
+        && retry.context.payload.event === 'golden_opportunity_accepted'
+        && goldenAlertAlreadySent(retry.context.payload.niche, {
+          score: retry.context.payload.opportunity_score,
+          opportunity_id: retry.context.payload.opportunity_id,
+        }, sentPath)) {
+      factoryState.clearRetry(retry.task);
+      appendRecoveryAction({
+        event_type: 'duplicate_retry_dropped',
+        component: retry.task,
+        error: 'opportunity already alerted (persistent ledger)',
+        retry: retry.attempt || 1,
+        fallback: 'dropped',
+        recoverable: false,
+        status: 'DROPPED',
+        queued_at: retry.queued_at,
+        timestamp: new Date().toISOString(),
+      });
+      continue;
+    }
     if (retry.task.startsWith('telegram_notify:') && retry.context && retry.context.payload) {
       factoryState.clearRetry(retry.task);
       // Called via the module object (not the destructured const above)
@@ -5558,7 +5724,14 @@ async function processPendingRetries() {
         envVarName: retry.context.envVarName,
         attempt: (retry.attempt || 1) + 1,
       }).catch(() => null);
-      if (result && result.success) { replayed++; continue; }
+      if (result && result.success) {
+        if (retry.context.payload.event === 'golden_opportunity_accepted') {
+          recordGoldenAlertSent(retry.context.payload.niche,
+            { score: retry.context.payload.opportunity_score, opportunity_id: retry.context.payload.opportunity_id }, sentPath);
+        }
+        replayed++;
+        continue;
+      }
       // Direct-Bot-API fallback (existing telegramDirect module, no new
       // infra): n8n is frequently down while the Bot API is reachable, and
       // the entry above only ever replays via the n8n webhook. Fall back
@@ -5574,6 +5747,10 @@ async function processPendingRetries() {
           formatRetryPayloadForDirectSend(retry.context.payload)).catch(() => null);
         if (direct && direct.sent) {
           factoryState.clearRetry(retry.task);
+          if (retry.context.payload.event === 'golden_opportunity_accepted') {
+            recordGoldenAlertSent(retry.context.payload.niche,
+              { score: retry.context.payload.opportunity_score, opportunity_id: retry.context.payload.opportunity_id }, sentPath);
+          }
           replayed++;
         }
       }
@@ -6426,7 +6603,7 @@ module.exports = {
   runMarketEvidenceCycle, maybeRunDailyMarketEvidence,
   readLastGenerationRecord, triggerDistribute, triggerGenerateBook, formatDistributionAction, pollSales,
   huntGolden, readGoldenOpportunities, pickTopGoldenOpportunity, briefFromGoldenOpportunity,
-  appendGoldenHunterEvent, readGoldenHunterEvents, goldenNicheAlreadyAttempted, rankGoldenOpportunities, recentlyRejectedGoldenNiches, looksLikeHeadline, goldenScoreFloorOverride, applyGoldenScoreFloor, goldenDailyCap, goldenProductionsToday, goldenDailyAttemptCap, goldenAttemptsToday, goldenRoute, runGoldenNicheThroughChain, findLiveDuplicate, liveCatalogTitles, goldenHunterModel, isModelBudgetError, findVariantOfAttempted, readDigitalCandidates, withDigitalCandidates, digitalChainInput,
+  appendGoldenHunterEvent, readGoldenHunterEvents, goldenNicheAlreadyAttempted, goldenHunterAlertAlreadySentToday, shouldNotifyGoldenHunter, goldenAlertKey, readGoldenAlertsSent, goldenAlertAlreadySent, recordGoldenAlertSent, goldenAlertsEnabled, rankGoldenOpportunities, recentlyRejectedGoldenNiches, looksLikeHeadline, goldenScoreFloorOverride, applyGoldenScoreFloor, goldenDailyCap, goldenProductionsToday, goldenDailyAttemptCap, goldenAttemptsToday, goldenRoute, runGoldenNicheThroughChain, findLiveDuplicate, liveCatalogTitles, goldenHunterModel, isModelBudgetError, findVariantOfAttempted, readDigitalCandidates, withDigitalCandidates, digitalChainInput,
   evaluateGoldenOpportunities, getButterPrice, getOpportunityScore, getLadderOpportunityScore,
   checkProductionEngineHealth,
   checkNeedsAttention, criticalHealthReasons, workflowHealthReasons, writeNeedsAttention, clearNeedsAttention, checkGoldenStagnation,
@@ -6440,6 +6617,7 @@ module.exports = {
   notifyGoldenHunterAccepted,
   notifyFactoryRecoveryEvent,
   processPendingRetries,
+  isRetryableNotificationPayload,
   expireStaleRetries,
   dedupePendingRetries,
   formatRetryPayloadForDirectSend,

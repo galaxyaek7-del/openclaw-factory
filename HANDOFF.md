@@ -1,3 +1,47 @@
+# HANDOFF — 2026-12-04 Telegram golden-alert fix + payment audit (current)
+
+## State at handoff
+- **Priority bug fixed in code**: the repeated "الصياد الذهبي" Telegram alert (`null/100`) is now gated on a finite score, deduped persistently per opportunity, and guarded on retry replay. Old live process (spawned 2026-12-03T09:02:49Z) was stopped and replaced with the fixed code.
+- **Live processes after restart**: supervisor `34584` → `factory_loop.js` `30076`, started with `FACTORY_LIVE_PUBLISH=false`, `FACTORY_AUTO_PRODUCE=false`, `GF_AUTO_PUBLISH_APPROVED=false`. Separate supervisor `2736` → `server.js` `15288` untouched.
+- **Payment status**: HOLD. Gumroad account/DZD/BADR are FOUNDER_PROVIDED_EVIDENCE only; no verified payout or transaction. Nothing was marked collectible or verified.
+- **Truth fix**: `first_sale_orchestrator.next_action()` now returns `AWAITING_SALE` (not `DONE`) when the read-only sales reconciliation shows 0 or unknown sales.
+- Commercial truth unchanged: 0 verified sales, $0 verified revenue, 0 verified transactions.
+- TOTAL_NEW_SPEND = $0. No publishing, no payment action, no credential exposure. Not pushed.
+
+## Files changed in this session (selective)
+- `factory_loop.js` — persistent alert ledger (`data/golden_hunter_alerts_sent.json`), finite-score gate, kill switch (`data/golden_alerts.disabled` / `GF_GOLDEN_ALERTS_ENABLED=false`), retry-replay guard, exports.
+- `tests/test_factory_loop_golden.js` — null/non-numeric, persistent dedup (next-day too), kill switch, valid-new-once.
+- `scripts/first_sale_orchestrator.py` — `AWAITING_SALE` truth gate.
+- `tests/test_first_sale_orchestrator.py` — zero/unknown/positive sales tests.
+- `reports/first_revenue/04_PAYMENT_COLLECTIBILITY_AUDIT.md` — OBSERVED vs FOUNDER_PROVIDED vs UNKNOWN; free alternatives table.
+- `reports/first_revenue/07_FOUNDER_DECISIONS_REQUIRED.md` — only real approve/refuse decisions (D1–D4).
+- `reports/first_revenue/08_EVIDENCE_LEDGER.json` — E22–E30 added; valid JSON (30 entries).
+- `HANDOFF.md` — this section.
+
+## Test evidence (executed this session)
+- `python scripts/prompt_pack_tests.py` → 20/20 passed.
+- `python scripts/prompt_pack_tests.py --profile ecommerce` → 25/25 passed.
+- `node tests/test_factory_loop_golden.js` → 74 passed, ALL TESTS PASSED.
+- `node --test tests/test_founder_alert.js tests/test_process_pending_retries.js` → 19 passed.
+- `python -m pytest tests/test_first_sale_orchestrator.py -q` → 90 passed.
+- Dry run (temp ledger, no message): `null_score_sends=false`, `duplicate_sends=false`, `new_opportunity_sends=true`.
+- Full `pytest tests/` launched detached (671 Python files); it is slow (>40 min). **Re-read `C:\Users\Dell\AppData\Local\Temp\opencode\pytest_bg.txt` for the final tally before trusting a full-suite PASS.**
+
+## Disable / re-enable procedure (used)
+1. Disable alerts without deleting code: create `data/golden_alerts.disabled`, or set `GF_GOLDEN_ALERTS_ENABLED=false`.
+2. Disable the live trigger entirely: stop the factory supervisor and its child (`Stop-Process -Id <loop> ; Stop-Process -Id <supervisor>`). The supervisor respawns a child only while it is alive.
+3. Re-enable after tests: remove the marker, then start with forced-safe env:
+   `$env:SUPERVISOR_TARGET='factory_loop.js'; $env:FACTORY_LIVE_PUBLISH='false'; $env:FACTORY_AUTO_PRODUCE='false'; $env:GF_AUTO_PUBLISH_APPROVED='false'; Start-Process node -ArgumentList 'scripts/supervisor.js' -WorkingDirectory 'C:\openclaw-dasgboard'`
+   `.env` has `FACTORY_LIVE_PUBLISH=true`; dotenv does not override an already-set env var, so the forced `false` wins for this process.
+
+## Open items / next action
+1. Read the detached full-pytest tally; fix only failures caused by this session's files.
+2. Founder decision D2 (Gumroad payout profile verification) is the gating action; D1 is the cheapest demand test.
+3. Do not restore `FACTORY_LIVE_PUBLISH=true` until a per-item publish approval exists and a real sale is verified.
+4. Commit locally (selective staging only) after the full suite is read; do not push.
+
+---
+
 # HANDOFF — 2026-11-15 public lead-ingest preparation (current)
 
 ## State at handoff

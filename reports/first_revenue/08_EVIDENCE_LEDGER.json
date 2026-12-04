@@ -1,0 +1,247 @@
+{
+  "schema": "gf.first_revenue.evidence_ledger.v1",
+  "generated_at": "2026-12-04T16:05:00Z",
+  "mission": "GF-FIRST-REVENUE-003",
+  "entries": [
+    {
+      "id": "E01",
+      "claim": "No verified transaction exists.",
+      "status": "OBSERVED",
+      "source": "data/verified_transactions.jsonl (absent); gf_readonly_revenue_evidence",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "Verified revenue = 0; registry sales = 0; finance totalSales = 0."
+    },
+    {
+      "id": "E02",
+      "claim": "Factory reports 105 books on disk, 106 channel-published items, and 0 units sold.",
+      "status": "OBSERVED",
+      "source": "gf_readonly_factory_status",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "gumroad=105, paddle=1; net_revenue_usd=0; verdict=WARNING."
+    },
+    {
+      "id": "E03",
+      "claim": "Product registry contains 137 products: 116 public-listing-verified, 21 upload-completed, 0 sales.",
+      "status": "OBSERVED",
+      "source": "data/product_registry.json",
+      "observed_at": "2026-12-04T06:55:38Z",
+      "notes": "All sales_count values are 0."
+    },
+    {
+      "id": "E04",
+      "claim": "Delivery integrity passed for all 137 products.",
+      "status": "PASS",
+      "source": "data/delivery_integrity.json",
+      "observed_at": "2026-11-26T19:15:51Z",
+      "notes": "Attachment bytes fetched from CDN, hashed, parsed, size-compared. Snapshot is stale."
+    },
+    {
+      "id": "E05",
+      "claim": "82 published products are at least 30 days old with zero sales.",
+      "status": "DERIVED",
+      "source": "data/product_registry.json + 2026-12-04 reference time",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "Matches distribution dashboard drift counter published_zero_sales_past_threshold=82."
+    },
+    {
+      "id": "E06",
+      "claim": "Distribution has 263 offers: 211 eligible, 47 not eligible, 5 need review.",
+      "status": "OBSERVED",
+      "source": "data/distribution_offers.json; data/distribution_dashboard.json",
+      "observed_at": "2026-12-04T06:55:46Z",
+      "notes": "115 eligible live digital products; 0 verified published posts."
+    },
+    {
+      "id": "E07",
+      "claim": "Pinterest and TikTok are connected via Metricool but blocked by board permission.",
+      "status": "BLOCKED",
+      "source": "data/distribution_dashboard.json",
+      "observed_at": "2026-12-04T06:55:46Z",
+      "notes": "LinkedIn/Instagram not connected; X blocked by spend."
+    },
+    {
+      "id": "E08",
+      "claim": "Pinterest queue has 115 READY and 16 REJECTED items; B14-001 is first READY.",
+      "status": "OBSERVED",
+      "source": "data/pinterest_queue.json",
+      "observed_at": "2026-12-04T14:18:26Z",
+      "notes": "Board Small Business Finance Tools; B14-001 scheduled 2026-12-05T10:00 Europe/Paris; no submission recorded."
+    },
+    {
+      "id": "E09",
+      "claim": "Gumroad checkout is live and Algeria/DZD bank payout is supported by platform documentation.",
+      "status": "OBSERVED",
+      "source": "data/payment_connectivity.json; Gumroad Help 'Getting paid by Gumroad'",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "Specific account payout profile is UNKNOWN."
+    },
+    {
+      "id": "E10",
+      "claim": "Paddle checkout is blocked by incomplete onboarding.",
+      "status": "BLOCKED",
+      "source": "data/payment_connectivity.json; data/paddle_products.json",
+      "observed_at": "2026-10-02T15:14:22Z",
+      "notes": "Paddle seller country support exists in principle; payout settings unverified."
+    },
+    {
+      "id": "E11",
+      "claim": "Gumroad auth state is VERIFIED but stale.",
+      "status": "HOLD",
+      "source": "data/gumroad_auth_state.json; gf_readonly_write_gate_status",
+      "observed_at": "2026-11-22T07:42:26Z",
+      "notes": "Write gate age 1,058,835 seconds; observable decision DENY."
+    },
+    {
+      "id": "E12",
+      "claim": "Commercial proof, PMF, repeatability, and scale authorization are not established.",
+      "status": "OBSERVED",
+      "source": "config/reality.json",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "commercial_proof=UNKNOWN; repeatability=UNPROVEN; scale_authorization=NOT_GRANTED."
+    },
+    {
+      "id": "E13",
+      "claim": "First-sale task system marks all tasks DONE despite zero sales.",
+      "status": "OBSERVED",
+      "source": "data/first_sale_tasks.json",
+      "observed_at": "2026-12-04T00:11:49Z",
+      "notes": "next_action.kind=DONE and reason='all tasks completed'; this is a logical inconsistency, not proof of a sale."
+    },
+    {
+      "id": "E14",
+      "claim": "TOC and footer numbers were one lower than PDF viewer pages.",
+      "status": "OBSERVED",
+      "source": "TOC probe on book_generator.py",
+      "observed_at": "2026-12-04T14:20:00Z",
+      "notes": "First pass returned [4,6,8]; actual chapter pages were [5,7,9]."
+    },
+    {
+      "id": "E15",
+      "claim": "TOC alignment fix and stronger regression test pass.",
+      "status": "PASS",
+      "source": "book_generator.py; tests/test_book_generator_toc.py",
+      "observed_at": "2026-12-04T14:25:00Z",
+      "notes": "Targeted test: 1 passed in 2.88s. Focused regression: 41 passed in 27.06s."
+    },
+    {
+      "id": "E16",
+      "claim": "Existing prompt-pack PDFs were not regenerated after the TOC fix.",
+      "status": "HOLD",
+      "source": "books/prompt_pack_*_draft.pdf",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "Printed footer remains one lower until regeneration; no preserved build script was found."
+    },
+    {
+      "id": "E17",
+      "claim": "Prompt packs have no human quality rating.",
+      "status": "BLOCKED",
+      "source": "reports/small_products/TEST_CHECKLIST.md",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "Minimum 18/20 and 23/25 GOOD not met; no listing."
+    },
+    {
+      "id": "E18",
+      "claim": "Video V8 (thumbnails, music, analytics) is deferred behind V1-V3.",
+      "status": "BLOCKED",
+      "source": "docs/video/VIDEO_FACTORY_GAP_AND_RISK_REGISTER.md; gf_readonly_video_studio_status",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "Two local renders exist; rights UNRESOLVED; nothing publishable."
+    },
+    {
+      "id": "E19",
+      "claim": "Priority offers ranking is stale.",
+      "status": "OBSERVED",
+      "source": "data/priority_offers.json",
+      "observed_at": "2026-09-27T12:00:00Z",
+      "notes": "Four old offer codes; does not reflect B14-001 Pinterest queue."
+    },
+    {
+      "id": "E20",
+      "claim": "Gumroad catalog truth snapshot conflicts with current registry.",
+      "status": "OBSERVED",
+      "source": "data/cycle81_gumroad_catalog_truth.json; data/product_registry.json",
+      "observed_at": "2026-10-25T00:00:00Z",
+      "notes": "79 products seen in old snapshot vs 137 in current registry; reconcile before paid promotion."
+    },
+    {
+      "id": "E21",
+      "claim": "No live publishing, outreach, spend, payment-configuration change, commit, or push was performed in this mission.",
+      "status": "OBSERVED",
+      "source": "session actions",
+      "observed_at": "2026-12-04T14:30:00Z",
+      "notes": "Only read-only audits, local code/test changes, and report files were produced."
+    },
+    {
+      "id": "E22",
+      "claim": "Founder states: Gumroad account status verified; payout currency DZD; bank BADR; no actual payout received yet.",
+      "status": "FOUNDER_PROVIDED_EVIDENCE",
+      "source": "founder session message, 2026-12-04",
+      "observed_at": "2026-12-04T16:05:00Z",
+      "notes": "Accepted for planning only; not independently verified in the repo. No bank or payout record exists locally."
+    },
+    {
+      "id": "E23",
+      "claim": "No verified payout or transaction record exists; verified revenue is 0.",
+      "status": "OBSERVED",
+      "source": "data/verified_transactions.jsonl (absent); data/product_registry.json; data/gumroad_sales.json",
+      "observed_at": "2026-12-04T16:05:00Z",
+      "notes": "Payment collectibility remains HOLD until a real payout or transaction is recorded."
+    },
+    {
+      "id": "E24",
+      "claim": "The same Golden Hunter alert for 'Academic Honorarium Tax Calculator Workbook' repeated roughly every 10 minutes.",
+      "status": "OBSERVED",
+      "source": "data/department_events.jsonl (golden_hunter.founder_alert rows) and data/golden_hunter_events.jsonl",
+      "observed_at": "2026-12-04T16:05:00Z",
+      "notes": "Ticks are ~10 minutes; the live loop process was spawned 2026-12-03T09:02:49Z and matched the 09:03-09:43 repeat window."
+    },
+    {
+      "id": "E25",
+      "claim": "Root cause: digital candidates carry score=null by design, and the old notify path rendered 'null/100'; the live process predated the gating fix.",
+      "status": "DERIVED",
+      "source": "factory_loop.js huntGolden() digital branch; uncommitted gate was not loaded by the running process",
+      "observed_at": "2026-12-04T16:05:00Z",
+      "notes": "Also: per-UTC-day dedup does not satisfy 'never resend the same opportunity'."
+    },
+    {
+      "id": "E26",
+      "claim": "Alert fix implemented: finite-score gate, persistent per-opportunity ledger, operational kill switch, and retry-replay guard.",
+      "status": "PASS",
+      "source": "factory_loop.js (shouldNotifyGoldenHunter, recordGoldenAlertSent, goldenAlertsEnabled, processPendingRetries)",
+      "observed_at": "2026-12-04T16:05:00Z",
+      "notes": "Ledger file data/golden_hunter_alerts_sent.json; kill switch data/golden_alerts.disabled or GF_GOLDEN_ALERTS_ENABLED=false."
+    },
+    {
+      "id": "E27",
+      "claim": "Targeted tests pass for the alert fix.",
+      "status": "PASS",
+      "source": "node tests/test_factory_loop_golden.js; node --test tests/test_founder_alert.js tests/test_process_pending_retries.js",
+      "observed_at": "2026-12-04T16:05:00Z",
+      "notes": "74 passed (golden harness); 19 passed (alert + retry). Includes null, non-numeric, duplicate, kill-switch, and valid-new-once cases."
+    },
+    {
+      "id": "E28",
+      "claim": "The live factory_loop was stopped and restarted with the fixed code, with FACTORY_LIVE_PUBLISH=false forced.",
+      "status": "OBSERVED",
+      "source": "process list and supervisor log: supervisor 34584 -> factory_loop 30076; [supervisor] spawn factory_loop.js",
+      "observed_at": "2026-12-04T15:51:07Z",
+      "notes": "Old supervisor 3324 and loop 34472 stopped. FACTORY_AUTO_PRODUCE=false; GF_AUTO_PUBLISH_APPROVED=false."
+    },
+    {
+      "id": "E29",
+      "claim": "Dry-run proof: a null score does not send, a duplicate does not send, a genuinely new opportunity would send.",
+      "status": "PASS",
+      "source": "node one-liner using factory_loop.shouldNotifyGoldenHunter with a temp ledger",
+      "observed_at": "2026-12-04T16:05:00Z",
+      "notes": "Output: null_score_sends=false, duplicate_sends=false, new_opportunity_sends=true. No real message sent."
+    },
+    {
+      "id": "E30",
+      "claim": "First-sale orchestrator no longer reports DONE when sales reconciliation shows zero or unknown sales.",
+      "status": "PASS",
+      "source": "scripts/first_sale_orchestrator.py next_action(); tests/test_first_sale_orchestrator.py",
+      "observed_at": "2026-12-04T16:05:00Z",
+      "notes": "90 passed. Zero/unknown -> AWAITING_SALE; positive -> DONE."
+    }
+  ]
+}

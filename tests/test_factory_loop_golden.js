@@ -32,6 +32,7 @@ const path = require('path');
 const os = require('os');
 
 const fl = require('../factory_loop.js');
+const founderAlert = require('../lib/founder_alert.js');
 
 let passed = 0;
 async function test(name, fn) {
@@ -370,6 +371,76 @@ async function main() {
     const q = path.join(tmpDir, 'events_dedupe_old.jsonl');
     require('fs').writeFileSync(q, JSON.stringify({ ...skip, timestamp: '2026-11-05T10:00:00.000Z' }) + String.fromCharCode(10));
     assert.ok(!fl.appendGoldenHunterEvent(skip, q, DEP_EVENTS_PATH)._deduped);
+  });
+
+  await test('founder alert gate: null/non-numeric score never notifies', () => {
+    const p = path.join(tmpDir, 'alert_null.jsonl');
+    const sent = path.join(tmpDir, 'alert_null_sent.json');
+    const env = { GF_GOLDEN_ALERTS_ENABLED: 'true' };
+    const none = path.join(tmpDir, 'none.disabled');
+    assert.strictEqual(fl.shouldNotifyGoldenHunter(' Academic Honorarium ', { ok: true, accepted: true, score: null }, p, Date.now(), sent, env, none), false);
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('Academic Honorarium', { ok: true, accepted: true }, p, Date.now(), sent, env, none), false);
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('Academic Honorarium', { ok: true, accepted: true, score: '60' }, p, Date.now(), sent, env, none), false);
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('Academic Honorarium', { ok: true, accepted: true, score: 60 }, p, Date.now(), sent, env, none), true);
+  });
+
+  await test('founder alert gate: persistent dedup — never resend the same opportunity, even next day', () => {
+    const p = path.join(tmpDir, 'alert_dedupe.jsonl');
+    const sent = path.join(tmpDir, 'alert_dedupe_sent.json');
+    const env = { GF_GOLDEN_ALERTS_ENABLED: 'true' };
+    const none = path.join(tmpDir, 'none.disabled');
+    const now = Date.parse('2026-12-03T09:00:00.000Z');
+    // A failed delivery does not suppress.
+    fl.appendGoldenHunterEvent({ action: 'founder_alert', niche: 'Academic Honorarium', event: 'not_delivered', timestamp: '2026-12-03T08:43:00.000Z' }, p, DEP_EVENTS_PATH);
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('Academic Honorarium', { ok: true, accepted: true, score: 60 }, p, now, sent, env, none), true);
+    // A real delivery is recorded persistently.
+    fl.recordGoldenAlertSent('Academic Honorarium', { ok: true, accepted: true, score: 60 }, sent, now);
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('academic honorarium', { ok: true, accepted: true, score: 60 }, p, now, sent, env, none), false);
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('Academic Honorarium', { ok: true, accepted: true, score: 60 }, p, Date.parse('2026-12-04T00:01:00.000Z'), sent, env, none), false, 'still deduped next day');
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('Other Niche', { ok: true, accepted: true, score: 60 }, p, now, sent, env, none), true);
+    // Explicit ids beat niche: a new opportunity id with the same niche is new.
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('Academic Honorarium', { ok: true, accepted: true, score: 60, opportunity_id: 'OPP-2' }, p, now, sent, env, none), true);
+  });
+
+  await test('founder alert gate: kill switch disables without touching the scheduler', () => {
+    const p = path.join(tmpDir, 'alert_switch.jsonl');
+    const sent = path.join(tmpDir, 'alert_switch_sent.json');
+    const flag = path.join(tmpDir, 'alerts.disabled');
+    fs.writeFileSync(flag, '');
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('N', { ok: true, accepted: true, score: 60 }, p, Date.now(), sent, {}, flag), false);
+    assert.strictEqual(fl.shouldNotifyGoldenHunter('N', { ok: true, accepted: true, score: 60 }, p, Date.now(), sent, { GF_GOLDEN_ALERTS_ENABLED: 'false' }, path.join(tmpDir, 'none.disabled')), false);
+  });
+
+  await test('notifyGoldenHunterAccepted: null score is suppressed before any Telegram/n8n send', async () => {
+    const original = founderAlert.sendFounderAlert;
+    let calls = 0;
+    founderAlert.sendFounderAlert = async () => { calls++; return { delivered: true }; };
+    try {
+      const r = await fl.notifyGoldenHunterAccepted('Academic Honorarium', { ok: true, accepted: true, score: null }, { sentPath: path.join(tmpDir, 'n_null_sent.json'), disabledPath: path.join(tmpDir, 'none.disabled'), env: { GF_GOLDEN_ALERTS_ENABLED: 'true' } });
+      assert.strictEqual(r.attempted, false);
+      assert.strictEqual(r.suppressed, true);
+      assert.strictEqual(calls, 0);
+    } finally {
+      founderAlert.sendFounderAlert = original;
+    }
+  });
+
+  await test('notifyGoldenHunterAccepted: a valid new opportunity is sent exactly once', async () => {
+    const original = founderAlert.sendFounderAlert;
+    let calls = 0;
+    founderAlert.sendFounderAlert = async () => { calls++; return { delivered: true, channel: 'telegram_direct' }; };
+    const sent = path.join(tmpDir, 'n_once_sent.json');
+    const opts = { sentPath: sent, disabledPath: path.join(tmpDir, 'none.disabled'), env: { GF_GOLDEN_ALERTS_ENABLED: 'true' } };
+    try {
+      const first = await fl.notifyGoldenHunterAccepted('Valid Niche', { ok: true, accepted: true, score: 72 }, opts);
+      const second = await fl.notifyGoldenHunterAccepted('Valid Niche', { ok: true, accepted: true, score: 72 }, opts);
+      assert.strictEqual(first.delivered, true);
+      assert.strictEqual(second.suppressed, true);
+      assert.strictEqual(second.reason, 'already_sent');
+      assert.strictEqual(calls, 1);
+    } finally {
+      founderAlert.sendFounderAlert = original;
+    }
   });
 
   await test('rankGoldenOpportunities: one entry per niche, best first, SKIP and excluded niches left out, ladder-accepted before all', () => {

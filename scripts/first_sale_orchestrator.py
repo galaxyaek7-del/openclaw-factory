@@ -1292,7 +1292,16 @@ def next_action(state) -> dict:
         return {"kind": "BLOCKED", "action": None,
                 "reason": "all remaining work is blocked or awaiting reconciliation",
                 "blocked_by": summary}
-    return {"kind": "DONE", "action": None, "reason": "all tasks completed"}
+    # Truth First: completing every pipeline step is not a sale. The read-only
+    # sales reconciliation task records the only authoritative count available
+    # here. Zero sales (or an unknown count) must read as AWAITING_SALE, never
+    # DONE -- the mission's success definition is FIRST_SALE_VERIFIED.
+    sales_check = (tasks.get("sales_ledger_check") or {}).get("result") or {}
+    sales = sales_check.get("sales")
+    if isinstance(sales, bool) or not isinstance(sales, int) or sales <= 0:
+        return {"kind": "AWAITING_SALE", "action": None,
+                "reason": "all pipeline tasks completed; zero verified sales recorded — awaiting first real sale"}
+    return {"kind": "DONE", "action": None, "reason": "all tasks completed and a verified sale exists"}
 
 
 RECHECKABLE_BLOCKERS = (BLOCKER_EXTERNAL_CAPABILITY, BLOCKER_AUTHORIZATION)
