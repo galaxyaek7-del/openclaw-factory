@@ -1,6 +1,6 @@
 {
   "schema": "gf.first_revenue.evidence_ledger.v1",
-  "generated_at": "2026-12-04T17:01:55Z",
+  "generated_at": "2026-12-04T17:24:36Z",
   "mission": "GF-FIRST-REVENUE-003",
   "entries": [
     {
@@ -266,6 +266,30 @@
       "source": "commercial_governance.py:97-146; repo-wide grep for record_transaction callers",
       "observed_at": "2026-12-04T17:01:55Z",
       "notes": "Prior CYCLE27 report logged this as D4; restored here as D5. poll_sales.py records to sales_ledger only."
+    },
+    {
+      "id": "E34",
+      "claim": "Doctor round 2026-12-04T17:13:27Z: one agent-owned problem (connector intake 169.8 h stale); four unpublished commits; no site drift; no crashes.",
+      "status": "OBSERVED",
+      "source": "python scripts/doctor_round.py",
+      "observed_at": "2026-12-04T17:13:27Z",
+      "notes": "Needs founder: production switch, publish switches, Amazon affiliate, kids YouTube, kill criterion C1. Agents: $0.1085/646 calls; scout flagged DEGRADED/CONTRACT_FAILURES from historical tasks (last 2026-12-01), not a current failure."
+    },
+    {
+      "id": "E35",
+      "claim": "All 21 UPLOAD_COMPLETED products are published:false on Gumroad; an HTTP 200 public URL is a draft/preview, not proof of publication.",
+      "status": "OBSERVED",
+      "source": "scripts/verify_registry_publication.py (GET /v2/products/:id); 12 tests passed",
+      "observed_at": "2026-12-04T17:24:36Z",
+      "notes": "21/21 CONFIRMED_UNPUBLISHED; registry state is correct. No registry state changed. Public URLs returned 200 with matching price."
+    },
+    {
+      "id": "E36",
+      "claim": "No unpublished draft is queued as READY for Pinterest.",
+      "status": "PASS",
+      "source": "data/pinterest_queue.json cross-check against the 21 UPLOAD_COMPLETED ids",
+      "observed_at": "2026-12-04T17:24:36Z",
+      "notes": "0 hits. The queue does not send traffic to a confirmed draft."
     }
   ]
 }
