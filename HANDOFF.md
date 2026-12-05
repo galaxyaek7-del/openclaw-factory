@@ -1,6 +1,8 @@
 # HANDOFF — 2026-12-04 Telegram golden-alert fix + payment audit (current)
 
 ## State at handoff
+- **CI is green on the pushed commit `71dd268c`**: GitHub Actions PASS, 36/36 jobs, both runs (collected 2026-12-04T18:11:49Z); local main in sync with origin/main.
+- **Gumroad payout diagnostic corrected and re-run (read-only)**: the script read only page 1 and reported 10 products; it now paginates and observes **137 products / 14 pages / 116 published**, **0 sales / $0.00**, `/v2/payouts` 200 with an empty list, and `/v2/balance` + `/v2/account` 404. The payouts list is readable and empty (consistent with 0 sales); bank-account and identity verification remain founder gate **D2**, founder-account-only. Also fixed: sale revenue now uses Gumroad's decimal `price` (was `amount`/100) and payout-readability no longer goes true merely because `/v2/user` returned 200.
 - **Priority bug fixed in code**: the repeated "الصياد الذهبي" Telegram alert (`null/100`) is now gated on a finite score, deduped persistently per opportunity, and guarded on retry replay. Old live process (spawned 2026-12-03T09:02:49Z) was stopped and replaced with the fixed code.
 - **Live processes after restart**: supervisor `34584` → `factory_loop.js` `30076`, started with `FACTORY_LIVE_PUBLISH=false`, `FACTORY_AUTO_PRODUCE=false`, `GF_AUTO_PUBLISH_APPROVED=false`. Separate supervisor `2736` → `server.js` `15288` untouched.
 - **Payment status**: HOLD. Gumroad account/DZD/BADR are FOUNDER_PROVIDED_EVIDENCE only; no verified payout or transaction. Nothing was marked collectible or verified.
@@ -25,6 +27,9 @@
 - `tests/test_pending_verified_sales.py` — 12 tests: empty, pending, already-verified, test/simulation exclusion, duplicate delivery, malformed lines, missing id, unknown amount, JSON CLI.
 - `scripts/verify_registry_publication.py` — read-only `GET /v2/products/:id` check of registry `published` vs Gumroad; no writes, no purchases.
 - `tests/test_verify_registry_publication.py` — 12 tests: confirmed published/unpublished, stale registry both directions, deleted, no id, API error, price mismatch, filters, summary.
+- `scripts/gumroad_payout_diagnostic.py` — read-only; paginated inventory, decimal-dollar sales, payout-surface classification; token never printed.
+- `tests/test_gumroad_payout_diagnostic.py` — 8 tests: pagination, field fallbacks, repeated page key, partial HTTP error, payouts vs user profile, dollar revenue, token redaction.
+- `reports/first_revenue/08_EVIDENCE_LEDGER.json` — E37 (CI PASS) and E38 (payout diagnostic) added; 38 entries.
 - `HANDOFF.md` — this section.
 
 ## Test evidence (executed this session)
@@ -35,6 +40,9 @@
 - `python -m pytest tests/test_first_sale_orchestrator.py -q` → 90 passed.
 - `python -m pytest tests/test_pending_verified_sales.py -q` → 12 passed.
 - `python -m pytest tests/test_verify_registry_publication.py -q` → 12 passed.
+- `python -m pytest tests/test_gumroad_payout_diagnostic.py -q` → 8 passed.
+- `python scripts/gumroad_payout_diagnostic.py` (read-only live) → 137 products / 14 pages / 116 published; 0 sales / $0.00; payouts list 200 empty; balance/account 404.
+- `node --test tests/test_umrah_assistant.js tests/test_umrah_agency.js tests/test_umrah_onboarding.js tests/test_umrah_pilot_pack.js` → 56/56 passed (phase-2 baseline re-checked).
 - `python scripts/verify_registry_publication.py --json` (read-only live `GET /v2/products/:id`) → 21/21 `CONFIRMED_UNPUBLISHED`; 0 purchases, 0 writes, token not printed.
 - `python scripts/doctor_round.py` → 1 agent problem (connector intake 169.8 h stale; no connector tools in session); 4 unpublished commits; 0 site drift; 0 crashes.
 - `python -m pytest tests/test_systeme_affiliate.py -q` (isolated) → 22 passed (passes alone; fails only in the full run).

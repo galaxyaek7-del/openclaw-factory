@@ -1,6 +1,6 @@
 {
   "schema": "gf.first_revenue.evidence_ledger.v1",
-  "generated_at": "2026-12-04T17:24:36Z",
+  "generated_at": "2026-12-04T18:18:10Z",
   "mission": "GF-FIRST-REVENUE-003",
   "entries": [
     {
@@ -290,6 +290,22 @@
       "source": "data/pinterest_queue.json cross-check against the 21 UPLOAD_COMPLETED ids",
       "observed_at": "2026-12-04T17:24:36Z",
       "notes": "0 hits. The queue does not send traffic to a confirmed draft."
+    },
+    {
+      "id": "E37",
+      "claim": "CI is green on the pushed commit 71dd268c.",
+      "status": "PASS",
+      "source": "gf_readonly_ci_status / GitHub Actions on galaxyaek7-del/openclaw-factory",
+      "observed_at": "2026-12-04T18:11:49Z",
+      "notes": "36/36 jobs success on both runs; local main in sync with origin/main."
+    },
+    {
+      "id": "E38",
+      "claim": "The complete Gumroad inventory is observable and there are still 0 sales; the payouts list is readable and empty.",
+      "status": "OBSERVED",
+      "source": "scripts/gumroad_payout_diagnostic.py (read-only, 14 pages)",
+      "observed_at": "2026-12-04T18:18:10Z",
+      "notes": "137 products / 14 pages / 116 published; sales count 0, gross $0.00. /v2/payouts 200 with an empty list; /v2/balance and /v2/account 404, so bank-account and identity verification stay founder-only. Fixed the script's page-1-only count (reported 10) and its payout-readability boolean (was true only because /v2/user returned 200)."
     }
   ]
 }
