@@ -19,7 +19,7 @@ Evidence classes used below:
 | Gumroad sales | **0** | `data/gumroad_sales.json` transactions empty. |
 | Gumroad auth state | **VERIFIED but stale** | `data/gumroad_auth_state.json` at 2026-11-22; write gate age ~1,058,835 s at audit time. |
 | Gumroad payout route (platform docs) | **Algeria / DZD supported** | Gumroad Help, “Getting paid by Gumroad”: lists `Algeria | DZD` under bank payouts; says Payoneer, Wise, check, money order, and wire transfer are not supported. |
-| Gumroad payout account (specific seller) | **UNVERIFIED** | `data/payment_connectivity.json`: “payouts: UNKNOWN (dashboard-only; folds into first sale)”. |
+| Gumroad payout account (specific seller) | **UNVERIFIED** | Read-only `GET /v2/payouts` returns 200 with an empty list (0 payouts, consistent with 0 sales); `/v2/balance` and `/v2/account` return 404, so bank-account/identity approval stays founder-account-only. |
 | Gumroad fees | **PARTIALLY KNOWN** | `config/economics.json` uses a 90% royalty. Actual payout/FX/bank fees are UNKNOWN. |
 | Paddle checkout | **BLOCKED** | `data/payment_connectivity.json`: onboarding incomplete. |
 | Paddle API | **CONNECTED** | Key valid; 7 products listed. |
