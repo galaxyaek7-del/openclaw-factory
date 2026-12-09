@@ -61,6 +61,12 @@ PY_TESTS = [
     # regression there silently changes which backend every LLM route calls.
     # Verified green (4 passed) before listing.
     "test_deepseek_client",
+    # 2026-12-09: the two Node registries vs mission_control_api._ENDPOINTS.
+    # Nothing cross-checked them, so a section renamed on one side only ships
+    # as a Mission Control button that fails at click time. Hand-audited clean
+    # (0 missing of 7 action + 206 service sections); this keeps it true.
+    # Mutation-proven: a bogus section in ACTION_REGISTRY fails it. 0.6s.
+    "test_registry_dispatch",
     # 2026-12-09: the gate was curated and deliberately small (52 of 675 test
     # files), which is fine — CLAUDE.md forbids running the whole bundle at once.
     # But it had left out two categories that a regression in either would ship
