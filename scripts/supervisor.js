@@ -181,17 +181,64 @@ function heartbeatAgeMs(file, now = Date.now()) {
   try { return now - fs.statSync(file).mtimeMs; } catch { return 0; } // a missing file is not proof of a hang
 }
 
+// Hang verdict, split out so the sleep false-positive can be tested without a real
+// suspended machine (2026-12-09).
+//
+// Real finding: every hung_child_killed in supervisor.log landed on the exact second
+// Windows left modern standby (Kernel-Power 506/507): 06:45:41, 21:40:59, 16:34:27,
+// 06:33:24, 02:29:50 — ages of 4 to 11 hours against a 45-minute STALE_MS. Node's timers
+// do not fire while the system is suspended, so the child is not hung at all: it is
+// frozen by the OS, and the first check after resume sees only wall-clock age and
+// SIGKILLs a healthy loop mid-task. That kill is what produced NEEDS_CONFIRMATION
+// (2026-12-08, manual resolve), the aborted founder alert seconds after respawn while
+// the network was still resuming ("This operation was aborted", channel none), and the
+// 6h silent gap in factory_loop.log.
+//
+// So the watchdog distinguishes two clocks: wall-clock age (what statSync gives) and
+// awake age (age minus the stretch the watchdog itself could not observe). A gap much
+// larger than one interval means the system was suspended during it; only the awake
+// portion counts toward STALE_MS. A hang that began before the sleep still kills,
+// because its awake age keeps the pre-sleep silence; a loop merely frozen by standby
+// does not. On a suspension with no kill the heartbeat is rebased to now - awakeAge so
+// the next check continues counting awake time instead of re-charging the sleep.
+const SUSPENSION_DRIFT_FACTOR = 3;
+
+function hangVerdict({ ageMs, driftMs, intervalMs, staleMs }) {
+  const suspension = driftMs > intervalMs * SUSPENSION_DRIFT_FACTOR;
+  const gapMs = suspension ? Math.max(0, driftMs - intervalMs) : 0;
+  const awakeAgeMs = Math.max(0, ageMs - gapMs);
+  return { suspension, gapMs, awakeAgeMs, kill: awakeAgeMs > staleMs, ageMs };
+}
+
 function startHangWatchdog() {
   if (!HEARTBEAT_FILE) return null;
+  const intervalMs = Math.min(60 * 1000, Math.max(1000, Math.floor(STALE_MS / 4)));
+  let lastCheckAt = Date.now();
   const t = setInterval(() => {
+    const now = Date.now();
+    // lastCheckAt is deliberately not advanced while skipped: drift has to keep
+    // spanning the skipped stretch, or a suspension could never be noticed.
     if (stopping || !child || child.killed) return;
-    const age = heartbeatAgeMs(HEARTBEAT_FILE);
-    if (age > STALE_MS) {
-      log({ event: 'hung_child_killed', heartbeat: path.basename(HEARTBEAT_FILE), age_ms: Math.round(age) });
-      try { child.kill('SIGKILL'); } catch { /* the exit handler restarts it */ }
-      try { fs.utimesSync(HEARTBEAT_FILE, new Date(), new Date()); } catch { /* best effort: avoids an immediate re-kill of the new child */ }
+    const driftMs = now - lastCheckAt;
+    lastCheckAt = now;
+    const ageMs = heartbeatAgeMs(HEARTBEAT_FILE, now);
+    const v = hangVerdict({ ageMs, driftMs, intervalMs, staleMs: STALE_MS });
+    if (v.suspension) {
+      log({ event: 'hang_watch_suspension_gap', heartbeat: path.basename(HEARTBEAT_FILE),
+        drift_ms: Math.round(driftMs), gap_ms: Math.round(v.gapMs),
+        age_ms: Math.round(ageMs), awake_age_ms: Math.round(v.awakeAgeMs), kill: v.kill });
+      if (!v.kill) {
+        // Rebase so the sleep is charged once, not on every later check.
+        try { const m = new Date(now - v.awakeAgeMs); fs.utimesSync(HEARTBEAT_FILE, m, m); } catch { /* best effort */ }
+      }
     }
-  }, Math.min(60 * 1000, Math.max(1000, Math.floor(STALE_MS / 4))));
+    if (v.kill) {
+      log({ event: 'hung_child_killed', heartbeat: path.basename(HEARTBEAT_FILE), age_ms: Math.round(ageMs),
+        awake_age_ms: Math.round(v.awakeAgeMs), gap_ms: Math.round(v.gapMs), suspension: v.suspension });
+      try { child.kill('SIGKILL'); } catch { /* the exit handler restarts it */ }
+      try { fs.utimesSync(HEARTBEAT_FILE, new Date(now), new Date(now)); } catch { /* best effort: avoids an immediate re-kill of the new child */ }
+    }
+  }, intervalMs);
   t.unref();
   return t;
 }
@@ -234,4 +281,4 @@ if (require.main === module) {
   startStopWatch();
 }
 
-module.exports = { heartbeatAgeMs, startHangWatchdog, startStopWatch, stopFilePresent, rotateLog, spawnChild, withinCrashLoopLimit, restartTimestamps, MAX_RESTARTS, WINDOW_MS, alertCrashRestart, alertGivingUp };
+module.exports = { heartbeatAgeMs, hangVerdict, startHangWatchdog, startStopWatch, stopFilePresent, rotateLog, spawnChild, withinCrashLoopLimit, restartTimestamps, MAX_RESTARTS, WINDOW_MS, alertCrashRestart, alertGivingUp };

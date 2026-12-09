@@ -33,11 +33,84 @@ PY_TESTS = [
     "test_gumroad_publisher", "test_product_registry", "test_simulate_first_signal", "test_autonomy_selfcheck", "test_autonomy_daily",
     "test_founder_digest", "test_doctor_round", "test_connector_intake", "test_listing_health", "test_company_scorecard",
     "test_company_protection_check", "test_global_readiness_audit", "test_auto_publish_site", "test_auto_publish_site_tree",
-    "test_tool_pages_daily", "test_n8n_workflow_health", "test_n8n_notification_selfcheck", "test_telegram_bind", "test_telegram_direct",
-    "test_unpublish_duplicate_listing", "test_unpublish_zero_price_listings", "test_repair_listing_mojibake", "test_arms_exercise_coverage", "test_research_chain_daily", "test_data_integrity_check", "test_funnel_report", "test_digital_discovery", "test_attach_pending_covers", "test_untracked_source_snapshot", "test_build_bundle", "test_agent_kpis",
+    "test_tool_pages_daily", "test_n8n_workflow_health", "test_n8n_sensing_catchup", "test_n8n_notification_selfcheck", "test_telegram_bind", "test_telegram_direct",
+    "test_unpublish_duplicate_listing", "test_unpublish_zero_price_listings", "test_repair_listing_mojibake", "test_arms_exercise_coverage", "test_research_chain_daily", "test_data_integrity_check", "test_funnel_report", "test_digital_discovery",     "test_attach_pending_covers", "test_untracked_source_snapshot", "test_build_bundle", "test_agent_kpis",
+    "test_pinterest_queue", "test_pin_destination_audit", "test_metricool_payload", "test_social_distribution",
+    # 2026-12-09: classify() gained the delivery_integrity cross-reference and
+    # n8n_workflow_health gained the MANUAL_ONLY verdict — both were unguarded.
+    "test_gumroad_delivery_audit",
+    # 2026-12-09: the MCP read-only tools were never gated either, which is how
+    # LOG_SOURCES["server_errors"] shipped pointing at a file nothing wrote and
+    # stayed dead. The guard that now catches it lives in this file.
+    "test_gf_mcp_tools",
+    # 2026-12-09: the connector intake path. The operating doctrine requires a
+    # connector round every session. test_connector_intake and
+    # test_metricool_payload were already gated above; the other four were not,
+    # so a regression in the registry, the live-connector engine, Paddle or the
+    # payment-evidence path would have shipped silent.
+    "test_connector_registry", "test_live_connectors",
+    "test_paddle_connector", "test_payment_evidence_connector",
+    # 2026-12-09: these four cover code that was changed or relied on during the
+    # 2026-12-09 session and were still ungated — the error handler and the crash
+    # handlers both exercise server.js, health_checks.js decides what /health
+    # reports, and start_factory_supervised.ps1 is how the factory is brought back
+    # up after a /STOP.
+    "test_start_factory_supervised",
+    # 2026-12-09: the DeepSeek provider path. server.js now resolves its model
+    # through lib/llm_client.js -> lib/agent_runtime.js::activeProvider, so a
+    # regression there silently changes which backend every LLM route calls.
+    # Verified green (4 passed) before listing.
+    "test_deepseek_client",
+    # 2026-12-09: the gate was curated and deliberately small (52 of 675 test
+    # files), which is fine — CLAUDE.md forbids running the whole bundle at once.
+    # But it had left out two categories that a regression in either would ship
+    # silent and expensive: the security suite, and the money-path write gates.
+    # All 11 below were verified passing before being listed (133 tests, 12.87s).
+    # path_safety guards the book_generator output path; publish_protection and
+    # release_gate are the doctrine's publish gates; approve_products is what
+    # actually records a named approval; truth_first/reality_audit are the two
+    # modules that keep numbers honest.
+    "test_path_safety", "test_publish_protection", "test_release_gate",
+    "test_approve_products", "test_gf_ops_smoke", "test_write_guard",
+    "test_publish_queue_write_gate", "test_platform_write_gate",
+    "test_connection_verifier", "test_truth_first", "test_reality_audit",
 ]
+# 2026-12-09: the supervisor and the founder-alert path were never gated even
+# though the supervisor is what killed the loop five times. Guard both, plus the
+# hang-watchdog fix that charges modern-standby sleep instead of killing a
+# healthy child on resume.
 JS_TESTS = ["test_factory_loop_demand_gate", "test_attribution_filter", "test_ops_retry", "test_telegram_direct",
-            "test_factory_loop_ops_daily_control", "test_umrah_assistant", "test_umrah_agency", "test_scout_brief_v2", "test_gf_outbound_utm"]
+            "test_factory_loop_ops_daily_control", "test_umrah_assistant", "test_umrah_agency", "test_scout_brief_v2", "test_gf_outbound_utm",
+            "test_run_node_script",
+            "test_supervisor", "test_supervisor_stop_rotation", "test_supervisor_hang_watchdog",
+            "test_founder_alert", "test_pending_founder_alerts",
+            # 2026-12-09: the writer behind the whitelisted `server_errors` source.
+            "test_server_error_log",
+            # 2026-12-09: the half the module test cannot see — that server.js
+            # actually calls it. The whole defect was a whitelisted source whose
+            # file nothing wrote; a test of lib/server_error_log.js alone would
+            # have passed while the wiring stayed missing.
+            "test_server_error_log_wiring",
+            # 2026-12-09: the server's own error/crash paths, the health checks
+            # behind /health, and the agent runtime — all touched or relied on in
+            # this session and all previously ungated. test_agent_chain_e2e is the
+            # file whose fixtures once landed in data/agent_executions.jsonl.
+            "test_server_error_handler", "test_server_crash_handlers",
+            "test_health_checks", "test_agent_runtime", "test_agent_chain_e2e",
+            # 2026-12-09: the JS half of the provider path (lib/llm_client.js).
+            # Verified green (4/4) before listing.
+            "test_llm_client",
+            # 2026-12-09: same gap as the Python side — security and core
+            # infrastructure were never gated. jsonl is the read path every
+            # ledger uses; factory_heartbeat_stop is the heartbeat the hang
+            # watchdog charges against, so a regression there re-opens the
+            # 5-kill defect this session fixed; health_trend backs /health.
+            # All 11 verified passing before being listed.
+            "test_jsonl", "test_factory_heartbeat_stop",
+            "test_factory_loop_log_rotation", "test_health_trend",
+            "test_p0_security", "test_login_security", "test_security_p1",
+            "test_security_factory_qa_auth", "test_index_html_xss_fix",
+            "test_ingestion_hardening", "test_harden_file_acls"]
 
 
 def _run(cmd, timeout):

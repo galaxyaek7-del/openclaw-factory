@@ -13,7 +13,14 @@ separate facts per workflow and calls a workflow OK only when all hold:
   5. business_op  the node that calls server.js returned {"success": true}
 
 A workflow with no execution evidence is UNKNOWN, never OK. A workflow whose
-latest success is older than its window is STALE.
+latest success is older than its window is STALE. A workflow whose only trigger
+is n8n's manual "Execute workflow" button and that has never been pressed is
+MANUAL_ONLY — a tool nobody ran, which is a different fact from a scheduled or
+webhook workflow with no evidence, where the thing that should have run it did
+not (2026-12-09: 01_Market_Scout was reported UNKNOWN/no execution evidence for
+months although its trigger is manual and the factory scouts in
+golden_hunter/digital_discovery.py, while 03_Production_Notify stays UNKNOWN
+because a webhook nobody calls is a real gap).
 
 Read-only by construction: it copies ~/.n8n/database.sqlite (+ -wal/-shm) to a
 private temp dir, opens the COPY read-only, and deletes the copy afterwards. It
@@ -111,6 +118,24 @@ def service_up(url=HEALTHZ_URL, timeout=5):
         return False
 
 
+def is_manual_trigger(nodes_raw):
+    """True only when the workflow's trigger is n8n's manual execute button.
+
+    n8n stores `nodes` as JSON text. Any shape we cannot read returns False, so
+    an unreadable column degrades to the older UNKNOWN answer rather than
+    claiming a workflow is manual when it might be scheduled or a webhook.
+    """
+    if not nodes_raw:
+        return False
+    try:
+        nodes = json.loads(nodes_raw)
+    except (ValueError, TypeError):
+        return False
+    if not isinstance(nodes, list):
+        return False
+    return any(isinstance(n, dict) and n.get("type") == "n8n-nodes-base.manualTrigger" for n in nodes)
+
+
 def snapshot_db(src_dir=N8N_DIR):
     tmp = Path(tempfile.mkdtemp(prefix="gf_n8n_health_"))
     for f in DB_FILES:
@@ -131,13 +156,16 @@ def assess(db_path, now=None, healthz=None, targets=None):
     # alone if a published version is recorded.
     wf_cols = {r[1] for r in con.execute("pragma table_info(workflow_entity)")}
     has_active_version = "activeVersionId" in wf_cols
-    wf_select = "select id, active" + (", activeVersionId" if has_active_version else "") + " from workflow_entity where name=?"
+    has_nodes = "nodes" in wf_cols
+    wf_select = "select id, active" + (", activeVersionId" if has_active_version else "") \
+        + (", nodes" if has_nodes else "") + " from workflow_entity where name=?"
     out = {"generated_at": now.isoformat(timespec="seconds"), "service_up": healthz, "workflows": {}}
     for name, (interval, node) in targets.items():
         rec = {"active": None, "last_status": None, "last_started_at": None,
                "last_success_at": None, "freshness": "UNKNOWN", "business_op": "UNKNOWN",
                "business_detail": None, "last_error": None, "runs_total": 0,
-               "errors_total": 0, "verdict": "UNKNOWN", "reasons": []}
+               "errors_total": 0, "verdict": "UNKNOWN", "reasons": [],
+               "manual_trigger": None}
         wf = con.execute(wf_select, (name,)).fetchone()
         if not wf:
             rec["reasons"].append("workflow not found")
@@ -147,6 +175,7 @@ def assess(db_path, now=None, healthz=None, targets=None):
         active_version = bool(wf["activeVersionId"]) if has_active_version else False
         rec["active"] = active_column or active_version
         rec["active_source"] = "active" if active_column else ("activeVersionId" if active_version else "none")
+        rec["manual_trigger"] = is_manual_trigger(wf["nodes"]) if has_nodes else None
         rows = con.execute(
             "select e.id, e.status, e.startedAt, d.data from execution_entity e "
             "left join execution_data d on d.executionId=e.id where e.workflowId=? "
@@ -193,7 +222,7 @@ def assess(db_path, now=None, healthz=None, targets=None):
         if not rec["active"]:
             reasons.append("workflow not active")
         if not rows:
-            reasons.append("no execution evidence")
+            reasons.append("manual trigger, never executed" if rec["manual_trigger"] else "no execution evidence")
         elif rec["last_status"] != "success":
             reasons.append(f"latest execution {rec['last_status']}")
         if rec["freshness"] == "STALE":
@@ -202,7 +231,7 @@ def assess(db_path, now=None, healthz=None, targets=None):
             reasons.append(f"business operation {rec['business_op']}")
 
         if not rows:
-            rec["verdict"] = "UNKNOWN"
+            rec["verdict"] = "MANUAL_ONLY" if rec["manual_trigger"] else "UNKNOWN"
         elif rec["last_status"] in ("error", "crashed"):
             rec["verdict"] = "FAILING"
         elif rec["freshness"] == "STALE":

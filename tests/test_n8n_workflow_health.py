@@ -165,6 +165,101 @@ class TestRedaction(unittest.TestCase):
         self.assertEqual(h.redact("access to env vars denied"), "access to env vars denied")
 
 
+class TestManualTrigger(unittest.TestCase):
+    """UNKNOWN means "the thing that should have run it did not".
+
+    A workflow whose only trigger is n8n's manual execute button and that has
+    never been pressed is a tool nobody ran — a different, knowable fact
+    (2026-12-09: 01_Market_Scout was labelled UNKNOWN for months while its real
+    trigger is manual; 03_Production_Notify, a webhook nobody calls, must keep
+    UNKNOWN because that one is a real gap).
+    """
+
+    def setUp(self):
+        self._dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self._dir.cleanup)
+        self.db = Path(self._dir.name) / "database.sqlite"
+        self.con = sqlite3.connect(self.db)
+        # Registered after the directory cleanup so it runs first: SQLite holds the
+        # file open, and Windows refuses to delete a file another process holds.
+        self.addCleanup(self.con.close)
+        self.con.executescript("""
+            create table workflow_entity (id text, name text, active integer, nodes text);
+            create table execution_entity (id integer, workflowId text, status text, startedAt text);
+            create table execution_data (executionId integer, data text);
+        """)
+        self.con.commit()
+
+    def add(self, name, nodes, active=1):
+        self.con.execute("insert into workflow_entity values (?,?,?,?)", ("w-" + name, name, active, nodes))
+        self.con.commit()
+
+    def verdict(self, name):
+        targets = {name: (None, None)}
+        return h.assess(self.db, now=NOW, healthz=True, targets=targets)["workflows"][name]
+
+    def test_manual_trigger_with_no_runs_is_manual_only(self):
+        self.add("01_Market_Scout", '[{"type":"n8n-nodes-base.manualTrigger","name":"Execute"}]')
+        r = self.verdict("01_Market_Scout")
+        self.assertEqual(r["verdict"], "MANUAL_ONLY")
+        self.assertEqual(r["reasons"], ["manual trigger, never executed"])
+        self.assertIs(r["manual_trigger"], True)
+
+    def test_webhook_with_no_runs_stays_unknown(self):
+        self.add("03_Production_Notify", '[{"type":"n8n-nodes-base.webhook","name":"Webhook"}]')
+        r = self.verdict("03_Production_Notify")
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertIn("no execution evidence", r["reasons"])
+        self.assertIs(r["manual_trigger"], False)
+
+    def test_schedule_trigger_with_no_runs_stays_unknown(self):
+        self.add("02_Sales_Poll", '[{"type":"n8n-nodes-base.scheduleTrigger","name":"Schedule"}]')
+        self.assertEqual(self.verdict("02_Sales_Poll")["verdict"], "UNKNOWN")
+
+    def test_unreadable_nodes_json_never_claims_manual(self):
+        # An unreadable column degrades to the older answer, not to a guess.
+        self.add("mystery", "not json at all")
+        r = self.verdict("mystery")
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertIs(r["manual_trigger"], False)
+
+    def test_empty_or_missing_nodes_is_not_manual(self):
+        self.add("empty", None)
+        self.add("blank", "")
+        self.assertIs(self.verdict("empty")["manual_trigger"], False)
+        self.assertIs(self.verdict("blank")["manual_trigger"], False)
+
+    def test_manual_workflow_that_did_run_is_judged_on_the_run_not_the_trigger(self):
+        self.add("01_Market_Scout", '[{"type":"n8n-nodes-base.manualTrigger","name":"Execute"}]')
+        self.con.execute("insert into execution_entity values (1,'w-01_Market_Scout','error','2026-10-22 11:00:00.000')")
+        self.con.execute("insert into execution_data values (1,'[]')")
+        self.con.commit()
+        r = self.verdict("01_Market_Scout")
+        self.assertEqual(r["verdict"], "FAILING", "a pressed button that failed is failing, not manual-only")
+
+    def test_missing_nodes_column_keeps_unknown(self):
+        # Databases without the column (older n8n, synthetic fixtures) cannot tell
+        # us the trigger type, so they keep the previous answer.
+        self.con.executescript("drop table workflow_entity;"
+                               "create table workflow_entity (id text, name text, active integer);"
+                               "insert into workflow_entity values ('w9','01_Market_Scout',1);")
+        self.con.commit()
+        r = h.assess(self.db, now=NOW, healthz=True, targets={"01_Market_Scout": (None, None)})["workflows"]["01_Market_Scout"]
+        self.assertEqual(r["verdict"], "UNKNOWN")
+        self.assertIs(r["manual_trigger"], None)
+
+    def test_helper_parses_the_real_shape(self):
+        self.assertTrue(h.is_manual_trigger('[{"type":"n8n-nodes-base.manualTrigger"}]'))
+        self.assertFalse(h.is_manual_trigger('[{"type":"n8n-nodes-base.webhook"}]'))
+        self.assertFalse(h.is_manual_trigger('[{"type":"n8n-nodes-base.scheduleTrigger"}]'))
+        self.assertFalse(h.is_manual_trigger('[{"type":"@n8n/n8n-nodes-langchain.chatTrigger"}]'))
+        self.assertFalse(h.is_manual_trigger(None))
+        self.assertFalse(h.is_manual_trigger(""))
+        self.assertFalse(h.is_manual_trigger("{}"))
+        self.assertFalse(h.is_manual_trigger('{"type":"n8n-nodes-base.manualTrigger"}'))
+        self.assertFalse(h.is_manual_trigger('not json'))
+
+
 if __name__ == "__main__":
     unittest.main()
 

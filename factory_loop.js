@@ -33,6 +33,7 @@ const { spawn, execSync, execFileSync } = require('child_process');
 const selfAwareness = require('./self_awareness');
 const n8nNotify = require('./lib/n8n_notify');
 const founderAlert = require('./lib/founder_alert');
+const pendingFounderAlerts = require('./lib/pending_founder_alerts');
 const telegramDirect = require('./lib/telegram_direct');
 const departmentEvents = require('./lib/department_events');
 const {
@@ -43,7 +44,7 @@ const {
 } = n8nNotify;
 const factoryState = require('./lib/factory_state');
 const healthTrend = require('./lib/health_trend');
-const { checkStartupSafety } = require('./scripts/factory_startup_check');
+const { checkStartupSafety, resolveRecovery } = require('./scripts/factory_startup_check');
 
 const FACTORY_DIR = __dirname;
 const DASHBOARD_URL = process.env.DASHBOARD_URL || 'http://localhost:3000';
@@ -1327,7 +1328,7 @@ async function notifyGoldenHunterAccepted(niche, opportunityScore, {
 async function notifyFactoryRecoveryEvent(payload) {
   try {
     // Cycle 95: direct Telegram first (real message_id), n8n only as fallback.
-    return await founderAlert.sendFounderAlert(payload, {
+    const result = await founderAlert.sendFounderAlert(payload, {
       n8nOptions: {
         webhookUrl: N8N_TELEGRAM_WEBHOOK_URL,
         envVarName: 'N8N_TELEGRAM_WEBHOOK_URL',
@@ -1335,6 +1336,22 @@ async function notifyFactoryRecoveryEvent(payload) {
       },
       log: (entry) => appendLoopLog({ diagnosis: { status: 'founder_alert' }, actions: [{ step: 'founder_alert', event: payload && payload.event, ...entry }] }),
     });
+    // 2026-12-09: a send both paths rejected is kept, not dropped. On 06:45:56 the
+    // recovery alert failed eleven seconds after respawn (network still leaving
+    // standby) and was lost — nothing held it, so the founder was never told the
+    // factory had been down. pendingFounderAlerts retries it from the next tick.
+    if (result && result.delivered === false) {
+      try {
+        const q = pendingFounderAlerts.enqueue(payload);
+        if (q.queued) {
+          appendLoopLog({
+            diagnosis: { status: 'founder_alert' },
+            actions: [{ step: 'founder_alert', event: 'queued_for_retry', alert_id: q.id, detail: 'both paths failed; will retry on later ticks' }],
+          });
+        }
+      } catch { /* queueing must never break the alert path itself */ }
+    }
+    return result;
   } catch (err) {
     return { attempted: false, error: err.message };
   }
@@ -4854,7 +4871,7 @@ function runOnceScript(script, { timeoutMs = 6 * 60 * 1000, pythonPath } = {}) {
       resolve({ action: 'failed', detail: `could not start ${script}: ${err.message}` });
       return;
     }
-    let output = '', settled = false;
+    let output = '', errOutput = '', settled = false;
     const finish = (result) => {
       if (settled) return;
       settled = true;
@@ -4866,13 +4883,15 @@ function runOnceScript(script, { timeoutMs = 6 * 60 * 1000, pythonPath } = {}) {
       finish({ action: 'failed', detail: `${script} timed out (${timeoutMs / 1000}s)` });
     }, timeoutMs);
     python.stdout.on('data', d => { output += d.toString(); });
+    python.stderr.on('data', d => { errOutput += d.toString(); });
     python.on('error', (err) => finish({ action: 'failed', detail: err.message }));
     python.on('close', () => {
       try {
         const r = JSON.parse(output.trim().split(/\r?\n/).pop());
         finish({ action: r.action || 'none', detail: r.detail || '' });
       } catch (e) {
-        finish({ action: 'failed', detail: `could not parse ${script} output: ${e.message}` });
+        const tail = errOutput.trim().split('\n').filter(Boolean).slice(-2).join(' ').slice(0, 200);
+        finish({ action: 'failed', detail: `could not parse ${script} output: ${e.message}${tail ? ` | stderr: ${tail}` : ''}` });
       }
     });
     python.stdin.end();
@@ -4891,7 +4910,7 @@ function runNodeScript(script, { timeoutMs = 2 * 60 * 1000, scriptPath } = {}) {
       resolve({ action: 'failed', detail: `could not start ${script}: ${err.message}` });
       return;
     }
-    let output = '', settled = false;
+    let output = '', errOutput = '', settled = false;
     const finish = (result) => {
       if (settled) return;
       settled = true;
@@ -4903,7 +4922,7 @@ function runNodeScript(script, { timeoutMs = 2 * 60 * 1000, scriptPath } = {}) {
       finish({ action: 'failed', detail: `${script} timed out (${timeoutMs / 1000}s)` });
     }, timeoutMs);
     child.stdout.on('data', d => { output += d.toString(); });
-    child.stderr.on('data', d => { output += d.toString(); });
+    child.stderr.on('data', d => { errOutput += d.toString(); });
     child.on('error', (err) => finish({ action: 'failed', detail: err.message }));
     child.on('close', () => {
       try {
@@ -4912,7 +4931,8 @@ function runNodeScript(script, { timeoutMs = 2 * 60 * 1000, scriptPath } = {}) {
         const gap = c.missing_media ? ` -- ${c.missing_media} published product(s) have no storefront cover (run scripts/backfill_public_media.py)` : '';
         finish({ action: 'ok', detail: `${c.returned} of ${c.published_total} published products in customer_site/catalog.json${gap}` });
       } catch (e) {
-        finish({ action: 'failed', detail: `could not parse ${script} output: ${e.message}` });
+        const tail = errOutput.trim().split('\n').filter(Boolean).slice(-2).join(' ').slice(0, 200);
+        finish({ action: 'failed', detail: `could not parse ${script} output: ${e.message}${tail ? ` | stderr: ${tail}` : ''}` });
       }
     });
     child.stdin.end();
@@ -4964,7 +4984,7 @@ function runSensingCatchup({ timeoutMs = 90000, pythonPath } = {}) {
       resolve({ action: 'failed', detail: `تعذّر تشغيل n8n_sensing_catchup.py: ${err.message}` });
       return;
     }
-    let output = '', settled = false;
+    let output = '', errOutput = '', settled = false;
     const finish = (result) => {
       if (settled) return;
       settled = true;
@@ -4976,13 +4996,15 @@ function runSensingCatchup({ timeoutMs = 90000, pythonPath } = {}) {
       finish({ action: 'failed', detail: `انتهت مهلة n8n_sensing_catchup.py (${timeoutMs / 1000} ثانية)` });
     }, timeoutMs);
     python.stdout.on('data', d => { output += d.toString(); });
+    python.stderr.on('data', d => { errOutput += d.toString(); });
     python.on('error', (err) => finish({ action: 'failed', detail: err.message }));
     python.on('close', () => {
       try {
         const r = JSON.parse(output.trim());
         finish({ action: r.action || 'none', detail: r.detail || '' });
       } catch (e) {
-        finish({ action: 'failed', detail: `فشل تحليل ناتج n8n_sensing_catchup.py: ${e.message}` });
+        const tail = errOutput.trim().split('\n').filter(Boolean).slice(-2).join(' ').slice(0, 200);
+        finish({ action: 'failed', detail: `فشل تحليل ناتج n8n_sensing_catchup.py: ${e.message}${tail ? ` | stderr: ${tail}` : ''}` });
       }
     });
     python.stdin.end();
@@ -5981,6 +6003,24 @@ async function runTick() {
     // the host's network is down, at most 4 times a day. scripts/founder_digest.py
     markStep('founder_digest');
     actions.push({ step: 'founder_digest', ...(await runOnceScript('founder_digest.py', { timeoutMs: 3 * 60 * 1000 })) });
+    // 2026-12-09: drain alerts both paths rejected on an earlier tick (see
+    // notifyFactoryRecoveryEvent). Fire-and-forget by design: a retry that throws
+    // must not fail the tick, and an empty queue is a no-op.
+    markStep('founder_alert_retry');
+    try {
+      const flushed = await pendingFounderAlerts.flush((p) => founderAlert.sendFounderAlert(p, {
+        n8nOptions: { webhookUrl: N8N_TELEGRAM_WEBHOOK_URL, envVarName: 'N8N_TELEGRAM_WEBHOOK_URL' },
+      }));
+      if (flushed.tried) {
+        appendLoopLog({
+          diagnosis: { status: 'founder_alert' },
+          actions: [{ step: 'founder_alert_retry', ...flushed }],
+        });
+      }
+      actions.push({ step: 'founder_alert_retry', action: flushed.tried ? 'retried' : 'none', ...flushed });
+    } catch (err) {
+      actions.push({ step: 'founder_alert_retry', action: 'failed', detail: `${err && err.name ? err.name : 'Error'}: ${String(err && err.message ? err.message : err).slice(0, 200)}` });
+    }
     // 2026-11-05: looks for the founder's one-time pairing code (scripts/telegram_bind.py --issue);
     // binds the chat that sent it. No code issued or already bound: a no-op.
     markStep('telegram_bind');
@@ -6423,10 +6463,12 @@ async function safeTick(tickFn = runTick, { stopPath = STOP_FILE } = {}) {
       diagnosis: { status: 'loop_error' },
       actions: [{ step: 'tick', action: 'error', detail: err && err.message ? err.message : String(err) }],
     });
+    return { ok: false, error: err && err.message ? err.message : String(err) };
   } finally {
     writeHeartbeat(new Date(), { phase: 'end' });
     tickRunning = false;
   }
+  return { ok: true };
 }
 
 function haltForStop() {
@@ -6474,6 +6516,14 @@ function main() {
   // resume automatically before starting the tick loop at all.
   const startup = checkStartupSafety(wasStaleLock);
 
+  // A RECOVERING start with a real task in flight leaves
+  // recovery_info.interrupted=true. resolve_recovery()'s contract is that it
+  // fires once that formerly in-flight task has actually finished — which is
+  // the first clean post-recovery tick (it re-runs the whole sequence,
+  // including the interrupted step). NEEDS_CONFIRMATION never reaches here:
+  // it returns below and waits for Mission Control's confirm-safe-to-resume.
+  let pendingRecoveryResolve = false;
+
   if (startup.classification === 'NEEDS_CONFIRMATION') {
     console.log(`[factory_loop] NEEDS_CONFIRMATION: ${startup.reason} — tick loop is NOT starting until confirmed via Mission Control (confirm-safe-to-resume action)`);
     writeNeedsAttention([`استرجاع يحتاج تأكيد: ${startup.reason}`]);
@@ -6483,16 +6533,38 @@ function main() {
 
   if (startup.classification === 'RECOVERING') {
     console.log(`[factory_loop] RECOVERING: ${startup.reason}`);
+    pendingRecoveryResolve = Boolean(startup.current_task);
     notifyFactoryRecoveryEvent(buildFactoryRecoveredPayload(startup.reason, startup.current_task)).catch(() => {});
   }
 
   console.log(`[factory_loop] starting — dashboard=${DASHBOARD_URL}, interval=${INTERVAL_MS / 60000}min${once ? ' (--once)' : ''}`);
+
+  // One attempt per clean tick while still pending. resolveRecovery() never
+  // throws, so a failed clear can never take the loop down: the flag stays
+  // set, the failure is logged, and the next tick retries.
+  const tryResolveRecovery = (result) => {
+    if (!pendingRecoveryResolve || !result || !result.ok) return;
+    const res = resolveRecovery();
+    const cleared = Boolean(res.success && res.resolved);
+    if (cleared) pendingRecoveryResolve = false;
+    appendLoopLog({
+      diagnosis: { status: 'recovery_notify' },
+      actions: [{
+        step: 'resolve_recovery',
+        action: cleared ? 'resolved' : 'failed',
+        detail: cleared
+          ? 'first clean post-recovery tick completed — recovery_info.interrupted cleared'
+          : `could not clear recovery_info.interrupted: ${res.error || 'resolve returned false'}`,
+      }],
+    });
+  };
 
   safeTick().then((first) => {
     if (first && first.stopped) {
       haltForStop();
       return;
     }
+    tryResolveRecovery(first);
     if (once) {
       console.log('[factory_loop] --once tick complete, exiting.');
       return;
@@ -6502,7 +6574,9 @@ function main() {
       if (result && result.stopped) {
         clearInterval(timer);
         haltForStop();
+        return;
       }
+      tryResolveRecovery(result);
     }, INTERVAL_MS);
     console.log('[factory_loop] running — a tick will fire every 10 minutes.');
   });

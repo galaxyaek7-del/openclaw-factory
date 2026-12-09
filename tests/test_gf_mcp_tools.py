@@ -14,6 +14,7 @@ Boundaries pinned here:
 import importlib.util
 import json
 import os
+import re
 import shutil
 import tempfile
 import unittest
@@ -235,6 +236,79 @@ class TestRecentLogs(_Base):
         r, text = self.call("recent_logs", {"source": "supervisor"})
         self.assertTrue(r["isError"])
         self.assertIn("log not found", text)
+
+
+class TestLogSourcesHaveWriters(unittest.TestCase):
+    """Every whitelisted log source must be backed by code that actually writes it.
+
+    Regression guard for the 2026-12-09 finding: LOG_SOURCES["server_errors"]
+    pointed at errors.log and nothing in the repo wrote that file, so the read-only
+    `recent_logs` tool returned "log not found (errors.log)" on every call it had
+    ever been given. The previous test only asserted that LOG_SOURCES contains two
+    keys -- it proved the map existed, not that it pointed at anything real, which
+    is exactly how a dead entry shipped and then stayed dead unnoticed.
+
+    mcp_pilot/ is excluded on purpose: it is the reader, and it does hold a write
+    API for its own call log, so "mentions the name AND has a write API" would
+    otherwise let the reader certify itself.
+
+    tests/ is excluded for the same reason: this file's own docstring names
+    errors.log and this file's own test bodies call writeFileSync, so without the
+    exclusion the guard passes even when the production writer has been deleted --
+    it would be certifying itself rather than the code it is meant to watch.
+
+    The name must also appear on the same line as a path build or a write call.
+    A comment or a description that merely lists the filename is not a writer.
+
+    Matching is by whole token, not substring: finance_errors.log contains the
+    characters "errors.log", so a plain `in` check would have let the finance log
+    certify the server-error source and the guard would have passed on exactly the
+    broken tree it exists to catch.
+    """
+
+    SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", ".pytest_cache",
+                 "mcp_pilot", "tests"}
+    SOURCE_SUFFIXES = {".js", ".mjs", ".cjs", ".py", ".ps1"}
+    WRITE_CONTEXT = ("appendFileSync", "writeFileSync", "createWriteStream", "path.join", "path.resolve")
+
+    def _writers_for(self, filename):
+        # whole-token match: no word character or dot may touch either side
+        token = re.compile(r"(?<![\w.])" + re.escape(filename) + r"(?![\w.])")
+        writers = []
+        for dirpath, dirnames, filenames in os.walk(ROOT):
+            dirnames[:] = [d for d in dirnames if d not in self.SKIP_DIRS]
+            for name in filenames:
+                if Path(name).suffix.lower() not in self.SOURCE_SUFFIXES:
+                    continue
+                path = Path(dirpath) / name
+                try:
+                    lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+                except OSError:
+                    continue
+                if any(token.search(line) and any(ctx in line for ctx in self.WRITE_CONTEXT)
+                       for line in lines):
+                    writers.append(path.relative_to(ROOT).as_posix())
+        return writers
+
+    def test_every_whitelisted_source_has_a_real_writer(self):
+        sources = S.LOG_SOURCES
+        self.assertTrue(sources, "LOG_SOURCES must not be empty")
+        for name, target in sources.items():
+            filename = Path(target).name
+            writers = self._writers_for(filename)
+            self.assertTrue(
+                writers,
+                f"LOG_SOURCES[{name!r}] -> {filename} has no writer anywhere in the repo: "
+                f"that read-only source can only ever answer 'log not found'",
+            )
+
+    def test_whitelisted_sources_stay_inside_the_repo(self):
+        for name, target in S.LOG_SOURCES.items():
+            resolved = Path(target).resolve()
+            self.assertTrue(
+                str(resolved).startswith(str(ROOT.resolve())),
+                f"LOG_SOURCES[{name!r}] points outside the repo: {resolved}",
+            )
 
 
 class TestSecretsNeverLeave(unittest.TestCase):

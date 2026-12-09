@@ -77,7 +77,7 @@ test('provider errors are sanitized: keys never reach the log', async () => {
   assert.ok(raw.includes('[REDACTED]'));
 });
 
-test('unknown agent and missing client are recorded errors, never a call', async () => {
+test('a missing config is blamed on the config, not on the agent — and nothing is called', async () => {
   const log = tmpLog();
   let called = false;
   const r1 = await rt.invokeAgent({ name: 'ghost', config: undefined, client: client(async () => { called = true; }), logPath: log });
@@ -85,6 +85,32 @@ test('unknown agent and missing client are recorded errors, never a call', async
   assert.equal(r1.ok || r2.ok, false);
   assert.equal(called, false);
   assert.equal(rt.readAgentExecutions(log).length, 2);
+  // The old message was `unknown agent: ${name}`, which is false for any
+  // registered persona: scout ran fine everywhere else while 12 rows on
+  // 2026-11-20 claimed it was unknown. What was actually missing was step.config.
+  assert.match(r1.error, /^no agent config for ghost:/);
+  assert.match(r1.error, /AGENT_PROMPTS\["ghost"\]/);
+  assert.ok(!/unknown agent/.test(r1.error), r1.error);
+  assert.equal(r2.error, 'no model client configured');
+});
+
+// 80 synthetic rows (retry-429 / retry-429-fail / retry-contract) reached
+// data/agent_executions.jsonl because a caller omitted logPath while running
+// under the gate. The flags come from agent_tasks.jsonl and were unaffected,
+// but the execution counts were: scout read 846 instead of 766.
+test('with no logPath at all, a test runner never writes the production ledger', () => {
+  const prod = path.join(__dirname, '..', 'data', 'agent_executions.jsonl');
+  const before = fs.existsSync(prod) ? fs.readFileSync(prod, 'utf8') : '';
+  const wrote = rt.recordAgentExecution({ agent: 'scout', source: 'unit_test', outcome: 'ok' });
+  const after = fs.existsSync(prod) ? fs.readFileSync(prod, 'utf8') : '';
+  assert.equal(wrote, false, 'the guard must refuse the default target under a test');
+  assert.equal(after, before, 'data/agent_executions.jsonl must not grow from a test');
+});
+
+test('an explicit logPath still records, so passing one is never blocked', () => {
+  const log = tmpLog();
+  assert.equal(rt.recordAgentExecution({ agent: 'qa', outcome: 'ok' }, log), true);
+  assert.equal(rt.readAgentExecutions(log).length, 1);
 });
 
 test('a budget error on the default model retries once on the fallback model and records it', async () => {
@@ -137,4 +163,96 @@ test('a reply that stays empty after the retry is still reported invalid, with o
   const r = await inv({ name: 'scout', config: { system: 's' }, message: 'm', client, logPath });
   assert.equal(r.ok, false);
   assert.equal(calls, 2);
+});
+
+test('a transient connection error is retried once, bounded, and recorded', async () => {
+  const { invokeAgent: inv } = require('../lib/agent_runtime');
+  let calls = 0;
+  const client = { chat: { completions: { create: async () => {
+    calls += 1;
+    if (calls === 1) throw new Error('Connection error.');
+    return { choices: [{ message: { content: 'recovered' } }], usage: {} };
+  } } } };
+  const logPath = require('path').join(require('os').tmpdir(), `ar5_${process.pid}_${Date.now()}.jsonl`);
+  const r = await inv({ name: 'scout', config: { system: 's' }, message: 'm', client, logPath, transientBackoffMs: 1 });
+  assert.equal(r.ok, true);
+  assert.equal(r.content, 'recovered');
+  assert.equal(calls, 2);
+  assert.equal(r.telemetry.transient_retry, 1);
+});
+
+test('a persistent connection error stops at the configured retry bound', async () => {
+  const { invokeAgent: inv } = require('../lib/agent_runtime');
+  let calls = 0;
+  const client = { chat: { completions: { create: async () => { calls += 1; throw new Error('fetch failed'); } } } };
+  const logPath = require('path').join(require('os').tmpdir(), `ar6_${process.pid}_${Date.now()}.jsonl`);
+  const r = await inv({ name: 'qa', config: { system: 's' }, message: 'm', client, logPath, transientRetries: 2, transientBackoffMs: 1 });
+  assert.equal(r.ok, false);
+  assert.equal(calls, 3);
+  assert.equal(r.telemetry.transient_retry, 2);
+  assert.equal(r.telemetry.outcome, 'error');
+});
+
+test('GF_AI_PROVIDER=deepseek routes the six personas to DeepSeek via fetch, not Groq', async () => {
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    calls.push({ url, opts });
+    return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: 'ds answer' } }], usage: { prompt_tokens: 7, completion_tokens: 2 } }) };
+  };
+  const log = tmpLog();
+  const r = await rt.invokeAgent({ name: 'qa', config: AGENT_PROMPTS.qa, message: 'm', logPath: log,
+    env: { GF_AI_PROVIDER: 'deepseek', DEEPSEEK_API_KEY: 'sk-test' }, fetchImpl });
+  assert.equal(r.ok, true);
+  assert.equal(r.content, 'ds answer');
+  assert.equal(r.telemetry.provider, 'deepseek');
+  assert.equal(r.telemetry.model, 'deepseek-chat');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://api.deepseek.com/chat/completions');
+  assert.equal(calls[0].opts.headers.Authorization, 'Bearer sk-test');
+  const body = JSON.parse(calls[0].opts.body);
+  assert.equal(body.model, 'deepseek-chat');
+  assert.deepEqual(body.messages.map((m) => m.role), ['system', 'user']);
+  assert.equal(body.messages[1].content, 'm');
+});
+
+test('DeepSeek without DEEPSEEK_API_KEY fails clearly and never calls the network', async () => {
+  let called = false;
+  const log = tmpLog();
+  const r = await rt.invokeAgent({ name: 'qa', config: AGENT_PROMPTS.qa, message: 'm', logPath: log,
+    env: { GF_AI_PROVIDER: 'deepseek' }, fetchImpl: async () => { called = true; } });
+  assert.equal(r.ok, false);
+  assert.match(r.error, /DEEPSEEK_API_KEY/);
+  assert.equal(called, false);
+  assert.equal(rt.readAgentExecutions(log)[0].outcome, 'error');
+});
+
+test('a DeepSeek HTTP error is recorded without leaking the key', async () => {
+  const log = tmpLog();
+  const r = await rt.invokeAgent({ name: 'qa', config: AGENT_PROMPTS.qa, message: 'm', logPath: log,
+    env: { GF_AI_PROVIDER: 'deepseek', DEEPSEEK_API_KEY: 'sk-secret-value' },
+    fetchImpl: async () => ({ ok: false, status: 401 }) });
+  assert.equal(r.ok, false);
+  assert.match(r.error, /DeepSeek HTTP 401/);
+  const raw = fs.readFileSync(log, 'utf8');
+  assert.ok(!raw.includes('sk-secret-value'));
+});
+
+test('DeepSeek 429 is not retried on a Groq fallback model', async () => {
+  let calls = 0;
+  const log = tmpLog();
+  const r = await rt.invokeAgent({ name: 'qa', config: AGENT_PROMPTS.qa, message: 'm', logPath: log,
+    env: { GF_AI_PROVIDER: 'deepseek', DEEPSEEK_API_KEY: 'sk-test' },
+    fetchImpl: async () => { calls += 1; return { ok: false, status: 429 }; } });
+  assert.equal(r.ok, false);
+  assert.equal(calls, 1);
+  assert.equal(r.telemetry.provider, 'deepseek');
+  assert.equal(r.telemetry.fallback_from, undefined);
+});
+
+test('the default provider stays Groq and records it', async () => {
+  const log = tmpLog();
+  const r = await rt.invokeAgent({ name: 'qa', config: AGENT_PROMPTS.qa, client: client(reply('groq answer')), logPath: log, env: {} });
+  assert.equal(r.ok, true);
+  assert.equal(r.telemetry.provider, 'groq');
+  assert.equal(r.telemetry.model, 'openai/gpt-oss-20b');
 });

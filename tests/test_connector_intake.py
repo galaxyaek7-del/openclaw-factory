@@ -70,6 +70,47 @@ def test_registry_has_no_connector_without_a_permission_class():
     assert REG and all(v.get("permission_class") in ("READ_INTAKE", "PERSONAL_WRITE", "OUTBOUND", "FINANCIAL") for v in REG.values())
 
 
+def test_registry_state_never_over_claims_auth_against_a_newer_real_probe():
+    """`state` in config/connectors.json is what a probe showed on `probed_on`.
+
+    A NEWER connector_status in the intake ledger outranks an older registry
+    entry: the ledger is written from live reads, the registry from a snapshot.
+    Otherwise the registry advertises a working connector the factory cannot
+    use. This is not hypothetical — on 2026-12-09 the registry still said
+    metricool AUTHENTICATED @ 2026-11-06 while the ledger had carried
+    NEEDS_AUTH (HTTP 401 on GET /api/v2/brands) since 2026-12-06, and a reader
+    checking only the registry would have concluded the only measured exposure
+    signal was available. It was not.
+    """
+    reg_file = json.loads(ci.REGISTRY.read_text(encoding="utf-8"))
+    top_date = str(reg_file.get("probed_on") or "")
+
+    newest = {}
+    for r in ci.read(ci.LEDGER):
+        if r.get("kind") != "connector_status":
+            continue
+        state = (r.get("payload") or {}).get("state")
+        if state not in ci.STATES:
+            continue
+        src, ts = r.get("source"), str(r.get("fetched_at") or "")
+        if src and (src not in newest or ts > newest[src][0]):
+            newest[src] = (ts, state)
+
+    over_claimed = []
+    for name, entry in (reg_file.get("connectors") or {}).items():
+        if name not in newest:
+            continue
+        probe_at, ledger_state = newest[name]
+        reg_state = entry.get("state")
+        reg_at = str(entry.get("probed_on") or top_date)
+        if probe_at[:10] <= reg_at[:10]:
+            continue  # the registry is at least as fresh as the ledger
+        if reg_state == "AUTHENTICATED" and ledger_state in ("NEEDS_AUTH", "ERROR"):
+            over_claimed.append(f"{name}: registry {reg_state}@{reg_at} vs newer probe {ledger_state}@{probe_at[:10]}")
+
+    assert not over_claimed, "registry claims auth a newer probe disproved: " + "; ".join(over_claimed)
+
+
 def test_inquiry_email_check_is_an_intake_kind_with_count_validation():
     import connector_intake as ci
     ok = {"kind": "inquiry_email_check", "source": "gmail", "fetched_at": "2026-11-07T12:00+00:00",

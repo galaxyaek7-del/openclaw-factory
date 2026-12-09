@@ -16,6 +16,11 @@ const telegramDirect = require('./lib/telegram_direct');
 const { nextSaleId } = require('./lib/next_sale_id');
 const healthChecks = require('./lib/health_checks');
 const { readJsonlEntries } = require('./lib/jsonl');
+const serverErrorLog = require('./lib/server_error_log');
+// Create errors.log at boot: mcp_pilot whitelists it as the `server_errors` log
+// source, and until this file existed nothing wrote it, so that read-only tool
+// returned "log not found" on every call (2026-12-09).
+serverErrorLog.ensureLogFile();
 const AttributionOS = require('./src/attribution/attribution_os');
 const attributionOS = new AttributionOS();
 const AffiliateEngine = require('./arms/affiliate/affiliate_engine');
@@ -36,6 +41,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const GROQ_KEY = process.env.GROQ_KEY;
 const groq = new Groq({ apiKey: GROQ_KEY || 'missing' });
+const { activeLlmClient, activeLlmModel, activeProvider } = require('./lib/llm_client');
 
 // Same gate factory_loop.js already enforces for its own automatic
 // distribution calls (ADR-018) — absent by default, so a real Gumroad push
@@ -5297,8 +5303,8 @@ app.post('/chat', requireMissionControlAuth, async (req, res) => {
     return res.status(400).json({ success: false, error: 'message exceeds maximum length (4000 characters)' });
   }
   try {
-    const response = await groq.chat.completions.create({
-      model: 'openai/gpt-oss-20b',
+    const response = await activeLlmClient({ groqClient: groq }).chat.completions.create({
+      model: activeLlmModel(),
       max_tokens: 1024,
       messages: [
         { role: 'system', content: 'You are a helpful assistant for the Galaxy Forge digital products factory. Answer questions concisely and accurately. Do not execute commands, access files, or perform actions — you are a text-only assistant.' },
@@ -5696,13 +5702,13 @@ async function triggerN8nTrends(retries = 2, timeoutMs = 8000) {
   return { ok: false, error: lastErr ? lastErr.message : 'unknown error' };
 }
 
-async function groqChatWithRetry(messages, { maxTokens = 1024, retries = 2, timeoutMs = 20000 } = {}) {
+async function llmChatWithRetry(messages, { maxTokens = 1024, retries = 2, timeoutMs = 20000 } = {}) {
   let lastErr;
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
       const resp = await withTimeout(
-        groq.chat.completions.create({ model: 'openai/gpt-oss-20b', max_tokens: maxTokens, messages }),
-        timeoutMs, 'Groq'
+        activeLlmClient({ groqClient: groq }).chat.completions.create({ model: activeLlmModel(), max_tokens: maxTokens, messages }),
+        timeoutMs, 'LLM'
       );
       return resp.choices[0].message.content;
     } catch (err) {
@@ -5793,8 +5799,12 @@ app.post('/api/scout/run', requireMissionControlOrInternalToken, async (req, res
 
   // 2) Pick a niche + build a publishable brief.
   let brief = null;
-  let briefSource = 'groq';
-  if (!GROQ_KEY) {
+  const llmProvider = activeProvider();
+  let briefSource = llmProvider === 'deepseek' ? 'deepseek' : 'groq';
+  const llmReady = llmProvider === 'deepseek'
+    ? Boolean(String(process.env.DEEPSEEK_API_KEY || '').trim())
+    : Boolean(GROQ_KEY);
+  if (!llmReady) {
     brief = fallbackScoutBrief();
     briefSource = 'fallback-no-key';
   } else {
@@ -5805,7 +5815,7 @@ app.post('/api/scout/run', requireMissionControlOrInternalToken, async (req, res
       error: error ? agentRuntime.sanitizeError(error) : undefined,
     });
     try {
-      const raw = await groqChatWithRetry([
+      const raw = await llmChatWithRetry([
         { role: 'system', content: COMPANY_PERSONALITY_PREAMBLE + AGENT_PROMPTS.scout.system },
         { role: 'user', content: scoutBriefPrompt(trendsHint) },
       ]);
@@ -8066,7 +8076,10 @@ app.post('/api/customer/consultation', async (req, res) => {
     if (isConsultationRateLimited(ip)) {
       return res.status(429).json({ success: false, error: 'too many messages — please try again later' });
     }
-    if (!GROQ_KEY) {
+    const consultationReady = activeProvider() === 'deepseek'
+      ? Boolean(String(process.env.DEEPSEEK_API_KEY || '').trim())
+      : Boolean(GROQ_KEY);
+    if (!consultationReady) {
       return res.status(503).json({ success: false, error: 'consultation temporarily unavailable' });
     }
     const message = String((req.body && req.body.message) || '').trim();
@@ -8077,8 +8090,8 @@ app.post('/api/customer/consultation', async (req, res) => {
       return res.status(400).json({ success: false, error: `message exceeds ${CUSTOMER_CONSULTATION_MESSAGE_MAX} characters` });
     }
 
-    const response = await groq.chat.completions.create({
-      model: 'openai/gpt-oss-20b',
+    const response = await activeLlmClient({ groqClient: groq }).chat.completions.create({
+      model: activeLlmModel(),
       max_tokens: 220,
       messages: [
         { role: 'system', content: CONSULTATION_SYSTEM_PROMPT },
@@ -8520,6 +8533,31 @@ app.get('/factory_control_center.html', requireMissionControlAuth, (req, res) =>
   res.sendFile(path.join(__dirname, 'factory_control_center.html'));
 });
 
+// Test-only fault injection for the last error handler below
+// (tests/test_server_error_log_wiring.js). Proving that handler fires in the
+// real process needs a route that actually reaches it, and none exists:
+//   * runActionSync (server.js:3215) catches every ACTION_REGISTRY throw, so
+//     submit-gsc-verification-file and the rest never surface;
+//   * the one unguarded throw, /api/factory/run, calls
+//     attributionOS.track({type:'sale'}) first and would record a fake sale;
+//   * the 400 path (entity.parse.failed) returns from the handler before the
+//     log call — correct, and asserted by the test as such.
+// So without this hook the wiring is only as proven as a reimplementation in a
+// test file — the exact gap that let LOG_SOURCES.server_errors ship dead.
+// Gated behind an explicit, never-set-in-real-operation env var, the same way
+// the crash and shutdown-signal injections near the bottom are gated.
+// Placement matters: it must precede the {*path} SPA catch-all below, which
+// would otherwise answer with index.html and a 200. next(err) from here still
+// reaches app.use((err, ...)) — Express only considers error handlers
+// registered after the route that failed.
+if (process.env.__OPENCLAW_TEST_FORCE_ERROR__ === '1') {
+  app.get('/__test/force-error', (req, res, next) => {
+    const err = new Error('deliberate test error (__OPENCLAW_TEST_FORCE_ERROR__)');
+    err.status = 500;
+    next(err);
+  });
+}
+
 app.get('/{*path}', (req, res) => {
   sendIndexHtml(res);
 });
@@ -8693,6 +8731,19 @@ app.use((err, req, res, next) => {
     return res.status(status).json({ success: false, error: status === 413 ? 'request body too large' : 'request body is not valid JSON' });
   }
   console.error('[server] unhandled error on', req.method, req.path, err && err.stack ? err.stack : err);
+  // 2026-12-09: console.error alone lands in logs/server_supervised.log mixed with
+  // startup banners, where "what failed and how often" cannot be read. This is the
+  // non-fatal half of server-side error history (fatal half: server_crashes.log).
+  // Best-effort and redacted on write; a logging failure must not affect the 500.
+  serverErrorLog.logServerError({
+    kind: 'request_error',
+    method: req.method,
+    path: req.path,
+    status: (err && err.status) || (err && err.statusCode) || 500,
+    type: (err && err.type) || null,
+    message: (err && err.message) || String(err),
+    stack: (err && err.stack) || null,
+  });
   res.status(500).json({ success: false, error: 'internal error' });
 });
 
