@@ -17,11 +17,21 @@ divergent detection algorithm -- kept in lockstep with the JS original.
 
 import json
 import os
+from datetime import datetime, timezone
 
 FACTORY_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_SNAPSHOTS_PATH = os.path.join(FACTORY_DIR, 'data', 'health_snapshots.jsonl')
 
-SEVERITY_RANK = {"healthy": 0, "degraded": 1, "critical": 2}
+# Kept in lockstep with lib/health_trend.js's SEVERITY_RANK. `warning` is a
+# real GET /health status (server.js:6392-6394's Reality Scorecard override)
+# and was missing here too: without it a window of `warning` readings was
+# rejected as "غير صالحة" and no trend could ever be computed.
+# healthy < warning (reality only, cells green) < degraded < critical.
+SEVERITY_RANK = {"healthy": 0, "warning": 1, "degraded": 2, "critical": 3}
+
+# Mirror of lib/health_trend.js's DEFAULT_MAX_WINDOW_AGE_MS: a window whose
+# newest reading is older than this is history, not a current trend.
+DEFAULT_MAX_WINDOW_AGE_MS = 24 * 60 * 60 * 1000
 
 
 def read_health_snapshots(snapshots_path=None, limit=50):
@@ -41,17 +51,48 @@ def read_health_snapshots(snapshots_path=None, limit=50):
     return entries[-limit:]
 
 
-def detect_health_degradation(snapshots_path=None, window_size=3):
+def detect_health_degradation(snapshots_path=None, window_size=3, now=None,
+                              max_age_ms=DEFAULT_MAX_WINDOW_AGE_MS):
     """Two real, narrow signals, never blended into one fabricated
     score: strictly_worsening (each of the last window_size real
     readings is worse than the one before it), sustained_unhealthy
     (every one of the last window_size real readings is not "healthy").
-    `degrading` is true if either real signal fires."""
+    `degrading` is true if either real signal fires.
+
+    A freshness gate runs first: a complete window can still be months old
+    (it was, for 123 days, when lib/health_trend.js stopped accepting
+    `warning`), and presenting that as the current trend would be a lie."""
     recent = read_health_snapshots(snapshots_path, limit=window_size)
     if len(recent) < window_size:
         return {
             "degrading": False,
             "reason": f"أقل من {window_size} قراءات صحة حقيقية مسجَّلة بعد لحساب اتجاه موثوق",
+            "window": recent,
+        }
+
+    newest = recent[-1] or {}
+    newest_raw = newest.get("at")
+    try:
+        newest_dt = datetime.fromisoformat(str(newest_raw).replace("Z", "+00:00"))
+        if newest_dt.tzinfo is None:
+            newest_dt = newest_dt.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return {
+            "degrading": False,
+            "reason": "آخر قراءة في النافذة بلا زمن قابل للقراءة — لا يُحسب اتجاه",
+            "window": recent,
+        }
+
+    now_dt = now or datetime.now(timezone.utc)
+    if now_dt.tzinfo is None:
+        now_dt = now_dt.replace(tzinfo=timezone.utc)
+    age_ms = (now_dt - newest_dt).total_seconds() * 1000
+    if age_ms > max_age_ms:
+        return {
+            "degrading": False,
+            "reason": (f"أقدم قراءة في النافذة عمرها {int(age_ms // 60000)} دقيقة "
+                       f"(فوق حد {int(max_age_ms // 60000)} دقيقة) — نافذة قديمة "
+                       f"لا تُقدَّم كاتجاه حالي"),
             "window": recent,
         }
 

@@ -43,12 +43,16 @@ def _age_seconds(recorded_at):
 
 def auth_blocker():
     state = _load(DATA / "gumroad_auth_state.json", {}) or {}
-    age = _age_seconds(state.get("recorded_at"))
+    # gumroad_auth_watch.py writes the stamp under `at` (lines 132-147), never
+    # `recorded_at`. Reading only `recorded_at` made age None on every real
+    # file, so this reported STALE forever -- even for a session seconds old.
+    recorded_at = state.get("at") or state.get("recorded_at") or state.get("timestamp")
+    age = _age_seconds(recorded_at)
     stale = age is None or age > SESSION_MAX_AGE_SECONDS
     return {
         "check": "gumroad_session",
         "status": "STALE" if stale else "FRESH",
-        "recorded_at": state.get("recorded_at"),
+        "recorded_at": recorded_at,
         "age_seconds": age,
         "max_age_seconds": SESSION_MAX_AGE_SECONDS,
         "clears_with": (

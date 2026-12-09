@@ -76,6 +76,12 @@ CAPABILITY_GOVERNANCE_STATES = ["DISCOVERY", "VERIFIED", "ADOPTED"]
 # Truth Gate vocabulary.
 TRUTH_GATE_VOCABULARY = ["VERIFIED", "UNKNOWN", "NEEDS VERIFICATION"]
 
+# A health snapshot older than this is stale, not fresh. Matches
+# lib/health_trend.js's DEFAULT_MAX_WINDOW_AGE_MS (24h): the loop ticks
+# ~every 10 min, so 24h absorbs modern standby without ever calling a
+# months-old stream "fresh".
+SELF_MONITORING_FRESH_SECONDS = 24 * 60 * 60
+
 
 def _now_iso(now: Optional[datetime] = None) -> str:
     return (now or datetime.now(timezone.utc)).isoformat()
@@ -170,14 +176,41 @@ def time_awareness_status(now: Optional[datetime] = None) -> Dict[str, object]:
     now_dt = now or datetime.now(timezone.utc)
     now_iso_s = _now_iso(now_dt)
 
-    # Health-stream freshness (data/health_snapshots.jsonl, health_trend.py).
+    # Health-stream freshness (data/health_snapshots.jsonl, lib/health_trend.js).
+    # The recorder writes {"at": ISO8601, "status"} -- the key is `at`
+    # (lib/health_trend.js:27), NOT recorded_at/timestamp. Reading the wrong
+    # key left last_health None, and `last_health < now` is true for every
+    # past timestamp, so this guard reported "fresh" no matter how old the
+    # data was (it said "fresh" for a stream frozen 123 days). Now: read
+    # `at`, compute a real age, and compare against a real threshold.
     health_path = _FACTORY_ROOT / "data" / "health_snapshots.jsonl"
     snapshots = _read_jsonl(health_path)
     last_health = None
     if snapshots:
-        ts = snapshots[-1].get("recorded_at") or snapshots[-1].get("timestamp")
+        ts = snapshots[-1].get("at") or snapshots[-1].get("recorded_at") or snapshots[-1].get("timestamp")
         if ts:
             last_health = ts
+
+    now_cmp = now_dt if now_dt.tzinfo is not None else now_dt.replace(tzinfo=timezone.utc)
+    last_health_age_seconds = None
+    if last_health:
+        try:
+            last_dt = datetime.fromisoformat(str(last_health).replace("Z", "+00:00"))
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            last_health_age_seconds = max(0, int((now_cmp - last_dt).total_seconds()))
+        except ValueError:
+            last_health_age_seconds = None
+
+    if not snapshots:
+        self_monitoring = "REAL machinery; CURRENTLY NOT RUNNING"
+    elif last_health_age_seconds is None:
+        # Unparseable timestamp: fail closed as stale, never as fresh.
+        self_monitoring = "stale"
+    elif last_health_age_seconds <= SELF_MONITORING_FRESH_SECONDS:
+        self_monitoring = "fresh"
+    else:
+        self_monitoring = "stale"
 
     # Factory-loop lock staleness (.factory_loop.lock -- a bare PID file, not
     # JSON; the running-loop heartbeats it, a stale PID means the loop is not
@@ -193,11 +226,9 @@ def time_awareness_status(now: Optional[datetime] = None) -> Dict[str, object]:
         "source": "datetime.now(timezone.utc) + data/health_snapshots.jsonl + .factory_loop.lock",
         "now_utc": now_iso_s,
         "last_health_snapshot": last_health,
-        "self_monitoring": (
-            "REAL machinery; CURRENTLY NOT RUNNING"
-            if not snapshots
-            else ("stale" if last_health and last_health < _now_iso(now_dt) else "fresh")
-        ),
+        "last_health_snapshot_age_seconds": last_health_age_seconds,
+        "self_monitoring": self_monitoring,
+        "self_monitoring_fresh_seconds": SELF_MONITORING_FRESH_SECONDS,
         "factory_loop_lock_pid": lock_pid,
         "elapsed_time_never_equals_founder_approval": True,
         "eta": {

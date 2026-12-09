@@ -106,3 +106,89 @@ test('detectHealthDegradation is honestly not degrading for a healthy, stable hi
     if (fs.existsSync(p)) fs.unlinkSync(p);
   }
 });
+
+// Regression: `warning` is a real GET /health status -- server.js:6392-6394's
+// Reality Scorecard override sets it when cells are green but outcomes are
+// not. It was missing from SEVERITY_RANK, so recordHealthSnapshot() returned
+// {recorded:false} on every tick and data/health_snapshots.jsonl froze at
+// 2026-08-08 (123 days, zero recordings) while the loop kept running.
+test('recordHealthSnapshot records the real `warning` status the loop receives', () => {
+  const p = tempPath();
+  try {
+    const result = recordHealthSnapshot('warning', p);
+    assert.equal(result.recorded, true, JSON.stringify(result));
+    assert.equal(fs.existsSync(p), true);
+    assert.equal(readHealthSnapshots(p)[0].status, 'warning');
+  } finally {
+    if (fs.existsSync(p)) fs.unlinkSync(p);
+  }
+});
+
+test('SEVERITY_RANK orders healthy < warning < degraded < critical', () => {
+  const { SEVERITY_RANK } = require('../lib/health_trend.js');
+  assert.ok('warning' in SEVERITY_RANK);
+  assert.ok(SEVERITY_RANK.healthy < SEVERITY_RANK.warning);
+  assert.ok(SEVERITY_RANK.warning < SEVERITY_RANK.degraded);
+  assert.ok(SEVERITY_RANK.degraded < SEVERITY_RANK.critical);
+});
+
+test('a window of `warning` readings is computed, never rejected as invalid', () => {
+  const p = tempPath();
+  try {
+    recordHealthSnapshot('warning', p);
+    recordHealthSnapshot('warning', p);
+    recordHealthSnapshot('warning', p);
+    const result = detectHealthDegradation(p, 3);
+    assert.equal(result.degrading, true);
+    assert.match(result.reason, /غير سليمة/);
+  } finally {
+    if (fs.existsSync(p)) fs.unlinkSync(p);
+  }
+});
+
+test('a stale window is honestly not degrading, never presented as current', () => {
+  const p = tempPath();
+  try {
+    const old = new Date(Date.now() - 123 * 24 * 60 * 60 * 1000).toISOString();
+    fs.writeFileSync(p,
+      [old, old, old].map((at) => JSON.stringify({ at, status: 'degraded' })).join('\n') + '\n');
+    const result = detectHealthDegradation(p, 3);
+    assert.equal(result.degrading, false);
+    assert.match(result.reason, /نافذة قديمة/);
+    assert.equal(result.window.length, 3);
+  } finally {
+    if (fs.existsSync(p)) fs.unlinkSync(p);
+  }
+});
+
+test('a fresh window is still evaluated after the freshness gate', () => {
+  const p = tempPath();
+  try {
+    recordHealthSnapshot('degraded', p);
+    recordHealthSnapshot('degraded', p);
+    recordHealthSnapshot('degraded', p);
+    const result = detectHealthDegradation(p, 3);
+    assert.equal(result.degrading, true);
+  } finally {
+    if (fs.existsSync(p)) fs.unlinkSync(p);
+  }
+});
+
+test('an unparseable timestamp is honestly not degrading', () => {
+  const p = tempPath();
+  try {
+    fs.writeFileSync(p, ['x', 'x', 'x']
+      .map((at) => JSON.stringify({ at, status: 'degraded' })).join('\n') + '\n');
+    const result = detectHealthDegradation(p, 3);
+    assert.equal(result.degrading, false);
+    assert.match(result.reason, /بلا زمن/);
+  } finally {
+    if (fs.existsSync(p)) fs.unlinkSync(p);
+  }
+});
+
+test('DEFAULT_MAX_WINDOW_AGE_MS is 24h so standby is not called stale', () => {
+  const { DEFAULT_MAX_WINDOW_AGE_MS } = require('../lib/health_trend.js');
+  assert.equal(DEFAULT_MAX_WINDOW_AGE_MS, 24 * 60 * 60 * 1000);
+});
+

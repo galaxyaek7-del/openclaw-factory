@@ -165,3 +165,20 @@
 - **إثبات Mutation مكتمل:** كما هو `6 passed` rc=0 ← أدخلت `section: 'zzz_not_real_mutation'` في `refresh-data` → **`1 failed, 5 passed`** rc=1 ← أستعدت → `6 passed` rc=0، و**`git diff --stat server.js` فارغ** (مطابق بايت لبايت لـ`d6204da5`).
 - **البوابة: `python 781 passed/0 failed in 65 files; node 34/34 files ok`** (775+6، 64+1 — كالتنبؤ)، مُسجَّلة PASS.
 - **الصدق التجاري دون تغيير:** 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد؛ لا إنفاق ولا نشر ولا موافقات ولا رسائل خارجية.
+
+
+### 2026-12-09 (جولة تاسعة) — health_trend مُجمَّد 123 يوماً: ثلاثة خلل في عقدة واحدة، مُثبتة ومُصلَحة ومُدرجة في البوابة
+
+- **اكتشاف حيّ (لا كامن):** `data/health_snapshots.jsonl` آخر محتوى له `2026-08-08` (~123 يوماً) رغم أن `factory_loop.js:5895` ينادي `healthTrend.recordHealthSnapshot(diagnosis.health.status)` كل tick. الإثبات: `GET /health status = "warning"` و`"warning" in SEVERITY_RANK ? false` و`recordHealthSnapshot("warning") -> {recorded:false}` بلا كتابة.
+- **السبب الجذري:** `server.js:6392-6394` — طبقة Reality Scorecard تتجاوز حالة الخلايا إلى `warning` (بدء 2026-08-08، وهو يوم تجمّد الملف بالضبط). `SEVERITY_RANK` لم تعرف `warning` فرفضت كل قراءة بصمت.
+- **الخلل الثاني (كامن في JS، حيّ عبر Python):** `detect_health_degradation()` بلا حد أقصى لعمر النافذة كان يُبلّغ `degrading:true` من 3 قراءات عمرها 123 يوماً. يُستهلك حياً في `resilience_monitor.py:236` و`ceo_score.py:242` و`ceo_brain.py:865` و`enterprise_operations.py:148` و`tool_intelligence/proposals.py:307`.
+- **الخلل الثالث:** `execution_governance.py` كان يقرأ `recorded_at`/`timestamp` بينما الكاتب `lib/health_trend.js:27` يكتب **`at`** → `last_health = None`، و`last_health < now` صحيحة لكل زمن ماضٍ → **`self_monitoring` يقول «fresh» دائماً**. الإثبات الحيّ: `execution_governance_report.json` = `{"last_health_snapshot": null, "self_monitoring": "fresh"}` لبيانات 123 يوماً.
+- **الإصلاحات:** (1) `SEVERITY_RANK = {healthy:0, warning:1, degraded:2, critical:3}`؛ (2) بوابة نضارة `DEFAULT_MAX_WINDOW_AGE_MS = 24h` تفشل مُغلقة مع العمر الحقيقي (JS + `health_trend.py` مرآة)؛ (3) `execution_governance` يقرأ `at` أولاً + `SELF_MONITORING_FRESH_SECONDS = 24h` + يفشل مُغلقاً عند زمن تالف.
+- **إثبات Mutation (الثلاثة CAUGHT، كلها استُعيدت وتحققت الـhash):** إزالة `warning` → 3 اختبارات فشلت؛ تعطيل البوابة → 1 فشل؛ إرجاع `recorded_at` → 2 فشل.
+- **خلل ثانٍ بنفس النمط اكتُشف أثناء تدقيق `data/`:** `gumroad_auth_watch.py:132+` يكتب **`at`** فقط، لكن `publish_readiness_daily.py:46` يقرأ `recorded_at` → **STALE دائماً** لكل جلسة حقيقية. والأسوأ: الـfixture `test_publish_readiness.py:39` استخدم المفتاح الخاطئ فمرّ الاختبار على ما لا تكتبه الإنتاجية. أُصلح القارئ + الـfixture + 3 اختبارات. Mutation CAUGHT (2 فشل).
+- **اختبار قديم مكسور (غير مُدرج فمرّ بصمت):** `test_stale_session_blocks_and_names_the_command` كان يقرأ ملف تقرير بتاريخ ثابت `2026-11-20` بينما `main()` يُسمّي بالتاريخ الحالي → معطّل منذ 2026-11-21. أُصلح بـglob مستقل عن التاريخ.
+- **خطأ إدراجي أصلحته:** أدخلت `test_execution_governance` في `JS_TESTS` بالخطأ أولاً (يُتخطّى كـ`.js` مفقود)؛ نُقل إلى `PY_TESTS`، وأُضيف `test_health_trend` (التوأم Python كان غير مُدرج أصلاً) و`test_publish_readiness`.
+- **تدقيق نضارة `data/`:** 982 ملفاً، 847 عمرها ≥30 يوماً — الغالبية سجلات تاريخية/أدلة وبقايا backups، **ليست عيوباً**. نمط العيب الحقيقي الوحيد («حارس نضارة يقرأ مفتاحاً خاطئاً») وُجد في موضعين فقط، وكلاهما أُصلح. تحققت أن `gf_readonly_server.py:262` و`ceo_command_center.js:324` يقرآن `at` بصحة.
+- **البوابة: `python 839 passed/0 failed in 68 files; node 34/34 files ok`** (781→832→839؛ 65→67→68). مُسجَّلة PASS في `data/regression_status.json`.
+- **لم يُفعَّل حياً بعد:** `factory_loop.js` يحمل النسخة القديمة من `lib/health_trend.js` في ذاكرته؛ `data/health_snapshots.jsonl` يبقى مُجمَّداً حتى إعادة تشغيل الحلقة. الإصلاح مُثبت بالاختبارات والبوابة فقط، **لا يُدَّعى اختبار حيّ**.
+- **الصدق التجاري دون تغيير:** 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد؛ لا إنفاق ولا نشر ولا موافقات ولا رسائل خارجية.

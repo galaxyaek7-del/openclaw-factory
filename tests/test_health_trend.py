@@ -13,6 +13,7 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 _FACTORY_ROOT = Path(__file__).resolve().parent.parent
@@ -29,10 +30,14 @@ def _temp_path():
     return path
 
 
-def _write_snapshots(path, statuses):
+def _write_snapshots(path, statuses, at=None):
+    # Fresh by default: lib/health_trend.js appends `now` every tick, and the
+    # freshness gate (DEFAULT_MAX_WINDOW_AGE_MS) would otherwise reject a
+    # fixture dated 2026-07-29 as a stale window.
+    stamp = at or datetime.now(timezone.utc).isoformat()
     with open(path, 'w', encoding='utf-8') as f:
         for s in statuses:
-            f.write(json.dumps({"at": "2026-07-29T00:00:00Z", "status": s}) + "\n")
+            f.write(json.dumps({"at": stamp, "status": s}) + "\n")
 
 
 class BaseHealthTrendTest(unittest.TestCase):
@@ -86,6 +91,69 @@ class TestDetectHealthDegradation(BaseHealthTrendTest):
         _write_snapshots(self.path, ["healthy", "not_a_real_status", "critical"])
         result = ht.detect_health_degradation(self.path, window_size=3)
         self.assertFalse(result["degrading"])
+
+
+class TestWarningStatusIsKnown(BaseHealthTrendTest):
+    """Regression: `warning` is a real GET /health status (Reality Scorecard
+    override, server.js:6392-6394). It was missing from SEVERITY_RANK, so
+    lib/health_trend.js rejected it on every tick and the history froze at
+    2026-08-08 -- 123 days with zero recordings."""
+
+    def test_warning_is_ranked(self):
+        self.assertIn("warning", ht.SEVERITY_RANK)
+
+    def test_rank_order_is_healthy_lt_warning_lt_degraded_lt_critical(self):
+        r = ht.SEVERITY_RANK
+        self.assertLess(r["healthy"], r["warning"])
+        self.assertLess(r["warning"], r["degraded"])
+        self.assertLess(r["degraded"], r["critical"])
+
+    def test_window_of_warning_readings_is_computed_not_rejected(self):
+        _write_snapshots(self.path, ["warning", "warning", "warning"])
+        result = ht.detect_health_degradation(self.path, window_size=3)
+        self.assertTrue(result["degrading"])
+        self.assertIn("غير سليمة", result["reason"])
+
+    def test_healthy_to_warning_to_degraded_is_a_real_worsening_trend(self):
+        _write_snapshots(self.path, ["healthy", "warning", "degraded"])
+        result = ht.detect_health_degradation(self.path, window_size=3)
+        self.assertTrue(result["degrading"])
+        self.assertIn("تزداد سوءاً", result["reason"])
+
+    def test_repeated_warning_is_sustained_unhealthy_not_worsening(self):
+        # Ranks 1,1,2 are not strictly increasing, so this must be reported
+        # as sustained-unhealthy -- never dressed up as a worsening trend.
+        _write_snapshots(self.path, ["warning", "warning", "degraded"])
+        result = ht.detect_health_degradation(self.path, window_size=3)
+        self.assertTrue(result["degrading"])
+        self.assertIn("غير سليمة", result["reason"])
+        self.assertNotIn("تزداد سوءاً", result["reason"])
+
+
+class TestFreshnessGate(BaseHealthTrendTest):
+    """A complete window can still be months old. Presenting it as the
+    current trend is a lie, so the gate fails closed with the real age."""
+
+    def test_stale_window_is_honestly_not_degrading(self):
+        old = (datetime.now(timezone.utc) - timedelta(days=123)).isoformat()
+        _write_snapshots(self.path, ["degraded", "degraded", "degraded"], at=old)
+        result = ht.detect_health_degradation(self.path, window_size=3)
+        self.assertFalse(result["degrading"])
+        self.assertIn("نافذة قديمة", result["reason"])
+
+    def test_fresh_window_is_still_evaluated(self):
+        _write_snapshots(self.path, ["degraded", "degraded", "degraded"])
+        result = ht.detect_health_degradation(self.path, window_size=3)
+        self.assertTrue(result["degrading"])
+
+    def test_unparseable_timestamp_is_honestly_not_degrading(self):
+        _write_snapshots(self.path, ["degraded", "degraded", "degraded"], at="not-a-time")
+        result = ht.detect_health_degradation(self.path, window_size=3)
+        self.assertFalse(result["degrading"])
+        self.assertIn("بلا زمن", result["reason"])
+
+    def test_default_max_age_is_24h(self):
+        self.assertEqual(ht.DEFAULT_MAX_WINDOW_AGE_MS, 24 * 60 * 60 * 1000)
 
 
 if __name__ == "__main__":

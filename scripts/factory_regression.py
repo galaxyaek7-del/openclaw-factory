@@ -80,6 +80,19 @@ PY_TESTS = [
     "test_approve_products", "test_gf_ops_smoke", "test_write_guard",
     "test_publish_queue_write_gate", "test_platform_write_gate",
     "test_connection_verifier", "test_truth_first", "test_reality_audit",
+    # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
+    # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
+    # enterprise_operations/tool_intelligence. It and its freshness gate were
+    # never gated. test_execution_governance proves the freshness guard reads
+    # the recorder's real `at` key and reports a 123-day-frozen stream stale,
+    # not "fresh". Both verified passing before listing.
+    "test_health_trend", "test_execution_governance",
+    # 2026-12-09: publish_readiness_daily.py read `recorded_at` from
+    # gumroad_auth_state.json, but gumroad_auth_watch.py stamps `at` -- so it
+    # reported STALE for every real session. It was ungated, which is how it
+    # rotted (its own stale-session test also used the wrong key and a
+    # hardcoded 2026-11-20 filename). Now pinned on the real `at` key.
+    "test_publish_readiness",
 ]
 # 2026-12-09: the supervisor and the founder-alert path were never gated even
 # though the supervisor is what killed the loop five times. Guard both, plus the

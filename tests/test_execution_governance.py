@@ -20,6 +20,7 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -138,6 +139,58 @@ class TestTimeAwareness(unittest.TestCase):
             with mock.patch("execution_governance._FACTORY_ROOT", Path(tmp)):
                 status = time_awareness_status()
         self.assertIsNone(status["factory_loop_lock_pid"])
+
+    def _health_root(self, text):
+        tmp = tempfile.TemporaryDirectory()
+        data = Path(tmp.name) / "data"
+        data.mkdir()
+        (data / "health_snapshots.jsonl").write_text(text, encoding="utf-8")
+        return tmp
+
+    def test_health_stream_reads_the_at_key_and_reports_stale_when_old(self):
+        """Regression: lib/health_trend.js:27 writes `at`, not
+        recorded_at/timestamp. Reading the wrong key left last_health None,
+        and `last_health < now` is true for every past timestamp, so this
+        guard reported "fresh" for a stream frozen 123 days."""
+        old = (datetime.now(timezone.utc) - timedelta(days=123)).isoformat()
+        tmp = self._health_root(json.dumps({"at": old, "status": "degraded"}) + "\n")
+        try:
+            with mock.patch("execution_governance._FACTORY_ROOT", Path(tmp.name)):
+                status = time_awareness_status()
+        finally:
+            tmp.cleanup()
+        self.assertEqual(status["last_health_snapshot"], old)
+        self.assertEqual(status["self_monitoring"], "stale")
+        self.assertGreater(status["last_health_snapshot_age_seconds"], 24 * 60 * 60)
+
+    def test_health_stream_reports_fresh_when_recent(self):
+        now = datetime.now(timezone.utc)
+        recent = now.isoformat()
+        tmp = self._health_root(json.dumps({"at": recent, "status": "warning"}) + "\n")
+        try:
+            with mock.patch("execution_governance._FACTORY_ROOT", Path(tmp.name)):
+                status = time_awareness_status(now=now)
+        finally:
+            tmp.cleanup()
+        self.assertEqual(status["self_monitoring"], "fresh")
+        self.assertEqual(status["last_health_snapshot"], recent)
+
+    def test_missing_health_stream_is_disclosed_not_called_fresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "data").mkdir()
+            with mock.patch("execution_governance._FACTORY_ROOT", Path(tmp)):
+                status = time_awareness_status()
+        self.assertEqual(status["self_monitoring"], "REAL machinery; CURRENTLY NOT RUNNING")
+
+    def test_unparseable_health_timestamp_fails_closed_as_stale(self):
+        tmp = self._health_root(json.dumps({"at": "not-a-time", "status": "degraded"}) + "\n")
+        try:
+            with mock.patch("execution_governance._FACTORY_ROOT", Path(tmp.name)):
+                status = time_awareness_status()
+        finally:
+            tmp.cleanup()
+        self.assertEqual(status["self_monitoring"], "stale")
+        self.assertIsNone(status["last_health_snapshot_age_seconds"])
 
 
 # ---------------------------------------------------------------------------
