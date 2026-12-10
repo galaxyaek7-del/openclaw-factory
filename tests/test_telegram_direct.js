@@ -42,6 +42,21 @@ test('missing token/chatId -> no-ops, never calls fetch, reports error not throw
   );
 });
 
+test('FACTORY_ALERTS_DISABLED=true -> no send even with real token/chatId, fetch never called', async () => {
+  let fetchCalled = false;
+  await withEnv({ FACTORY_ALERTS_DISABLED: 'true' }, async () => {
+    await withMockedFetch(
+      async () => { fetchCalled = true; throw new Error('fetch must not be called'); },
+      async () => {
+        const result = await sendTelegramMessage('critical!', { token: 'real-token', chatId: '999' });
+        assert.equal(result.sent, false);
+        assert.match(result.error, /disabled/);
+        assert.equal(fetchCalled, false);
+      }
+    );
+  });
+});
+
 test('real send success -> reports message_id, posts real chat_id/text payload', async () => {
   await withMockedFetch(
     async (url, opts) => {
