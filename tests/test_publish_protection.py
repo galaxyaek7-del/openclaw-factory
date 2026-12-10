@@ -297,6 +297,39 @@ class TestStaleFailureStreak(BaseProtectionTest):
         self.assertEqual(view["arms"]["x"]["risk_score"], 0)
 
 
+class TestRiskScoreBound(BaseProtectionTest):
+    """Truth-first guard (2026-12-10): risk_score is bounded by 60 by
+    construction -- the formula multiplies the largest cap/failure ratio (each
+    < 1 at check time, because the caps block at >= 1) by 0.6 -- so the
+    documented elevated-risk founder-approval threshold (70) cannot be reached
+    under the present caps. This pins the bound so nobody silently changes the
+    formula (e.g. drops the 0.6 factor) and turns a currently-unreachable branch
+    into an unexpected live-publish blocker."""
+
+    _BASE = datetime(2026, 1, 1, 0, 0, tzinfo=timezone.utc)
+
+    def test_cap_edge_with_stale_failures_is_allowed_and_below_threshold(self):
+        profile = pp.PLATFORM_PROFILES["gumroad"]
+        state = pp._load_state(self.state_path)
+        state["arms"]["gumroad"] = dict(
+            pp._default_arm_record(),
+            publishes_today=profile["max_per_day"] - 1,
+            day_bucket=self._BASE.strftime("%Y-%m-%d"),
+            publishes_this_hour=profile["max_per_hour"] - 1,
+            hour_bucket=self._BASE.strftime("%Y-%m-%dT%H"),
+            consecutive_failures=3,
+            last_publish_at=(self._BASE - timedelta(days=2)).isoformat(),
+            has_ever_published_successfully=True,
+            first_publish_approved=True,
+        )
+        pp._save_state(state, self.state_path)
+        result = pp.check_publish_allowed("gumroad", state_path=self.state_path, now=self._BASE)
+        self.assertTrue(result["allowed"], result["reason"])
+        self.assertLess(result["risk_score"], pp.HIGH_RISK_SCORE_THRESHOLD)
+        # 0.6 * 100 is the hard ceiling of the current formula.
+        self.assertLessEqual(result["risk_score"], 60)
+
+
 class TestCorruptOrMissingState(BaseProtectionTest):
     def test_missing_file_never_raises(self):
         # _temp_path() in setUp already ensures the file does not exist.

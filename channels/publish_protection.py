@@ -85,6 +85,16 @@ _FAILURE_RECENCY_HOURS = 24
 KNOWN_PROVEN_ARMS = frozenset({"gumroad", "etsy", "payhip", "paddle"})
 HIGH_RISK_SCORE_THRESHOLD = 70
 
+# Truth-first note (2026-12-10): the risk_score formula at the end of
+# check_publish_allowed() multiplies the largest of (day_pct, hour_pct,
+# failure_component) by 0.6, and every ratio is < 1 at check time because the
+# daily/hourly caps block at >= 1 -- so risk_score is bounded by 60. This
+# threshold (70) is therefore a RESERVED hook that no publish can reach under
+# the present caps/formula; the caps themselves are the real enforcement. It is
+# kept, and documented, so that lowering it or raising the 0.6 factor is an
+# explicit, reviewed change: only then does the elevated-risk founder approval
+# become a live gate. tests/test_publish_protection.py pins this bound.
+
 
 def _now():
     return datetime.now(timezone.utc)
