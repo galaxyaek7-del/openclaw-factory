@@ -200,3 +200,30 @@ test('writes are atomic: a partially written queue never replaces a good one', (
     assert.equal(`${file}.tmp` && fs.existsSync(`${file}.tmp`), false, 'no .tmp left behind');
   } finally { fs.rmSync(file, { force: true }); }
 });
+
+test('alertId: nested payloads that differ below the top level are different alerts', () => {
+  // Before the fix alertId passed a top-level key allowlist as JSON's replacer, so
+  // the nested by_task object serialized as {} — these two collided to one id and
+  // the second was dropped as a "duplicate".
+  const a = { event: 'retry_queue_status', pending_count: 3, by_task: { alpha: 2, beta: 1 }, generated_at: 'T' };
+  const b = { event: 'retry_queue_status', pending_count: 3, by_task: { alpha: 0, beta: 9 }, generated_at: 'T' };
+  assert.notEqual(alertId(a), alertId(b));
+  const file = tmpFile();
+  try {
+    enqueue(a, { file });
+    enqueue(b, { file });
+    assert.equal(pendingCount(file), 2, 'both distinct nested alerts must be queued');
+  } finally { fs.rmSync(file, { force: true }); }
+});
+
+test('alertId: nested key order still does not matter', () => {
+  const a = { event: 'x', by_task: { alpha: 1, beta: 2 } };
+  const b = { event: 'x', by_task: { beta: 2, alpha: 1 } };
+  assert.equal(alertId(a), alertId(b));
+});
+
+test('alertId: a later generated_at is still a later, distinct event (design kept)', () => {
+  const a = { event: 'factory_recovered', reason: 'safe to auto-resume', generated_at: '2026-12-10T06:00:00Z' };
+  const b = { event: 'factory_recovered', reason: 'safe to auto-resume', generated_at: '2026-12-10T07:00:00Z' };
+  assert.notEqual(alertId(a), alertId(b));
+});
