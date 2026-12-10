@@ -137,6 +137,56 @@ class TestAuthorizedPath(unittest.TestCase):
                       "the authoritative source must be gumroad_auth_watch")
 
 
+class TestPerItemApprovalBinding(unittest.TestCase):
+    """Founder Gate Reform per-item approval must be bound to the exact offer."""
+
+    _OFFERS = [
+        {"offer_id": "OFFER-001", "offer_name": "Alpha Kit", "status": "approved"},
+        {"offer_id": "OFFER-002", "offer_name": "Beta Kit", "status": "draft"},
+    ]
+
+    def _with_registry(self, offers, fn):
+        import json
+        from unittest.mock import mock_open
+        data = json.dumps(offers)
+        orig_exists = Path.exists
+        orig_open = open
+
+        def fake_exists(p):
+            if "offer_registry.json" in str(p):
+                return True
+            return orig_exists(p)
+
+        def fake_open(file, *a, **k):
+            if "offer_registry.json" in str(file):
+                return mock_open(read_data=data)(file, *a, **k)
+            return orig_open(file, *a, **k)
+
+        with patch("pathlib.Path.exists", new=fake_exists), \
+                patch("builtins.open", side_effect=fake_open):
+            return fn()
+
+    def test_approved_offer_title_cannot_authorize_a_different_product(self):
+        # product_id=OFFER-002 (draft) but the payload title equals the APPROVED
+        # OFFER-001's name. An OR-match would authorise OFFER-002 off that title.
+        with patch.dict(os.environ, {"FACTORY_LIVE_PUBLISH": "false"}, clear=False):
+            d = self._with_registry(self._OFFERS, lambda: wg.check_write_authorization(
+                "create_product", product_id="OFFER-002",
+                payload={"title": "Alpha Kit"}))
+        self.assertFalse(d.allowed)
+        self.assertIn("no per-item dashboard approval", d.reason)
+
+    def test_title_match_still_works_when_no_product_id_is_given(self):
+        # A name-keyed caller (no product_id) must still find its approval, so the
+        # denial reason must NOT be the per-item one (it proceeds to auth state).
+        with patch.dict(os.environ, {"FACTORY_LIVE_PUBLISH": "false"}, clear=False):
+            d = self._with_registry(self._OFFERS, lambda: wg.check_write_authorization(
+                "create_product", payload={"title": "alpha kit"},
+                state_path=str(TMP / "definitely_absent_gate.json"),
+                fingerprint_fn=lambda: "x"))
+        self.assertNotIn("no per-item dashboard approval", d.reason)
+
+
 class TestEveryMutationIsGated(unittest.TestCase):
     """A denied call must make ZERO mutation requests."""
 

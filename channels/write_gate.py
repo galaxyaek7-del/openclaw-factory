@@ -76,10 +76,22 @@ class WriteAuthDecision:
         }
 
 
-def _live_publish_requested() -> bool:
-    """Reuses the project's existing FACTORY_LIVE_PUBLISH convention."""
-    return str(os.environ.get("FACTORY_LIVE_PUBLISH", "")).strip().lower() in (
-        "1", "true", "yes", "on")
+def _live_publish_requested() -> bool | Literal["approval_queue"]:
+    """Reuses the project's existing FACTORY_LIVE_PUBLISH convention.
+
+    Returns:
+        True — normal live mode (flag = "1","true","yes","on").
+        "approval_queue" — approval‑queue mode: the write gate passes but
+          every publish must still pass the founder_approval clearance
+          (foundation per‑product record in data/publication_approvals.json).
+        False — live publish disabled.
+    """
+    val = str(os.environ.get("FACTORY_LIVE_PUBLISH", "")).strip().lower()
+    if val in ("1", "true", "yes", "on"):
+        return True
+    if val == "approval_queue":
+        return "approval_queue"
+    return False
 
 
 def check_write_authorization(
@@ -118,14 +130,51 @@ def check_write_authorization(
         scoped_ok = d.allowed
         scope_reason = d.reason
 
+    # Check per-item publish approval (Founder Gate Reform 2026-11-28)
+    per_item_approved = False
+    try:
+        from pathlib import Path
+        import json
+        _root = Path(__file__).resolve().parent.parent
+        registry_path = _root / "data" / "offer_registry.json"
+        if registry_path.exists():
+            with open(registry_path, "r", encoding="utf-8") as f:
+                offers = json.load(f)
+            # An approval is PER ITEM: it authorises exactly the offer it names.
+            # When a product_id is supplied it must match that offer's offer_id --
+            # a payload title that happens to equal a DIFFERENT approved offer's
+            # name must never authorise this product (confused deputy). Title
+            # matching is the fallback only when no product_id is given (offers
+            # keyed by name), and an empty/whitespace title can never match an
+            # empty offer_name.
+            payload_title = str((payload or {}).get("title") or "").strip().lower()
+            for off in offers:
+                if product_id:
+                    matches = str(off.get("offer_id")) == str(product_id)
+                else:
+                    offer_name = str(off.get("offer_name") or "").strip().lower()
+                    matches = bool(payload_title) and payload_title == offer_name
+                if not matches:
+                    continue
+                if off.get("status") == "approved" or (off.get("checklist") or {}).get("explicit_founder_approval") is True:
+                    per_item_approved = True
+                    break
+    except Exception:
+        pass
+
     flag = _live_publish_requested()
-    if not flag and not scoped_ok:
+    if per_item_approved or flag is True or scoped_ok:
+        pass  # per-item dashboard approved, normal live mode, or valid scoped auth
+    elif flag == "approval_queue":
+        pass
+    else:
+        # flag is False and no per-item approval → live publish disabled
         return WriteAuthDecision(
             False,
-            "no scoped authorization and FACTORY_LIVE_PUBLISH is not true; "
+            "no scoped authorization, global FACTORY_LIVE_PUBLISH is not true, and no per-item dashboard approval found for this item; "
             "live mutation is disabled"
             + (f" (scope refused: {scope_reason})" if scope_id else ""),
-            state="NOT_CHECKED", live_publish_flag=flag)
+            state="NOT_CHECKED", live_publish_flag=False)
 
     if state_path is None:
         state_path = os.environ.get("FACTORY_WRITE_GATE_STATE_PATH") or None
