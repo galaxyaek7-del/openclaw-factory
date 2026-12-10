@@ -320,3 +320,12 @@
 - **اختبار انحدار:** `test_superseded_matched_verdict_does_not_count_as_verified` في `tests/test_reconciliation_three_way.py` (صار متتبَّعًا ومُدرَجًا في البوابة).
 - **طفرة:** إعادة الصيغة القديمة → `1 failed, 18 passed`؛ استُعيد الملف (`860bca0055d2`).
 - **البوابة: `python 884/0 in 73 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 24 — Truth-First: `revenue_verified` لا يدّعي تحقّقًا من بيانات خام)
+
+- **عيب كامن:** `product_state_reconciliation.build_products` كان يضبط `flags.revenue_verified = bool(entry.revenue_usd > 0)`، و`revenue_usd` مشتق من `finance_data.json` الخام (المصدر غير الموثوق بالعقيدة)، فيدّعي «إيرادًا مُتحقَّقًا» لمجرد رقم خام. حاليًا كل المنتجات 0 (لا تباين ظاهر) لكنه فخّ صامت. وكان boolean شاذًّا بين محاور أعلام كلها dicts بـ`status/reason`.
+- **الإصلاح:** صار dict مثل بقية المحاور: `{"verified": False, reason: finance_data الخام ليس دليلًا … only revenue_os …, "reported_revenue_usd": <الرقم>}`. لا يدّعي تحقّقًا أبدًا؛ الإيراد المُتحقَّق يبقى في `financial_connectivity`/`revenue_os`.
+- **اختبار:** `test_raw_revenue_is_never_reported_as_verified` (revenue_usd=250 → verified=False، reported=250). الملف كان متتبَّعًا لكنه **غير مُدرَج**؛ صار مُدرَجًا في البوابة. 20/20.
+- **طفرة:** إعادة bool القديمة → `1 failed, 19 passed`؛ استُعيد (`dec4da285f84`).
+- **البوابة: `python 904/0 in 74 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.

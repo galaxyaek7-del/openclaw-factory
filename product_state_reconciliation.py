@@ -347,7 +347,14 @@ def build_products(*, root=None, catalog=None, history=None, approvals=None,
                                "no purchase is ever attempted by this factory"),
                 },
                 "git_tracking": _tracking(source_files, tracked, root),
-                "revenue_verified": bool((entry.get("revenue_usd") or 0) > 0),
+                "revenue_verified": {
+                    "verified": False,
+                    "reason": ("raw catalog revenue (finance_data.json) is not proof "
+                               "of a verified sale; only revenue_os verified "
+                               "transactions can prove revenue, and this module "
+                               "does not join them"),
+                    "reported_revenue_usd": round(float(entry.get("revenue_usd") or 0), 2),
+                },
             },
             "sources": [CATALOG_PATH_NOTE],
             "conflicts": [],

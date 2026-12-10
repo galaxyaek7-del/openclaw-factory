@@ -94,6 +94,10 @@ PY_TESTS = [
     # truth-first invariant that an OBSERVED order is NEVER promoted to verified
     # revenue. Pure matcher, injected platform export, temp journals only. 18/18.
     "test_reconciliation_three_way",
+    # 2026-12-10: product-state reconciliation -- exactly one primary state per
+    # product, never purchasable without a real checkout, and revenue_verified
+    # never set True from raw finance_data (truth-first). Injected fixtures only.
+    "test_product_state_reconciliation",
     # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
     # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
     # enterprise_operations/tool_intelligence. It and its freshness gate were

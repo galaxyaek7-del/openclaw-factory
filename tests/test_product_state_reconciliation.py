@@ -110,6 +110,17 @@ class TestExclusivity(unittest.TestCase):
         self.assertEqual(counts["products_plus_axis_overlap"], 24)
         self.assertEqual(r["invariant_violations"], [])
 
+    def test_raw_revenue_is_never_reported_as_verified(self):
+        """A nonzero revenue_usd in the raw catalog (finance_data.json) must
+        never flip revenue_verified to True -- only revenue_os verified
+        transactions can prove revenue, and this module does not join them."""
+        entry = _gumroad_entry("G1", "Alpha Kit", ["books/a.xlsx"])
+        entry["revenue_usd"] = 250.0
+        r = _clean([entry])
+        flag = r["products"][0]["flags"]["revenue_verified"]
+        self.assertFalse(flag["verified"])
+        self.assertEqual(flag["reported_revenue_usd"], 250.0)
+
 
 class TestJoinsAndIdentity(unittest.TestCase):
     def test_joins_history_by_declared_registry_id_from_artifact_path(self):
