@@ -529,13 +529,20 @@ def autonomous_optimization(commission_ledger_path: Optional[str] = None,
 # ---------------------------------------------------------------------------
 
 def treasury_status(commission_ledger_path: Optional[str] = None,
-                    finance_path: Optional[Path] = None) -> Dict[str, object]:
+                    finance_path: Optional[Path] = None,
+                    orders_path: Optional[str] = None,
+                    payouts_path: Optional[str] = None,
+                    costs_path: Optional[str] = None,
+                    reconciliation_path: Optional[str] = None) -> Dict[str, object]:
     """Unified treasury: cash / verified revenue / pending / cost / profit /
     available reinvestment. Reads finance_data.json (the factory's real
     finance view) + the real commission ledger. No spend authorization —
     reinvestment is only ever reported, never spent."""
     summary = real_commission_summary(ledger_path=commission_ledger_path)
-    verified = float(summary["real_confirmed_or_paid_commission_usd"])
+    model = revenue_read_model(orders_path=orders_path, payouts_path=payouts_path,
+                               costs_path=costs_path, reconciliation_path=reconciliation_path,
+                               commission_ledger_path=commission_ledger_path)
+    verified = float(model["verified_revenue_usd"])
 
     finance = {}
     try:
@@ -561,7 +568,7 @@ def treasury_status(commission_ledger_path: Optional[str] = None,
         "available_reinvestment_usd": round(verified * 0.5, 2),
         "zero_capital_rule": "No optional spend in the zero-capital phase — reinvestment is reported only; any spend needs explicit human authorization.",
         "finance_snapshot": {k: finance[k] for k in ("totalSales", "totalGumroad", "totalPaddle", "totalEtsy", "totalKDP") if k in finance},
-        "source": "finance_data.json + commission_ledger real summary",
+        "source": "revenue_read_model (canonical) + finance_data.json cash",
     }
 
 

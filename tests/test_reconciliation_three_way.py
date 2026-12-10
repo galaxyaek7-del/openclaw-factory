@@ -199,6 +199,38 @@ class TestReadModelReconciliation(unittest.TestCase):
         self.assertEqual(m["verified_revenue_usd"], 0.0)
         self.assertEqual(m["components"]["verified_order_net_usd"], 0.0)
 
+    def test_treasury_status_matches_model_for_order_revenue(self):
+        # treasury_status() is consumed live (Mission Control, first_dollar) and
+        # used to count only commissions, silently dropping verified order
+        # revenue. It must now agree with the canonical read model.
+        r.record_order("gumroad", "a", 100.0, verification="VERIFIED",
+                       reconciliation_status="MATCHED", ledger_path=self.orders)
+        cr.record_reconciliation_results(
+            cr.match_transactions([_order("a", 100.0)], [_platform("a", 100.0)]),
+            ledger_path=self.recon)
+        model = self._model()
+        treasury = r.treasury_status(commission_ledger_path=self.commissions,
+                                     orders_path=self.orders, payouts_path=self.payouts,
+                                     costs_path=self.costs, reconciliation_path=self.recon)
+        self.assertEqual(model["verified_revenue_usd"], 100.0)
+        self.assertEqual(treasury["verified_revenue_usd"], 100.0)
+
+    def test_treasury_status_parity_when_verdict_superseded(self):
+        r.record_order("gumroad", "a", 100.0, verification="VERIFIED",
+                       reconciliation_status="UNRECONCILED", ledger_path=self.orders)
+        cr.record_reconciliation_results(
+            cr.match_transactions([_order("a", 100.0)], [_platform("a", 100.0)]),
+            ledger_path=self.recon)
+        cr.record_reconciliation_results(
+            cr.match_transactions([_order("a", 100.0)], [_platform("a", 105.0)]),
+            ledger_path=self.recon)
+        model = self._model()
+        treasury = r.treasury_status(commission_ledger_path=self.commissions,
+                                     orders_path=self.orders, payouts_path=self.payouts,
+                                     costs_path=self.costs, reconciliation_path=self.recon)
+        self.assertEqual(model["verified_revenue_usd"], 0.0)
+        self.assertEqual(treasury["verified_revenue_usd"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

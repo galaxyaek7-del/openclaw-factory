@@ -347,3 +347,12 @@
 - **اختبار:** `test_test_or_synthetic_internal_rows_are_excluded` (3 صفوف تجريبية → internal_count=0، RECONCILED). الملف كان متتبَّعًا لكنه **غير مُدرَج**؛ صار مُدرَجًا. 17/17.
 - **طفرة:** إزالة الاستبعاد → `1 failed, 16 passed`؛ استُعيد الملف (`5ef0c52bfb7b`).
 - **البوابة: `python 936/0 in 76 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 27 — توحيد `treasury_status` مع النموذج القياسي)
+
+- **عيب حقيقي في مستهلك حي:** `treasury_status` (يُستهلك في Mission Control و`first_dollar_engine` واليومية) كان يحسب `verified_revenue` من **العمولات فقط**، فيُسقط إيراد الطلبات المُتحقَّقة ويخالف `revenue_read_model` القياسي. repro: طلب `VERIFIED+MATCHED` بـ100 → النموذج 100، treasury 0 (تباين مؤكَّد).
+- **الإصلاح:** `treasury_status` صار يفوّض `verified` إلى `revenue_read_model` (الصيغة القياسية: طلبات + عمولات + payouts − استرداد − تكاليف)، مع مسارات اختيارية جديدة (`orders_path/payouts_path/costs_path/reconciliation_path`) افتراضها القانوني — لا تغيير سلوك اليوم (ملفات الطلبات/payouts/costs فارغة، الإيراد 0).
+- **اختبارا تطابق:** `test_treasury_status_matches_model_for_order_revenue` (100=100) و`test_treasury_status_parity_when_verdict_superseded` (0=0).
+- **طفرة:** إرجاع treasury إلى العمولات فقط → `1 failed, 20 passed`؛ استُعيد الملف (`4a2a62e2a58b`).
+- **البوابة: `python 938/0 in 76 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
