@@ -225,3 +225,17 @@
 - **البوابة: `python 847 passed/0 failed in 69 files; node 34/34 files ok`** (839→847، 68→69). مُسجَّلة PASS.
 - **ملاحظة نشر:** حارس `server.js` يسري بعد إعادة تشغيل الخادم فقط (الخادم الحالي 21428 يحمل نسخة قديمة)؛ حارس Python يسري عند أول استدعاء بلا إعادة تشغيل. لم أُعِد تشغيل الخادم بعد هذه الخطوة.
 - **الصدق التجاري دون تغيير:** 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد؛ لا إنفاق/نشر/موافقات/رسائل خارجية. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 14 — سدّ فجوة بوابة أمنية: حزمتا مسارات/مصادقة كانتا غير مُدرَجتين)
+
+- **تدقيق أمن/مرونة حقيقي:** شغّلت `scripts/security_resilience_audit.js --quick` (خادم معزول 127.0.0.1:3410، `SAFE_ENV` بنشر/دفع مُطفأ وعملات رمزية). النتيجة الأولى: `pass=636 fail=1`.
+- **الفشل الوحيد زائف — في سكربت التدقيق نفسه:** كان يستدعي `python -m unittest tests.test_path_safety tests.test_phase37a_security`، و`python -m unittest` يحتاج `tests` حزمة (`tests/__init__.py` غير موجود) → `ModuleNotFoundError` لكلا الوحدة → FAIL وهمي. الإصلاح (محلي): الاستدعاء عبر `pytest` (مشغّل البوابة نفسه) + توسيع regex في التحليل ليعرف `N passed`/`N failed`. **الأهم: السكربت `scripts/security_resilience_audit.js` مُتجاهَل في git (`.gitignore:157`) وغير متتبَّع، فإصلاحه محلي فقط وغير مُلتزم.** بعد الإصلاح: `pass=637 fail=0`.
+- **العزل مؤكَّد:** التدقيق يشغّل خادمه الخاص ويقتل أبناءه (SIGKILL)؛ الحلقة الحقيقية `factory_loop.js` pid=18812 بقيت حيّة طوال الجولة.
+- **الفجوة الحقيقية والمُلتزَمة:** الحزمتان الأمنيتان اللتان يشغّلهما التدقيق لم تكونا في البوابة:
+  - `tests/test_phase37a_security.py` (4 اختبارات) — لم تكن في `PY_TESTS`.
+  - `tests/test_qa_engine_path_safety.js` (4) — لم تكن في `JS_TESTS`، وهي تحرس بالضبط `lib/qa_engine.js::confineToRepoRoot` (حدّ `/api/qa/evaluate` لمسار `filePath`). تعفّن هذه الحزمة لم يكن ليُفشل البوابة.
+  - أضفت الاثنتين؛ كلتاهما تنجح (4/4).
+- **تأكيد أسطح المسارات (كلها محصّنة):** `qa_engine.confineToRepoRoot` (يحلّ المطلق و`..`، ويقارن `REPO_ROOT+path.sep` فلا يخدعه `repo-evil`)؛ `GSC` ملف التحقق محصور بنمط `^google[a-z0-9]+\.html$`؛ `adr_path` محصور (`3da55a9f`)؛ تنزيلات العملاء خلف `verifyRequestOwnership`؛ `restore_file_from_git.js` سكربت CLI يدوي لا سطح HTTP.
+- **البوابة: `python 851 passed/0 failed in 70 files; node 35/35 files ok`** (847→851، 69→70؛ 34→35). مُسجَّلة PASS.
+- **الصدق التجاري دون تغيير:** 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد؛ لا إنفاق/نشر/موافقات/رسائل خارجية. `FIRST_SALE_VERIFIED` = 0.

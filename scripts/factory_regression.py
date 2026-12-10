@@ -98,6 +98,11 @@ PY_TESTS = [
     # and .md; this pins the containment helper and that the guard runs before
     # the AI provider is ever called.
     "test_build_in_public_adr_containment",
+    # 2026-12-10: security regression suites the (gitignored) audit harness ran
+    # were never in the gate, so they could rot unnoticed. test_path_safety was
+    # already gated; test_phase37a_security (4 tests) was not. Adding it here
+    # makes the gate — not just a local audit — enforce it.
+    "test_phase37a_security",
 ]
 # 2026-12-09: the supervisor and the founder-alert path were never gated even
 # though the supervisor is what killed the loop five times. Guard both, plus the
@@ -134,7 +139,12 @@ JS_TESTS = ["test_factory_loop_demand_gate", "test_attribution_filter", "test_op
             "test_factory_loop_log_rotation", "test_health_trend",
             "test_p0_security", "test_login_security", "test_security_p1",
             "test_security_factory_qa_auth", "test_index_html_xss_fix",
-            "test_ingestion_hardening", "test_harden_file_acls"]
+            "test_ingestion_hardening", "test_harden_file_acls",
+            # 2026-12-10: guards lib/qa_engine.js confineToRepoRoot — the boundary
+            # behind /api/qa/evaluate's caller-supplied filePath. It was referenced
+            # only by the gitignored audit harness, never by the gate, so a
+            # regression in the traversal guard would not have failed CI.
+            "test_qa_engine_path_safety"]
 
 
 def _run(cmd, timeout):
