@@ -917,8 +917,10 @@ def revenue_read_model(orders_path=None, payouts_path=None, costs_path=None,
     payouts = _read_jsonl(payouts_path or PAYOUTS_PATH)
     costs = _read_jsonl(costs_path or COSTS_PATH)
     recon = _read_jsonl(reconciliation_path or RECONCILIATION_PATH)
-    matched = {r.get("source_record_id") for r in recon if r.get("status") == "MATCHED"}
-    matched |= matched_record_ids(reconciliation_path or RECONCILIATION_PATH)
+    # Latest verdict per (source_system, source_record_id) only: an earlier
+    # MATCHED that a later DISPUTED/MISSING supersedes must NOT keep the order
+    # in "matched" forever, or verified revenue would overstate a disputed sale.
+    matched = matched_record_ids(reconciliation_path or RECONCILIATION_PATH)
 
     counted_orders = [o for o in orders if _is_countable(o)]
     counted_payouts = [p for p in payouts if _is_countable(p)]

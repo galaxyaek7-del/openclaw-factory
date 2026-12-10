@@ -311,3 +311,12 @@
 - مسح منهجي: مقابلة كل أسماء `PY_TESTS`/`JS_TESTS` بـ`git ls-files` كشف **9** ملفات اختبار مُدرَجة في البوابة لكنها **غير متتبَّعة** → كان CI النظيف سيتخطّاها صامتًا. فُحصت (0 أسرار، 0 BOM) وكلها خضراء في البوابة الأخيرة.
 - الملفات: `test_connector_registry`/`test_live_connectors`/`test_paddle_connector` (py) و`test_factory_loop_ops_daily_control`/`test_run_node_script`/`test_factory_loop_log_rotation`/`test_security_factory_qa_auth`/`test_ingestion_hardening`/`test_qa_engine_path_safety` (js). لا تغيير في القوائم (مُدرَجة أصلًا).
 - **البوابة دون تغيير: `python 865/0 in 72 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 23 — إصلاح عيب Truth-First في نموذج الإيراد: الحكم الأحدث فقط)
+
+- **عيب حقيقي مُثبَت:** `revenue_os.revenue_read_model` كان يبني مجموعة `matched` من **كل** سطور سجل المطابقة، فسطر `MATCHED` قديم يبقى نافذًا حتى بعد `DISPUTED` أحدث يلغيه. أثبتُّه بـrepro: طلب `VERIFIED` بـ100، مع `MATCHED` ثم `DISPUTED` أحدث → `verified_revenue_usd = 100.0` (يجب 0.0) — بيع متنازَع عليه يُحتسب إيرادًا مُتحقَّقًا، خرق مباشر لـTruth-First.
+- **الإصلاح:** `matched = matched_record_ids(...)` (الأحدث لكل `(source_system, source_record_id)` فقط). بعد الإصلاح: repro = 0.0؛ 19/19.
+- **اختبار انحدار:** `test_superseded_matched_verdict_does_not_count_as_verified` في `tests/test_reconciliation_three_way.py` (صار متتبَّعًا ومُدرَجًا في البوابة).
+- **طفرة:** إعادة الصيغة القديمة → `1 failed, 18 passed`؛ استُعيد الملف (`860bca0055d2`).
+- **البوابة: `python 884/0 in 73 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.

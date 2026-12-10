@@ -90,6 +90,10 @@ PY_TESTS = [
     # the exact offer_id (the confused-deputy fix in d1867eb0). Verified 5/5.
     "test_gate_reform_20261128",
     "test_connection_verifier", "test_truth_first", "test_reality_audit",
+    # 2026-12-10: three-way reconciliation (internal/platform/commission) and the
+    # truth-first invariant that an OBSERVED order is NEVER promoted to verified
+    # revenue. Pure matcher, injected platform export, temp journals only. 18/18.
+    "test_reconciliation_three_way",
     # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
     # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
     # enterprise_operations/tool_intelligence. It and its freshness gate were
