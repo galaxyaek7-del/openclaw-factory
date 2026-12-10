@@ -231,6 +231,24 @@ class TestReadModelReconciliation(unittest.TestCase):
         self.assertEqual(model["verified_revenue_usd"], 0.0)
         self.assertEqual(treasury["verified_revenue_usd"], 0.0)
 
+    def test_match_in_one_platform_cannot_verify_another_platforms_order(self):
+        # The reconciliation ledger is shared across platforms. A MATCHED verdict
+        # for (gumroad, "a") must not promote a (paddle, "a") order that merely
+        # shares the record id and was never reconciled.
+        r.record_order("paddle", "a", 100.0, verification="VERIFIED",
+                       reconciliation_status="UNRECONCILED", ledger_path=self.orders)
+        r.record_order("gumroad", "a", 50.0, verification="VERIFIED",
+                       reconciliation_status="UNRECONCILED", ledger_path=self.orders)
+        cr.record_reconciliation_results(
+            cr.match_transactions([_order("a", 50.0, system="gumroad")],
+                                  [_platform("a", 50.0, system="gumroad")]),
+            ledger_path=self.recon)
+        self.assertIn(("gumroad", "a"), cr.matched_record_keys(self.recon))
+        self.assertNotIn(("paddle", "a"), cr.matched_record_keys(self.recon))
+        model = self._model()
+        self.assertEqual(model["components"]["verified_order_net_usd"], 50.0)
+        self.assertEqual(model["verified_revenue_usd"], 50.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -422,11 +422,21 @@ def record_reconciliation_results(results, ledger_path=None, note=None):
     }
 
 
-def matched_record_ids(ledger_path=None):
-    """The real set reconciliation has independently confirmed -- the only
-    thing allowed to promote an observed order to VERIFIED."""
+def matched_record_keys(ledger_path=None):
+    """The exact (source_system, source_record_id) keys reconciliation has
+    independently confirmed, latest verdict per key.
+
+    The reconciliation ledger is shared across platforms, so promotion MUST
+    key by source_system: a match in one platform can never verify another
+    platform's order that merely shares a record id."""
     rows = _read_reconciliation_ledger(ledger_path)
     latest = {}
     for row in rows:
         latest[(row.get("source_system"), row.get("source_record_id"))] = row
-    return {rid for (_, rid), row in latest.items() if row.get("status") == "MATCHED"}
+    return {key for key, row in latest.items() if row.get("status") == "MATCHED"}
+
+
+def matched_record_ids(ledger_path=None):
+    """Backward-compatible bare record ids (loses source_system). Prefer
+    matched_record_keys() for any promotion decision."""
+    return {rid for (_system, rid) in matched_record_keys(ledger_path)}

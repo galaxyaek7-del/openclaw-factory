@@ -385,3 +385,11 @@
 - **الإصلاح:** `_is_test_event` صار يستبعد `synthetic`/`dry_run` أيضًا؛ و`settlement_summary` يحسب على الصفوف الحقيقية فقط ويُبلّغ `excluded_test_rows`؛ المبيعات الاصطناعية تُستبعد في `sales_summary` كذلك.
 - **اختبارات:** `test_test_settlement_does_not_verify_a_rail` و`test_synthetic_sale_event_is_excluded`؛ طفرة (إرجاع الاستبعاد) → `1 failed, 32 passed`؛ استُعيد (`e3c2d8d24a1c`).
 - **البوابة: `python 1072/0 in 89 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 32 — ترقية الإيراد بمفتاح `(source_system, record_id)` لا بالمعرّف المجرّد)
+
+- **عيب حقيقي (تضخيم إيراد محتمل):** `matched_record_ids` كان يُسطّح مفاتيح التسوية إلى معرّفات مجرّدة (يفقد `source_system`). سجل التسوية **مشترك بين المنصات**، فطلب Paddle بمعرّف «a» كان قد يُرقّى إلى verified بنتيجة Gumroad «a» المُطابَقة.
+- **الإصلاح:** دالة `matched_record_keys()` تُرجع `(source_system, record_id)` (مع الحفاظ على `matched_record_ids` للتوافق الخلفي)، و`revenue_read_model` يطابق الطلبات بهذا المفتاح الدقيق فقط؛ `counts.matched` بعدد المفاتيح.
+- **اختبار:** `test_match_in_one_platform_cannot_verify_another_platforms_order`؛ طفرة (رجوع للمعرّف المجرّد) → `1 failed, 21 passed`؛ استُعيد (`057fee1d32e5`).
+- **البوابة: `python 1073/0 in 89 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.

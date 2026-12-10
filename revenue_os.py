@@ -918,7 +918,7 @@ def revenue_read_model(orders_path=None, payouts_path=None, costs_path=None,
     field (reconciled_observed_usd) and is NOT silently promoted into verified
     revenue -- promotion has to be a separate, evidenced act."""
     from commission_ledger import real_commission_summary
-    from commercial_reconciliation import matched_record_ids
+    from commercial_reconciliation import matched_record_keys
 
     orders = _read_jsonl(orders_path or ORDERS_PATH)
     payouts = _read_jsonl(payouts_path or PAYOUTS_PATH)
@@ -927,7 +927,10 @@ def revenue_read_model(orders_path=None, payouts_path=None, costs_path=None,
     # Latest verdict per (source_system, source_record_id) only: an earlier
     # MATCHED that a later DISPUTED/MISSING supersedes must NOT keep the order
     # in "matched" forever, or verified revenue would overstate a disputed sale.
-    matched = matched_record_ids(reconciliation_path or RECONCILIATION_PATH)
+    # Keyed by the (source_system, id) tuple, never the bare id: one shared
+    # reconciliation ledger covers every platform, so a gumroad match must never
+    # verify a paddle order that happens to share a record id.
+    matched_keys = matched_record_keys(reconciliation_path or RECONCILIATION_PATH)
 
     counted_orders = [o for o in orders if _is_countable(o)]
     counted_payouts = [p for p in payouts if _is_countable(p)]
@@ -936,11 +939,11 @@ def revenue_read_model(orders_path=None, payouts_path=None, costs_path=None,
     verified_orders = [o for o in counted_orders
                        if o.get("verification") == "VERIFIED"
                        and (o.get("reconciliation_status") == "MATCHED"
-                            or o.get("source_record_id") in matched)
+                            or (o.get("source_system"), o.get("source_record_id")) in matched_keys)
                        and o.get("gross_amount_usd", 0) >= 0]
     reconciled_observed = [o for o in counted_orders
                            if o.get("verification") == "OBSERVED"
-                           and o.get("source_record_id") in matched
+                           and (o.get("source_system"), o.get("source_record_id")) in matched_keys
                            and o.get("gross_amount_usd", 0) >= 0]
     refunds = [o for o in counted_orders if o.get("verification") == "VERIFIED"
                and float(o.get("gross_amount_usd") or 0) < 0]
@@ -974,7 +977,7 @@ def revenue_read_model(orders_path=None, payouts_path=None, costs_path=None,
             "payouts": len(counted_payouts),
             "costs": len(counted_costs),
             "reconciliation_rows": len(recon),
-            "matched": len(matched),
+            "matched": len(matched_keys),
             "commissions_real_confirmed_or_paid": commissions.get("real_confirmed_or_paid_records", None),
         },
         "excluded_synthetic_or_test": {
