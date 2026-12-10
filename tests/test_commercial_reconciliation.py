@@ -109,6 +109,20 @@ class TestReconcilePaddle(unittest.TestCase):
         self.assertEqual(before, after)
 
 
+    def test_test_or_synthetic_internal_rows_are_excluded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = _write_finance(tmp, [
+                {"platform": "Paddle", "amount": 99.0, "product": "A", "environment": "test"},
+                {"platform": "Paddle", "amount": 50.0, "product": "B", "synthetic": True},
+                {"platform": "Paddle", "amount": 25.0, "product": "C", "dry_run": True},
+            ])
+            with patch.object(registry, "get", return_value=FakeArm(ready=True, transactions=[])):
+                result = cr.reconcile_paddle(finance_path=path)
+        self.assertEqual(result["internal_reported"]["record_count"], 0)
+        self.assertEqual(result["internal_reported"]["total_usd"], 0.0)
+        self.assertEqual(result["status"], "RECONCILED")
+
+
 class TestReconcileGumroad(unittest.TestCase):
     def test_not_reconcilable_when_arm_not_ready(self):
         with patch.object(registry, "get",

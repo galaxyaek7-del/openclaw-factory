@@ -39,7 +39,11 @@ def _internal_sales_for_platform(platform_display, finance_path=None):
     finance = _read_json(Path(finance_path) if finance_path else _FINANCE_PATH, {})
     return [
         s for s in finance.get("sales", [])
-        if s.get("platform") == platform_display and _TEST_RECORD_MARKER not in str(s.get("product", ""))
+        if s.get("platform") == platform_display
+        and _TEST_RECORD_MARKER not in str(s.get("product", ""))
+        and not (s.get("synthetic") is True
+                 or s.get("environment") == "test"
+                 or s.get("dry_run") is True)
     ]
 
 

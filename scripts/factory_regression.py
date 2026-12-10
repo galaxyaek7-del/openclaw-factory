@@ -102,6 +102,10 @@ PY_TESTS = [
     # REAL but never a Galaxy Forge sale; apply mode writes a plain URL string
     # and the real quote (dry-run by default). Temp ledgers only. 15/15.
     "test_reconcile_payment_evidence",
+    # 2026-12-10: platform-vs-internal revenue reconciliation. Never modifies
+    # finance_data; a test/synthetic/dry_run internal sale never inflates the
+    # internal total (the DELETE-ME name marker alone is too weak). 17/17.
+    "test_commercial_reconciliation",
     # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
     # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
     # enterprise_operations/tool_intelligence. It and its freshness gate were

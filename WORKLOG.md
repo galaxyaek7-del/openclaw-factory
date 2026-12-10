@@ -338,3 +338,12 @@
 - **التبنّي:** الوحدة والاختبار كانا **غير متتبَّعين** (`??`)؛ صارا متتبَّعين والاختبار مُدرَجًا في البوابة (`test_reconcile_payment_evidence`). 15/15.
 - **طفرة:** إعادة `"source_url": c` → `1 failed, 14 passed`؛ استُعيد (`b339896579a9`).
 - **البوابة: `python 919/0 in 75 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 26 — حصانة مرشّح الإيراد الداخلي من الصفوف التجريبية)
+
+- **فجوة Truth-First كامنة:** `commercial_reconciliation._internal_sales_for_platform` كان يستبعد الصفوف التجريبية بالاسم فقط (`DELETE-ME`)، لا بحقول `synthetic`/`environment=test`/`dry_run` — بخلاف `revenue_os._is_countable`. صفّ تجريبي باسم عادي كان سيُضخّم الإيراد الداخلي ويصنع تباينًا كاذبًا. حاليًا `finance_data.json` = 0 مبيعات (كامن).
+- **الإصلاح:** استبعاد `synthetic is True` أو `environment == "test"` أو `dry_run is True` إضافةً إلى علامة الاسم.
+- **اختبار:** `test_test_or_synthetic_internal_rows_are_excluded` (3 صفوف تجريبية → internal_count=0، RECONCILED). الملف كان متتبَّعًا لكنه **غير مُدرَج**؛ صار مُدرَجًا. 17/17.
+- **طفرة:** إزالة الاستبعاد → `1 failed, 16 passed`؛ استُعيد الملف (`5ef0c52bfb7b`).
+- **البوابة: `python 936/0 in 76 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
