@@ -551,7 +551,9 @@ def _is_test_event(event):
     raw = event.get("raw") if isinstance(event.get("raw"), dict) else {}
     values = [
         event.get("environment"), event.get("mode"),
+        event.get("synthetic"), event.get("dry_run"),
         raw.get("environment"), raw.get("mode"), raw.get("test"),
+        raw.get("synthetic"), raw.get("dry_run"),
     ]
     for value in values:
         if isinstance(value, bool):
@@ -806,11 +808,13 @@ def sales_summary_empty():
 
 
 def settlement_summary(path):
-    rows = _read_jsonl(path)
-    verified = [r for r in rows if r.get("status") == "SETTLEMENT_VERIFIED"]
-    observed = [r for r in rows if r.get("status") == "OBSERVED"]
-    mismatched = [r for r in rows if r.get("status") == "MISMATCH"]
-    currencies = sorted({str(r.get("currency")).upper() for r in rows if r.get("currency")})
+    rows = [r for r in _read_jsonl(path) if isinstance(r, dict)]
+    test_rows = [r for r in rows if _is_test_event(r)]
+    real = [r for r in rows if not _is_test_event(r)]
+    verified = [r for r in real if r.get("status") == "SETTLEMENT_VERIFIED"]
+    observed = [r for r in real if r.get("status") == "OBSERVED"]
+    mismatched = [r for r in real if r.get("status") == "MISMATCH"]
+    currencies = sorted({str(r.get("currency")).upper() for r in real if r.get("currency")})
     total = 0
     for row in verified:
         try:
@@ -820,7 +824,8 @@ def settlement_summary(path):
     same_currency = len(currencies) <= 1
     return {
         "mode": "SETTLEMENT_ONLY",
-        "entries_count": len(rows),
+        "entries_count": len(real),
+        "excluded_test_rows": len(test_rows),
         "verified_count": len(verified),
         "observed_count": len(observed),
         "mismatch_count": len(mismatched),

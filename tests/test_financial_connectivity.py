@@ -399,6 +399,33 @@ class BankSettlementWriterTests(FinancialConnectivityFixture):
             }, path=path)
         self.assertFalse(path.exists())
 
+    def test_test_settlement_does_not_verify_a_rail(self):
+        _write_jsonl(self.tmp, "data/bank_settlements.jsonl", [
+            {"settlement_id": "T1", "status": "SETTLEMENT_VERIFIED",
+             "amount_cents": 999999, "currency": "USD", "bank": "BADR",
+             "environment": "TEST"},
+            {"settlement_id": "R1", "status": "OBSERVED",
+             "amount_cents": 5000, "currency": "USD", "bank": "BADR"},
+        ])
+        settlement = fc.settlement_summary(self.tmp / "data" / "bank_settlements.jsonl")
+        self.assertEqual(settlement["verified_count"], 0)
+        self.assertEqual(settlement["excluded_test_rows"], 1)
+        self.assertEqual(settlement["entries_count"], 1)
+        snap = self._snapshot(env={})
+        self.assertNotEqual(snap["providers"]["badr"]["status"], "SETTLEMENT_VERIFIED")
+
+    def test_synthetic_sale_event_is_excluded(self):
+        self._base(sales=[
+            {"event_type": "sale", "platform": "gumroad",
+             "raw": {"id": "syn", "price": 50}, "synthetic": True},
+            {"event_type": "sale", "platform": "gumroad",
+             "raw": {"id": "real", "price": 10}},
+        ])
+        sales = self._snapshot(env={})["sales"]
+        self.assertEqual(sales["orders_count"], 1)
+        self.assertEqual(sales["excluded_test_rows"], 1)
+        self.assertEqual(sales["gross_revenue_cents"], 1000)
+
 
 if __name__ == "__main__":
     unittest.main()
