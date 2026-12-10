@@ -329,3 +329,12 @@
 - **اختبار:** `test_raw_revenue_is_never_reported_as_verified` (revenue_usd=250 → verified=False، reported=250). الملف كان متتبَّعًا لكنه **غير مُدرَج**؛ صار مُدرَجًا في البوابة. 20/20.
 - **طفرة:** إعادة bool القديمة → `1 failed, 19 passed`؛ استُعيد (`dec4da285f84`).
 - **البوابة: `python 904/0 in 74 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 25 — إصلاح وضع التطبيق في `reconcile_payment_evidence`)
+
+- **عيب حقيقي:** وضع التطبيق (`dry_run=False`) في `reconcile_niche` كان يكتب `"source_url": c` حيث `c` كائن dict من `classified` (بدل `c["source_url"]`)، فيستلم سجل الدليل القياسي dict بدل نص URL؛ وكانت مطابقة `event_type` تقارن نصًّا بعنصر dict فلا تتطابق؛ والاقتباس يُقرأ من المستوى الأعلى بينما هو في `payload.quote` فيُفقد. النتيجة: دليل تالف في `data/market_evidence.jsonl`.
+- **الإصلاح:** بناء خريطة `by_url` من قرارات المصدر؛ كتابة `source_url` نصًّا، و`event_type` الصحيح، والاقتباس الحقيقي من `payload`؛ مع إبقاء `is_sale`/`is_galaxy_forge_revenue` = False.
+- **التبنّي:** الوحدة والاختبار كانا **غير متتبَّعين** (`??`)؛ صارا متتبَّعين والاختبار مُدرَجًا في البوابة (`test_reconcile_payment_evidence`). 15/15.
+- **طفرة:** إعادة `"source_url": c` → `1 failed, 14 passed`؛ استُعيد (`b339896579a9`).
+- **البوابة: `python 919/0 in 75 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
