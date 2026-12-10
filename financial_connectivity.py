@@ -670,7 +670,16 @@ def sales_summary(ledger_path, commission_path):
         "commission_revenue_cents": commission_cents,
         "commission_rows": commissions,
         "verified_revenue_cents": verified,
-        "verified_definition": "Real sale gross + REAL commissions that reached CONFIRMED or PAID. Fees/net remain UNKNOWN unless every order carries its own fee. TEST/SANDBOX/SIMULATION rows are excluded.",
+        "verified_definition": (
+            "Real GROSS from data/sales_ledger.jsonl sale events (written by "
+            "scripts/poll_sales.py -> channels/ledger.py::record_sale; "
+            "TEST/SANDBOX/SIMULATION excluded) plus REAL commissions that reached "
+            "CONFIRMED or PAID. This is NOT revenue_os.revenue_read_model: that "
+            "canonical figure reads a different ledger (data/orders.jsonl, written "
+            "by customer_pipeline) and only a reconciliation match makes a dollar "
+            "verified. The two ledgers are not silently merged here. Fees/net stay "
+            "UNKNOWN unless every order carries its own fee."
+        ),
         "excluded_test_rows": test_rows,
         "duplicate_rows_skipped": duplicates,
         "unidentified_external_ids": unidentified,
@@ -1053,6 +1062,7 @@ def build_financial_connectivity_snapshot(root=None, env=None, env_path=None, no
             "PayPal's Algeria receive terms cite its official Receive Funds and Automatic Transfer Agreement (updated 2026-09-22).",
             "BADR is settlement-only; this module cannot and does not initiate a transfer.",
             "Payment routing is cited from config/financial_connectivity.json; account identity is cited from account_routing.py. A disagreement is shown as UNRECONCILED, never silently resolved.",
+            "Revenue has two observed sources this report does not silently merge: data/sales_ledger.jsonl (channel arms via scripts/poll_sales.py) feeds gross and verified_definition here, while data/orders.jsonl (customer_pipeline) feeds revenue_os.revenue_read_model. Only a reconciliation match verifies a dollar, so the two are shown side by side, never added together.",
         ],
     }
 

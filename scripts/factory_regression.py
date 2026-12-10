@@ -121,6 +121,11 @@ PY_TESTS = [
     "test_roi_vanity_metric", "test_sales_path_audit",
     "test_pending_verified_sales", "test_revenue_freshness",
     "test_thin_listing_disclosures", "test_evidence_completeness",
+    # 2026-12-10: financial_connectivity locks provider/settlement honesty and now
+    # states plainly that its "verified" figure is sales-ledger gross + commissions,
+    # NOT revenue_read_model (orders.jsonl + reconciliation), and that the two
+    # observed ledgers are never silently merged. Verified 31/31 in 0.85s.
+    "test_financial_connectivity",
     # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
     # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
     # enterprise_operations/tool_intelligence. It and its freshness gate were

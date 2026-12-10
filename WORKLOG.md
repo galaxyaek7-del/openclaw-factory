@@ -370,3 +370,10 @@
 - **الحزمة:** ROI ليس مقياسًا زائفًا (`test_roi_vanity_metric`)، مسار البيع مُدقَّق (`test_sales_path_audit`)، المبيعات المعلّقة لا تُعدّ «مُتحقَّقة» إلا بدليل (`test_pending_verified_sales`)، حداثة الإيراد مفروضة (`test_revenue_freshness`)، القوائم الهزيلة تفصح (`test_thin_listing_disclosures`)، واكتمال الدليل (`test_evidence_completeness`).
 - **النتيجة:** 66/66 في 23.3s، مُدرَجة.
 - **البوابة: `python 1039/0 in 88 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 30 — توضيح «الإيراد المُتحقَّق» وإفصاح المصدرين)
+
+- **فجوة صدق:** `financial_connectivity.verified_definition` كان يسمّي رقمه «gross + عمولات» دون تمييزه عن `revenue_os.revenue_read_model`، و`disclosures` لم تذكر مصدرين منفصلين. اكتُشف أن `data/orders.jsonl` كاتبه الوحيد `customer_pipeline.py`، بينما مبيعات القنوات تُكتب في `data/sales_ledger.jsonl` عبر `scripts/poll_sales.py` فقط — فالتوحيد الحرفي إلى النموذج كان سيُخفي إيراد القنوات (وخطر ازدواج Paddle).
+- **الإصلاح (بلا تغيير أرقام):** نص `verified_definition` يصرّح أنه gross من `sales_ledger` + عمولات، وليس النموذج القياسي (orders + تسوية)، وأن المصدرين **لا يُدمجان**؛ وأُضيف إفصاح في `disclosures`. اختبار `test_verified_definition_names_its_ledger_and_is_not_the_read_model`؛ و`test_financial_connectivity` صار مُدرجًا في البوابة (31/31 في 0.85s).
+- **البوابة: `python 1070/0 in 89 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.

@@ -166,6 +166,24 @@ class OrderAndRevenueTests(FinancialConnectivityFixture):
         self.assertEqual(sales["net_revenue_cents"], 0)
         self.assertEqual(sales["verified_revenue_cents"], 0)
 
+    def test_verified_definition_names_its_ledger_and_is_not_the_read_model(self):
+        # financial_connectivity counts sales_ledger gross + commissions; the
+        # canonical revenue_read_model reads orders.jsonl and only a
+        # reconciliation match verifies a dollar. The report must say so,
+        # never imply the two are the same figure or silently merge them.
+        self._base()
+        snap = self._snapshot(env={})
+        definition = snap["sales"]["verified_definition"]
+        self.assertIn("data/sales_ledger.jsonl", definition)
+        self.assertIn("revenue_read_model", definition)
+        self.assertIn("data/orders.jsonl", definition)
+        self.assertIn("not silently merged", definition)
+        joined = " ".join(snap["disclosures"])
+        self.assertIn("sales_ledger.jsonl", joined)
+        self.assertIn("orders.jsonl", joined)
+        self.assertIn("reconciliation", joined)
+        self.assertIn("never added together", joined)
+
     def test_test_and_sandbox_events_are_excluded(self):
         self._base(sales=[
             {"event_type": "sale", "platform": "gumroad", "raw": {"id": "t1", "price": 9.99}, "environment": "TEST"},
