@@ -398,5 +398,12 @@
 ### 2026-12-10 (جولة 33 — مسودة ADR-248 لدمج مصدرَي الإيراد؛ وثيقة فقط)
 
 - أُضيفت `OpenClaw_Brain/00_Governance/ADR-248-unify-orders-and-sales-ledgers.md` بحالة **PROPOSED** (تحتاج توقيع المؤسس؛ لا تنفّذ أي تغيير). توثّق مصدرَي الإيراد (`orders.jsonl`/`customer_pipeline` مقابل `sales_ledger.jsonl`/`poll_sales`)، وخطر إخفاء إيراد القنوات أو ازدواج Paddle، وتقترح اتحادًا بإزالة تكرار بمفتاح `(platform, external_id)` مع بقاء التسوية وحدها تُثبت الدولار، وتذكر السؤال الحاجب: إثبات مفتاح ربط Paddle الحقيقي قبل الدمج.
-- **لا تغيير كود/أرقام؛ البوابة كما هي (`1073/0 in 89`).**
-- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+- **لا تغيير كود/أرقام؛ البوابة كما هي (`1073/0 in 89`).**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 34 — توحيد `_is_countable` مع `_is_test_event`)
+
+- **فجوة صدق:** `_is_countable` في `revenue_os` كان يستبعد `environment == "test"` بحروف صغيرة فقط، ولا يستبعد `TEST`/`SANDBOX`/`SIMULATION`/`SIMULATED`/`MOCK` ولا `mode` — بخلاف `financial_connectivity._is_test_event`. صفّ موسوم `environment:"TEST"` مكتوب خارج `record_order` كان قد يُحتسب verified.
+- **الإصلاح:** الحارس صار غير حسّاس للحالة ويغطي المجموعة الكاملة + `mode`، مطابقًا `_is_test_event`.
+- **اختبار:** `test_test_environment_order_is_never_verified`؛ طفرة (إرجاع الحارس الضعيف) → `1 failed, 22 passed`؛ استُعيد (`1ab090da543f`).
+- **البوابة: `python 1074/0 in 89 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.

@@ -769,11 +769,25 @@ def _find_by_source(rows, source_system, source_record_id):
     return None
 
 
+_NON_COUNTABLE_ENVIRONMENTS = {"TEST", "SANDBOX", "SIMULATION", "SIMULATED", "MOCK"}
+
+
 def _is_countable(row: dict) -> bool:
-    """Synthetic/test/dry-run rows are recorded, reported, and never summed."""
-    return not (row.get("synthetic") is True
-                or row.get("environment") == "test"
-                or row.get("dry_run") is True)
+    """Synthetic/test/dry-run rows are recorded, reported, and never summed.
+
+    The environment/mode check is case-insensitive and covers the full
+    TEST/SANDBOX/SIMULATION/SIMULATED/MOCK set, matching
+    financial_connectivity._is_test_event. record_order/record_payout/record_cost
+    write only the synthetic flag, but a row written by another ingestion path
+    with environment=TEST must never be counted either."""
+    env = row.get("environment")
+    mode = row.get("mode")
+    return not (
+        row.get("synthetic") is True
+        or row.get("dry_run") is True
+        or (isinstance(env, str) and env.strip().upper() in _NON_COUNTABLE_ENVIRONMENTS)
+        or (isinstance(mode, str) and mode.strip().upper() in _NON_COUNTABLE_ENVIRONMENTS)
+    )
 
 
 def record_order(source_system: str, source_record_id: str,

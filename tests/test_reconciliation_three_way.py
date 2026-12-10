@@ -249,6 +249,21 @@ class TestReadModelReconciliation(unittest.TestCase):
         self.assertEqual(model["components"]["verified_order_net_usd"], 50.0)
         self.assertEqual(model["verified_revenue_usd"], 50.0)
 
+    def test_test_environment_order_is_never_verified(self):
+        # A row tagged environment=TEST (uppercase), written outside record_order,
+        # must not be summed even if it looks VERIFIED and MATCHED.
+        with open(self.orders, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({
+                "source_system": "gumroad", "source_record_id": "t",
+                "gross_amount_usd": 999.0, "net_amount_usd": 999.0,
+                "verification": "VERIFIED", "reconciliation_status": "MATCHED",
+                "environment": "TEST",
+            }) + "\n")
+        model = self._model()
+        self.assertEqual(model["components"]["verified_order_net_usd"], 0.0)
+        self.assertEqual(model["verified_revenue_usd"], 0.0)
+        self.assertEqual(model["excluded_synthetic_or_test"]["orders"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
