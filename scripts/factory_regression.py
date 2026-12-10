@@ -77,6 +77,11 @@ PY_TESTS = [
     # actually records a named approval; truth_first/reality_audit are the two
     # modules that keep numbers honest.
     "test_path_safety", "test_publish_protection", "test_release_gate",
+    # 2026-12-10: locks distributor.py's operational product lock -- the live
+    # protected product (EU AI Act Toolkit) must never be touched by automation
+    # except through an explicit allow_protected=True founder opt-in. Verified
+    # 5/5 passing before listing; temp ledger/protection paths, stub arm only.
+    "test_distributor_protected",
     "test_approve_products", "test_gf_ops_smoke", "test_write_guard",
     "test_publish_queue_write_gate", "test_platform_write_gate",
     "test_connection_verifier", "test_truth_first", "test_reality_audit",
