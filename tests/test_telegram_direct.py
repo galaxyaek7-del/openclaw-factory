@@ -85,6 +85,19 @@ class TestSendTelegramMessage(unittest.TestCase):
         self.assertFalse(result["sent"])
         self.assertIn("timeout", result["error"])
 
+    def test_alerts_disabled_short_circuits_before_env_or_network(self):
+        """FACTORY_ALERTS_DISABLED=true must stop the send BEFORE reading .env
+        on disk or touching the network — controlled audit spawns rely on it."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            env_file = _fake_env(Path(d))  # a valid token+chat are present on disk
+            with patch.dict('os.environ', {'FACTORY_ALERTS_DISABLED': 'true'}):
+                with patch.object(telegram_direct.requests, 'post') as mock_post:
+                    result = telegram_direct.send_telegram_message("boom", env_path=env_file)
+        self.assertFalse(result["sent"])
+        self.assertIn("disabled", result["error"])
+        mock_post.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

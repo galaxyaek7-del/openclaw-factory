@@ -61,6 +61,8 @@ def send_telegram_message(text, env_path=None, timeout=15):
     {"sent": bool, "message_id": int|None, "error": str|None} — never
     raises. Missing config is reported as an error, not a crash, same
     honesty-over-silence discipline as every other channel adapter."""
+    if os.environ.get("FACTORY_ALERTS_DISABLED", "").strip().lower() == "true":
+        return {"sent": False, "message_id": None, "error": "alerts disabled by FACTORY_ALERTS_DISABLED"}
     token = _load_env_value("TELEGRAM_BOT_TOKEN", env_path)
     chat_id = _load_env_value("OPENCLAW_TELEGRAM_CHAT_ID", env_path) or bound_chat_id()
     if not token or not chat_id:

@@ -251,3 +251,14 @@
 - **حالة المصنع الآن (ليست معطّلة):** `/health`=warning (`status_source:reality`)، الحلقة تكتب (آخر لقطة 07:58Z، عمر ≈8.5د < 20د)، `crashes_24h=0` في المراقب. لا انهيار.
 - **البوابة: `python 851/0 in 70 files; node 35/35 files ok`.**
 - **الصدق التجاري دون تغيير:** 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد؛ لا إنفاق/نشر/موافقات/رسائل خارجية. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 16 — القاطع عبر-اللغات: Python يقرأ `.env` مباشرةً فيتجاوز تفريغ البيئة)
+
+- **اكتشاف حقيقي:** `channels/telegram_direct.py::_load_env_value` يقرأ **ملف `.env` مباشرةً** (وليس `process.env` فقط)، لذا تفريغ `TELEGRAM_BOT_TOKEN` في `SAFE_ENV` **لا يوقف** مسار Python — فحقن أعطال التدقيق قد يرسل عبر Python متجاوزًا قاطع JS. نفس الخطر في `channels/distribution_engine.py::_TelegramAdapter.publish`.
+- **الإصلاح:** حارس `FACTORY_ALERTS_DISABLED` في `channels/telegram_direct.py::send_telegram_message` **قبل** قراءة `.env` — يُرجع `{sent:false}` بلا أي I/O عند التفعيل. اختياري؛ لا أثر على الإنتاج. طُبِّق أيضًا محليًا في `channels/distribution_engine.py::_TelegramAdapter.publish`، لكن هذا الملف **غير متتبَّع في git** (مثل ملفات قنوات أخرى موجودة سلفًا)، فحارسه محلي فقط وغير مُلتزم — كملف التدقيق المتجاهَل.
+- **الاختبار:** `tests/test_telegram_direct.py` +1 (5 ناجحة، كان 4): يثبت أن `.env` صالح على القرص لكنه لا يُقرأ ولا تُلمس الشبكة. إثبات طفرة: إزالة حارس Python تُفشل الاختبار الجديد بالضبط (`1 failed, 4 passed`)؛ الاستعادة مطابقة (`c98d878c`).
+- **الآن القاطع مزدوج اللغة:** JS عند نقطة الاختناق (`a443a556`) + Python (هذه الجولة)؛ تدقيق الأمان يضبط المفتاح محليًا في `SAFE_ENV` ويُفرّغ التوكن.
+- **مسح أسطح HTTP/أوامر (نفس الجلسة):** `/api/mission-control/:section` بقائمة بيضاء `['opportunities','production','revenue','automation']` (4757) + auth؛ موزّع الإجراءات خريطة ثابتة `ACTION_BY_NAME` (4529)؛ `execFile powershell` أمره ثابت (725-735)؛ `req.query` تُمرَّر كـJSON/أرقام/نطاقات فقط. إصابات Python (`os.popen`/`shell=True`/`eval`) في سكربتات محلية/CI بأوامر ثابتة غير مكشوفة عبر HTTP.
+- **البوابة: `python 852/0 in 70 files; node 35/35 files ok`.**
+- **لا إعادة تشغيل إنتاجي، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
