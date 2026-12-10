@@ -4379,9 +4379,20 @@ const ACTION_REGISTRY = [
     reversible: true,
     kind: 'async',
     asyncRunner: (req) => {
-      const adrPath = (req.body && req.body.adr_path || '').trim();
-      if (!adrPath) return Promise.reject(new Error('{ adr_path } is required in the request body'));
-      return runPythonActionAsync('draft-adr-post', 'draft_adr_post', [JSON.stringify({ adr_path: adrPath })]);
+      const rawAdrPath = (req.body && req.body.adr_path || '').trim();
+      if (!rawAdrPath) return Promise.reject(new Error('{ adr_path } is required in the request body'));
+      // 2026-12-10: containment. An ADR is a .md under OpenClaw_Brain/00_Governance;
+      // this used to read any caller-supplied path (arbitrary file read: .env,
+      // /etc/passwd) and echo its first 6000 chars back in the draft. Resolve inside
+      // the governance dir and reject anything else before it reaches Python, which
+      // enforces the same boundary again (build_in_public._resolve_adr_path).
+      const govDir = path.join(__dirname, 'OpenClaw_Brain', '00_Governance');
+      const resolved = path.resolve(path.isAbsolute(rawAdrPath) ? rawAdrPath : path.join(govDir, rawAdrPath));
+      const rel = path.relative(govDir, resolved);
+      if (!rel || rel.startsWith('..') || path.isAbsolute(rel) || !/\.md$/i.test(resolved)) {
+        return Promise.reject(new Error('adr_path must be an existing .md file inside OpenClaw_Brain/00_Governance'));
+      }
+      return runPythonActionAsync('draft-adr-post', 'draft_adr_post', [JSON.stringify({ adr_path: resolved })]);
     },
   },
   {

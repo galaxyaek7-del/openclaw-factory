@@ -37,6 +37,32 @@ from pathlib import Path
 
 _FACTORY_ROOT = Path(__file__).resolve().parent
 DRAFTS_DIR = _FACTORY_ROOT / "drafts" / "pending_review"
+GOVERNANCE_DIR = _FACTORY_ROOT / "OpenClaw_Brain" / "00_Governance"
+
+
+def _resolve_adr_path(adr_path, base_dir=None):
+    """Resolve an ADR path, refusing anything outside the governance dir.
+
+    Security (2026-12-10): draft_adr_post() used to read whatever path it was
+    handed, so an authenticated Mission Control caller could pass `.env` (real
+    secrets) or any file and have its first 6000 chars echoed back inside the
+    returned AI draft — an arbitrary-file-read primitive. A real ADR only ever
+    lives under OpenClaw_Brain/00_Governance, so that directory is both the base
+    for relative names and the containment boundary. Raises ValueError for
+    traversal (../), absolute paths outside, non-.md, or missing files.
+    """
+    base = (Path(base_dir) if base_dir else GOVERNANCE_DIR).resolve()
+    candidate = Path(adr_path)
+    if not candidate.is_absolute():
+        candidate = base / candidate
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(base)
+    except ValueError:
+        raise ValueError("adr_path must be inside OpenClaw_Brain/00_Governance")
+    if resolved.suffix.lower() != ".md" or not resolved.is_file():
+        raise ValueError("adr_path must be an existing .md file inside the governance directory")
+    return resolved
 
 
 def build_weekly_progress_report(days=7, decisions_path=None, ledger_path=None):
@@ -111,7 +137,7 @@ def build_weekly_progress_report(days=7, decisions_path=None, ledger_path=None):
     }
 
 
-def draft_adr_post(adr_path):
+def draft_adr_post(adr_path, base_dir=None):
     """Real AI-generated public post draft from one real ADR file.
     Reuses ai_capability.orchestrator.generate() (ADR-104) directly —
     never a second content-generation path. Returns the real draft
@@ -119,7 +145,7 @@ def draft_adr_post(adr_path):
     queue_draft_for_approval() for that)."""
     from ai_capability import orchestrator as ai_orchestrator
 
-    adr_path = Path(adr_path)
+    adr_path = _resolve_adr_path(adr_path, base_dir=base_dir)
     adr_text = adr_path.read_text(encoding="utf-8")
 
     system_prompt = (

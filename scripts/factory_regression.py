@@ -93,6 +93,11 @@ PY_TESTS = [
     # rotted (its own stale-session test also used the wrong key and a
     # hardcoded 2026-11-20 filename). Now pinned on the real `at` key.
     "test_publish_readiness",
+    # 2026-12-10: draft_adr_post() read any caller-supplied adr_path (arbitrary
+    # file read: .env, /etc/passwd). Now confined to OpenClaw_Brain/00_Governance
+    # and .md; this pins the containment helper and that the guard runs before
+    # the AI provider is ever called.
+    "test_build_in_public_adr_containment",
 ]
 # 2026-12-09: the supervisor and the founder-alert path were never gated even
 # though the supervisor is what killed the loop five times. Guard both, plus the
