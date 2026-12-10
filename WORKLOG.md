@@ -356,3 +356,10 @@
 - **اختبارا تطابق:** `test_treasury_status_matches_model_for_order_revenue` (100=100) و`test_treasury_status_parity_when_verdict_superseded` (0=0).
 - **طفرة:** إرجاع treasury إلى العمولات فقط → `1 failed, 20 passed`؛ استُعيد الملف (`4a2a62e2a58b`).
 - **البوابة: `python 938/0 in 76 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 28 — إدراج 6 حزم Truth/Fail-Closed في البوابة)
+
+- **فجوة تغطية:** 444 اختبارًا py و84 js متتبَّعة خارج البوابة (معظمها غرف قديمة/شبكة لا تُدرَج كتلًا). فُحصت حزمة Truth/أمان صغيرة: عزل دليل السوق عن البيع (`test_market_evidence_separation`)، لا دليل تسعير مزيف (`test_pricer_no_fake_evidence`)، مسار نشر fail-closed cycle 91، بوابة Gumroad الصادقة، سلامة كتابة Paddle checkout، ولا روابط أفلييت مُلتزمة.
+- **النتيجة:** 35/35 في 7.8s، مع `write_guard` يعيد توجيه المسارات الحيّة إلى overlay اختبار (عزل). صارت مُدرَجة.
+- **البوابة: `python 973/0 in 82 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.

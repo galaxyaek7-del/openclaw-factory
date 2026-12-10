@@ -106,6 +106,14 @@ PY_TESTS = [
     # finance_data; a test/synthetic/dry_run internal sale never inflates the
     # internal total (the DELETE-ME name marker alone is too weak). 17/17.
     "test_commercial_reconciliation",
+    # 2026-12-10: truth-first / fail-closed safety packages that were tracked but
+    # never gated. Market evidence is never a sale, no fake pricing evidence, a
+    # publish path stays fail-closed in cycle 91, the Gumroad gate is truthful,
+    # Paddle checkout writes stay safe, and no affiliate links are committed.
+    # Verified 35/35 in 7.8s; live paths are redirected to the test overlay.
+    "test_market_evidence_separation", "test_pricer_no_fake_evidence",
+    "test_publish_failclosed_cycle91", "test_gumroad_truthful_gate",
+    "test_paddle_checkout_write_safety", "test_no_committed_affiliate_links",
     # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
     # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
     # enterprise_operations/tool_intelligence. It and its freshness gate were
