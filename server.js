@@ -6881,7 +6881,10 @@ const CUSTOMER_REQUEST_FIELD_MAX = 2000;
 // into one shared rate-limit bucket (or none at all). Not built around
 // speculatively since the real proxy topology isn't chosen yet -- revisit
 // the moment one is.
-const CUSTOMER_REQUEST_RATE_LIMIT = { windowMs: 10 * 60 * 1000, maxPerWindow: 5 };
+const CUSTOMER_REQUEST_RATE_LIMIT = {
+  windowMs: parseInt(process.env.CUSTOMER_REQUEST_RATE_LIMIT_WINDOW_MS || String(10 * 60 * 1000), 10),
+  maxPerWindow: parseInt(process.env.CUSTOMER_REQUEST_RATE_LIMIT_MAX || '5', 10),
+};
 const customerRequestRateState = new Map(); // ip -> [timestamps]
 
 function isRateLimited(ip) {
@@ -8424,6 +8427,14 @@ app.post('/api/customer/requests/:id/review', async (req, res) => {
     const ip = req.ip || (req.socket && req.socket.remoteAddress) || 'unknown';
     if (isRateLimited(ip)) {
       return res.status(429).json({ success: false, error: 'too many requests — please try again later' });
+    }
+    // P0 SECURITY: same ownership gate as approve/reject/download. A guest
+    // request (no account_id) stays reachable with request_id alone, but an
+    // account-owned request must match the authenticated customer — otherwise
+    // a leaked request_id would let anyone post a review on that order.
+    const account = getAuthenticatedCustomerAccount(req);
+    if (!verifyRequestOwnership(req.params.id, account)) {
+      return res.status(403).json({ success: false, error: 'request not found or access denied' });
     }
     const rating = (req.body && req.body.rating);
     const text = String((req.body && req.body.text) || '').trim().slice(0, 1000);
