@@ -182,3 +182,13 @@
 - **البوابة: `python 839 passed/0 failed in 68 files; node 34/34 files ok`** (781→832→839؛ 65→67→68). مُسجَّلة PASS في `data/regression_status.json`.
 - **لم يُفعَّل حياً بعد:** `factory_loop.js` يحمل النسخة القديمة من `lib/health_trend.js` في ذاكرته؛ `data/health_snapshots.jsonl` يبقى مُجمَّداً حتى إعادة تشغيل الحلقة. الإصلاح مُثبت بالاختبارات والبوابة فقط، **لا يُدَّعى اختبار حيّ**.
 - **الصدق التجاري دون تغيير:** 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد؛ لا إنفاق ولا نشر ولا موافقات ولا رسائل خارجية.
+
+
+### 2026-12-09 (جولة عاشرة — نشر حيّ وإغلاق فئة)
+- **النشر الحيّ مؤكَّد (يسدّ ملاحظة «لم يُفعَّل حياً» في الجولة التاسعة):** كُتب `STOP` → خرج المشرفان والحلقة والخادم (0 عمليات) → حُذف `STOP` → `scripts/start_factory_supervised.ps1`. الحلقة تنفّذ `safeTick()` فور الإقلاع (factory_loop.js:6562).
+- **التسجيل استُئنف حياً:** دورتان متتاليتان سجّلتا `{"status":"warning"}` — `2026-12-09T19:30:21.273Z` و`2026-12-09T19:41:28.486Z` (المجموع 67 سطراً بعد جمود 123 يوماً). `/health`=200 `warning` `status_source=reality`.
+- **إصلاح execution_governance حيّ:** `last_health_snapshot=2026-12-09T19:30:21Z`, `age_seconds=79`, `self_monitoring=fresh` بصدق (كان null/«fresh» دائماً). `detect_health_degradation` الآن يقيّم نافذة حديثة حقيقية (degraded→degraded→warning).
+- **صحة روابط حزمة B14-001 (قراءة فقط، GET):** 5/5 صور `200 image/jpeg` و5/5 وجهات Gumroad `200` تُحمَّل — الحزمة جاهزة للنشر بلا روابط معطوبة. الحزمة (2026-12-07) لم تُنشر بعد (آخر نشر مسجّل 2026-12-06).
+- **إغلاق فئة «حارس يقرأ مفتاحاً خاطئاً» تجريبيًا:** الحالتان الحقيقيتان وحدهما (execution_governance, publish_readiness) أُصلحتا. تحققت أن القارئين الآخرين متوافقون مع بياناتهم الفعلية: `distribution_metrics.jsonl` و`ai_cost_log.jsonl` و`affiliate_page_views/clicks.jsonl` و`tool_invocations.jsonl` كلها مفتاح `timestamp`. والبوابة الأمنية الحيّة `channels/publication_authorization.py::assert_session_fresh` تقرأ `state.get("at")` وتفشل مغلقة (`StaleSession`) — لا تأخذ «fresh» زوراً. وطزاجة `ceo_command_center.js` من `statSync().mtime` الحقيقي.
+- **التزام:** إصلاحات الجولة التاسعة في `3eb78d3e` (10 ملفات، 400/20). هذا الإدخال وحده غير مُلتزم (ينتظر تفويض مؤسس).
+- **العوائق المتبقية فعل مؤسس:** نشر B14-001 (روابطه مُتحقَّقة)، تجديد توكن Metricool (401)، اعتماد 24 QA_PASSED، فحص 21 UPLOAD_COMPLETED. لا إنفاق/نشر/موافقات/رسائل خارجية من هذه الجولة. `FIRST_SALE_VERIFIED` = 0.
