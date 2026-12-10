@@ -393,3 +393,10 @@
 - **الإصلاح:** دالة `matched_record_keys()` تُرجع `(source_system, record_id)` (مع الحفاظ على `matched_record_ids` للتوافق الخلفي)، و`revenue_read_model` يطابق الطلبات بهذا المفتاح الدقيق فقط؛ `counts.matched` بعدد المفاتيح.
 - **اختبار:** `test_match_in_one_platform_cannot_verify_another_platforms_order`؛ طفرة (رجوع للمعرّف المجرّد) → `1 failed, 21 passed`؛ استُعيد (`057fee1d32e5`).
 - **البوابة: `python 1073/0 in 89 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 33 — مسودة ADR-248 لدمج مصدرَي الإيراد؛ وثيقة فقط)
+
+- أُضيفت `OpenClaw_Brain/00_Governance/ADR-248-unify-orders-and-sales-ledgers.md` بحالة **PROPOSED** (تحتاج توقيع المؤسس؛ لا تنفّذ أي تغيير). توثّق مصدرَي الإيراد (`orders.jsonl`/`customer_pipeline` مقابل `sales_ledger.jsonl`/`poll_sales`)، وخطر إخفاء إيراد القنوات أو ازدواج Paddle، وتقترح اتحادًا بإزالة تكرار بمفتاح `(platform, external_id)` مع بقاء التسوية وحدها تُثبت الدولار، وتذكر السؤال الحاجب: إثبات مفتاح ربط Paddle الحقيقي قبل الدمج.
+- **لا تغيير كود/أرقام؛ البوابة كما هي (`1073/0 in 89`).**
+- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
