@@ -84,6 +84,11 @@ PY_TESTS = [
     "test_distributor_protected",
     "test_approve_products", "test_gf_ops_smoke", "test_write_guard",
     "test_publish_queue_write_gate", "test_platform_write_gate",
+    # 2026-12-10: authoritative spec of the 2026-11-28 gate reform -- advisory
+    # profit_score/quarantine do not block, per-item publish approval is required,
+    # launch checklist needs all three, and write_gate binds per-item approval to
+    # the exact offer_id (the confused-deputy fix in d1867eb0). Verified 5/5.
+    "test_gate_reform_20261128",
     "test_connection_verifier", "test_truth_first", "test_reality_audit",
     # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
     # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
