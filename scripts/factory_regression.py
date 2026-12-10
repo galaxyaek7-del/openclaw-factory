@@ -114,6 +114,13 @@ PY_TESTS = [
     "test_market_evidence_separation", "test_pricer_no_fake_evidence",
     "test_publish_failclosed_cycle91", "test_gumroad_truthful_gate",
     "test_paddle_checkout_write_safety", "test_no_committed_affiliate_links",
+    # 2026-12-10: second truth-first / disclosure batch. ROI is never a vanity
+    # metric, the sales path is audited, pending sales are only "verified" with
+    # evidence, revenue freshness is enforced, thin listings disclose, and
+    # evidence completeness holds. Verified 66/66 in 23.3s.
+    "test_roi_vanity_metric", "test_sales_path_audit",
+    "test_pending_verified_sales", "test_revenue_freshness",
+    "test_thin_listing_disclosures", "test_evidence_completeness",
     # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
     # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
     # enterprise_operations/tool_intelligence. It and its freshness gate were
