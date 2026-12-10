@@ -304,3 +304,10 @@
 - **فجوة:** `tests/test_gate_reform_20261128.py` — المواصفة المرجعية لإصلاح بوابات 2026-11-28 — كانت موجودة محليًا **غير متتبَّعة وغير مُدرَجة في البوابة**. تغطي: عدم حجب `profit_score`/الحجر الاستشاريين، اشتراط موافقة كل عنصر للنشر، شروط قائمة الإطلاق الثلاثة، و**ربط write_gate بـ`offer_id` بالضبط** (إصلاح confused-deputy في `d1867eb0`).
 - **الالتزام:** صار متتبَّعًا وأُدرج في `PY_TESTS`؛ 5/5 منفردًا ثم البوابة.
 - **البوابة: `python 865/0 in 72 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+
+### 2026-12-10 (جولة 22 — تتبّع 9 اختبارات مُدرَجة كانت محلية فقط)
+
+- مسح منهجي: مقابلة كل أسماء `PY_TESTS`/`JS_TESTS` بـ`git ls-files` كشف **9** ملفات اختبار مُدرَجة في البوابة لكنها **غير متتبَّعة** → كان CI النظيف سيتخطّاها صامتًا. فُحصت (0 أسرار، 0 BOM) وكلها خضراء في البوابة الأخيرة.
+- الملفات: `test_connector_registry`/`test_live_connectors`/`test_paddle_connector` (py) و`test_factory_loop_ops_daily_control`/`test_run_node_script`/`test_factory_loop_log_rotation`/`test_security_factory_qa_auth`/`test_ingestion_hardening`/`test_qa_engine_path_safety` (js). لا تغيير في القوائم (مُدرَجة أصلًا).
+- **البوابة دون تغيير: `python 865/0 in 72 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
