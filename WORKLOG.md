@@ -416,3 +416,12 @@
 - **طفرة:** تعطيل بوابة `PINTEREST_LIVE_PUBLISH` → MUTATION CAUGHT ثم استعادة sha1.
 - **البوابة:** `python 1096/0 in 90 files; node 35/35`.
 - **لم يُنفَّذ نشر حيّ ولا بيع**؛ `FIRST_SALE_VERIFIED = 0`. الناقل جاهز، والعائق تشغيل قناة الجلب (توكن/موافقة).
+
+### 2026-12-11 (جولة 36 — ربط طبقات الدورة: إنتاج/نشر/بيع/مراقبة في تقرير واحد)
+
+- **الفجوة:** `scripts/funnel_report.py` كان يقرأ النقرات والمبيعات (يدوي/طابور) فقط، ولا يرى الإنتاج (`product_registry`) ولا ناشر Pinterest المباشر الجديد (`pinterest_publish_ledger.jsonl` / `pinterest_queue.json`).
+- **الربط (إضافة لا تغيير):** أُضيفت `catalog_counts()` (منشور/غير منشور من علم `published`، و`None` عند غياب الملف لا صفر) و`pinterest_pipeline()` (READY/HELD/REJECTED/PUBLISHED + SUCCESS/FAILED المباشر) و`report()["stages"]` = {production, publishing, selling, monitoring}، وسطر STAGES في المخرجات البشرية. كل المفاتيح القديمة بقيت كما هي.
+- **الإخراج الحقيقي:** `products 116/137 published | pins ready 89, held 26, rejected 16, published 0, direct-posted 0 | sales 0 | clicks_measured False`.
+- **اختبار:** `tests/test_funnel_report.py` +4 (catalog، pipeline، غياب الملف=None، report يشمل الطبقات الأربع)؛ 15/15.
+- **البوابة:** `python 1100/0 in 90 files; node 35/35`.
+- **لم يُنفَّذ نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.

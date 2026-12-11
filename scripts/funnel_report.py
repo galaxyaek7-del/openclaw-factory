@@ -25,6 +25,9 @@ sys.path.insert(0, str(ROOT))
 CRITERIA = ROOT / "config" / "kill_criteria.json"
 LEDGER = ROOT / "data" / "pinterest_manual_posts.jsonl"
 INTAKE = ROOT / "data" / "connector_intake.jsonl"
+QUEUE = ROOT / "data" / "pinterest_queue.json"
+PUBLISH_LEDGER = ROOT / "data" / "pinterest_publish_ledger.jsonl"
+REGISTRY = ROOT / "data" / "product_registry.json"
 
 
 def pin_counts(ledger=LEDGER, today=None):
@@ -47,20 +50,106 @@ def pin_counts(ledger=LEDGER, today=None):
 
 
 def clicks_measured(intake=INTAKE):
-    """True when the newest pin_metrics record says measured (rows existed); False/None otherwise. Never guesses."""
+    """True only when the newest Metricool record is a pin_metrics row that says measured; never guesses.
+
+    A later NEEDS_AUTH/ERROR probe means clicks are not being measured now, even if an older pin_metrics row said
+    measured. Reading that stale row as current would turn a broken measurement into a real miss (C2 on 12-11).
+    """
     newest = None
     try:
         for line in Path(intake).read_text(encoding="utf-8").splitlines():
-            if line.startswith("{") and '"pin_metrics"' in line:
-                newest = json.loads(line)
-    except (OSError, ValueError):
+            if not line.startswith("{"):
+                continue
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            if rec.get("source") != "metricool":
+                continue
+            newest = rec
+    except OSError:
         return None
-    return None if newest is None else bool((newest.get("payload") or {}).get("measured"))
+    if newest is None:
+        return None
+    if newest.get("kind") != "pin_metrics":
+        return False
+    return bool((newest.get("payload") or {}).get("measured"))
+
+
+def catalog_counts(registry_path=None):
+    """Production layer: how many products the registry marks published vs not,
+    from data/product_registry.json's authoritative `published` flag. None (not
+    0) when the file is missing, so absence is never read as 'zero published'."""
+    registry_path = Path(registry_path) if registry_path else REGISTRY
+    try:
+        doc = json.loads(registry_path.read_text(encoding="utf-8"))
+        prods = doc.get("products") or []
+    except (OSError, ValueError):
+        return {"products_total": None, "published": None, "unpublished": None,
+                "source": "data/product_registry.json (unavailable)"}
+    pub = sum(1 for p in prods if p.get("published") is True)
+    unpub = sum(1 for p in prods if p.get("published") is False)
+    return {"products_total": len(prods), "published": pub, "unpublished": unpub,
+            "source": "data/product_registry.json (published flag)"}
+
+
+def pinterest_pipeline(queue_path=None, ledger_path=None):
+    """Publishing layer: the pin queue by status plus the direct publisher's own
+    ledger (SUCCESS/FAILED attempts). Reads only; submits nothing."""
+    queue_path = Path(queue_path) if queue_path else QUEUE
+    ledger_path = Path(ledger_path) if ledger_path else PUBLISH_LEDGER
+    counts = {"ready": 0, "held_manual": 0, "rejected": 0, "published": 0,
+              "other": 0, "total": 0}
+    try:
+        q = json.loads(queue_path.read_text(encoding="utf-8"))
+        for it in (q.get("items") or []):
+            counts["total"] += 1
+            st = str(it.get("status"))
+            if st == "READY":
+                counts["ready"] += 1
+            elif st == "HELD_MANUAL_POST":
+                counts["held_manual"] += 1
+            elif st == "REJECTED":
+                counts["rejected"] += 1
+            elif st == "PUBLISHED":
+                counts["published"] += 1
+            else:
+                counts["other"] += 1
+    except (OSError, ValueError):
+        pass
+    ok = failed = 0
+    try:
+        for line in ledger_path.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("{"):
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if row.get("event_type") != "pin_attempt":
+                continue
+            if row.get("status") == "SUCCESS":
+                ok += 1
+            elif row.get("status") == "FAILED":
+                failed += 1
+    except OSError:
+        pass
+    counts["direct_publish_success"] = ok
+    counts["direct_publish_failed"] = failed
+    counts["source"] = "data/pinterest_queue.json + data/pinterest_publish_ledger.jsonl"
+    return counts
 
 
 def judge(criteria, today, clicks, sales, measured):
     out = []
     for c in criteria.get("checkpoints", []):
+        waived = c.get("waived") or {}
+        if str(waived.get("by", "")).lower() == "founder":
+            # A founder may close a checkpoint after its if_missed action ran. The measured numbers stay visible:
+            # a waiver closes the decision gate, it never rewrites what was measured.
+            out.append({"id": c["id"], "date": c["date"], "verdict": "WAIVED", "waived_at": waived.get("at"),
+                        "waived_ref": waived.get("decision_ref"), "measured_pin_clicks": clicks, "measured_sales": sales})
+            continue
         due = date.fromisoformat(c["date"])
         if today < due:
             out.append({"id": c["id"], "date": c["date"], "verdict": "WAITING", "days_left": (due - today).days})
@@ -86,9 +175,16 @@ def report(today=None):
     total, due = pin_counts(today=today)
     measured = clicks_measured()
     crit = json.loads(CRITERIA.read_text(encoding="utf-8"))
+    stages = {
+        "production": catalog_counts(),
+        "publishing": pinterest_pipeline(),
+        "selling": {"sales": sales, "source": "demand_gate SALE signal"},
+        "monitoring": {"pin_clicks_measured": measured,
+                       "source": "connector_intake (Metricool); site visits not measured"},
+    }
     return {"as_of": today.isoformat(), "pins_scheduled_total": total, "pins_due_by_today": due, "pin_outbound_clicks": clicks,
             "pin_clicks_measured": measured, "sales": sales, "site_visits": "NOT MEASURED (no receiver on static GitHub Pages)",
-            "checkpoints": judge(crit, today, clicks, sales, bool(measured))}
+            "checkpoints": judge(crit, today, clicks, sales, bool(measured)), "stages": stages}
 
 
 def main(argv=None):
@@ -99,6 +195,11 @@ def main(argv=None):
         return 0
     L = [f"FUNNEL {r['as_of']}: pins scheduled {r['pins_scheduled_total']} (due {r['pins_due_by_today']}), measured pin clicks {r['pin_outbound_clicks']} "
          f"(measured={r['pin_clicks_measured']}), sales {r['sales']}, site visits {r['site_visits']}"]
+    pr, pu = r["stages"]["production"], r["stages"]["publishing"]
+    L.append(f"  STAGES: products {pr['published']}/{pr['products_total']} published | "
+             f"pins ready {pu['ready']}, held {pu['held_manual']}, rejected {pu['rejected']}, published {pu['published']}, "
+             f"direct-posted {pu['direct_publish_success']} (failed {pu['direct_publish_failed']}) | "
+             f"sales {r['sales']} | clicks_measured {r['pin_clicks_measured']}")
     for c in r["checkpoints"]:
         L.append(f"  {c['id']} {c['date']}: {c['verdict']}" + (f" ({c['days_left']} days)" if "days_left" in c else ""))
     sys.stdout.buffer.write(("\n".join(L) + "\n").encode("utf-8"))
