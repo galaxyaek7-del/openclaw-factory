@@ -476,3 +476,14 @@
 - **إصلاح الأهلية على البيانات الحيّة:** `offers.build()` (Gumroad GET قراءة فقط، بلا كتابة) → `GR-ab323215ab = ELIGIBLE`، و`ELIGIBLE 211→212`، و`NEEDS_REVIEW 5→4`.
 - **داخلي:** 115 اختبارًا متأثرًا (1 skipped) و**البوابة `1109/0 في 90 + node 35/35`**؛ `check_doctrine` 54/54.
 - **لا كتابة بيانات ولا نشر/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
+
+### 2026-12-11 (جولة 43 — GF-PUBLISHING-INTELLIGENCE-001: تحكّم هوية وإسناد داخل `funnel_report`)
+
+- **تدقيق بيانات حقيقي (قراءة فقط):** 137 عرضًا = 137 في السجل، **0** تعارض معرّف/رابط/سعر/نشر، **0** تكرار وجهة، **0** رابط طابور معطوب، **0** pin يتيم. العنوان المكرر الوحيد `GR-0fa92aeb1a` مسودة مقابل `GR-ab323215ab` منشور (أُصلح سابقًا). تصحيح ذاتي: الأربعة «بلا غلاف» كلها **مسودات** `published=False`، لا فجوة غلاف حيّة.
+- **إضافة `offer_identity_audit`:** لكل مرشّح حيّ (digital_product, availability=LIVE) حكم PASS/HOLD/BLOCKED/UNKNOWN بأكواد آلة (ID/URL/PRICE/PUBLICATION_MISMATCH، DUPLICATE_DESTINATION، DUPLICATE_LIVE_TITLE، NO_IMAGE، NO_PRICE، NO_CURRENCY، TRACKING_INVALID) + تحذير NO_STOREFRONT_COVER. المسودات تُحصى لا تُحكم. قراءة فقط.
+- **إضافة `attribution_readout`:** قراءة لكل قناة بدرجات دليل OBSERVED/DERIVED/INFERRED/UNKNOWN؛ prepared ≠ verified_published؛ views ≠ sales؛ الغائب UNKNOWN لا 0 (Pinterest/Gumroad/X/LinkedIn/YouTube).
+- **ربط:** `report()["stages"]["identity"|"attribution"]` + سطران في المخرَج البشري.
+- **البيانات الحقيقية:** IDENTITY 116 مرشّحًا، **pass 116 / hold 0 / blocked 0** (21 مسودة غير محكومة)؛ ATTRIBUTION pinterest prepared 89، held 26، submitted 0+26 manual، verified_published 0، clicks UNKNOWN. coverage 115/116 (gap 1).
+- **اختبار:** `tests/test_funnel_report.py` +17 (اصطناعي، بلا شبكة/سجلات حقيقية) → 32 passed.
+- **البوابة:** `python 1123/0 في 90 + node 35/35`.
+- **لا نشر/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.

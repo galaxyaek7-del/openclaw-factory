@@ -29,6 +29,14 @@ QUEUE = ROOT / "data" / "pinterest_queue.json"
 PUBLISH_LEDGER = ROOT / "data" / "pinterest_publish_ledger.jsonl"
 REGISTRY = ROOT / "data" / "product_registry.json"
 OFFERS = ROOT / "data" / "distribution_offers.json"
+PINS = ROOT / "data" / "pinterest_pins.json"
+X_QUEUE = ROOT / "data" / "x_post_queue.json"
+
+# Machine-readable reason codes for the identity audit. BLOCK_* stop a
+# publication candidate; HOLD_* need a fix/review but are not proven broken.
+IDENTITY_BLOCK_CODES = frozenset({"ID_MISMATCH", "URL_MISMATCH", "PRICE_MISMATCH",
+                                  "PUBLICATION_MISMATCH", "DUPLICATE_DESTINATION", "DUPLICATE_LIVE_TITLE"})
+IDENTITY_HOLD_CODES = frozenset({"NO_PRICE", "NO_CURRENCY", "NO_IMAGE", "TRACKING_INVALID"})
 
 
 def pin_counts(ledger=LEDGER, today=None):
@@ -182,6 +190,270 @@ def catalog_pin_coverage(registry_path=None, offers_path=None, queue_path=None):
             "source": "registry.url <-> offer.url <-> queue.offer_id"}
 
 
+def _read_json(path):
+    """Parsed JSON, or None when the file is missing/unreadable -- absence is
+    UNKNOWN, never an empty document pretending to be zero."""
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _read_rows(path):
+    """JSONL rows, or None when the file is missing (vs [] for an empty file)."""
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except OSError:
+        return None
+    rows = []
+    for line in text.splitlines():
+        if not line.startswith("{"):
+            continue
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            continue
+    return rows
+
+
+def _queue_pin_link(item):
+    try:
+        info = json.loads((item.get("call") or {}).get("info") or "{}")
+        return (info.get("pinterestData") or {}).get("pinLink")
+    except (ValueError, AttributeError, TypeError):
+        return None
+
+
+def _tracking_problem(link, offer_id, offer_url):
+    """None when the queue link carries this offer's identity, else a reason.
+    Reuses the same UTM convention as social_distribution.tracking.validate_link."""
+    from urllib.parse import urlsplit, parse_qsl
+    if not link:
+        return "queue item has no pin link"
+    p = urlsplit(link)
+    q = dict(parse_qsl(p.query))
+    if q.get("utm_source") != "pinterest":
+        return f"utm_source is {q.get('utm_source')!r}, expected 'pinterest'"
+    utm_content = str(q.get("utm_content") or "")
+    if not utm_content.lower().startswith(offer_id.lower()):
+        return f"utm_content {utm_content!r} does not carry offer id {offer_id!r}"
+    if _norm_url(link) != _norm_url(offer_url):
+        return "pin link destination differs from the offer url"
+    return None
+
+
+def offer_identity_audit(registry_path=None, offers_path=None, queue_path=None, pins_path=None):
+    """Read-only identity integrity of every LIVE digital-product publication
+    candidate, joined offers -> canonical registry -> queue -> pin images.
+
+    A candidate is a `digital_product` offer with availability LIVE (the product
+    is actually on sale). Each returns PASS / HOLD / BLOCKED / UNKNOWN with
+    machine-readable reason codes. BLOCK means positive evidence of a defect
+    (id/url/price/publication mismatch, duplicate destination or live title);
+    HOLD means a missing piece a human must fix (no price/currency/image, or a
+    queue link that lost its tracking); UNKNOWN means a source file is missing.
+    Drafts are NOT publication candidates and are counted, not judged."""
+    reg = _read_json(registry_path or REGISTRY)
+    off = _read_json(offers_path or OFFERS)
+    if reg is None or off is None:
+        return {"scope": "digital_product LIVE offers", "status": "UNKNOWN",
+                "reason": "registry or offers source unavailable",
+                "candidates": [], "summary": {"candidates": 0, "pass": 0, "hold": 0,
+                                              "blocked": 0, "unknown": 0, "reasons": {}}}
+    reg_by = {p.get("internal_id"): p for p in reg.get("products") or []}
+    offers = off.get("offers") or []
+    q_doc = _read_json(queue_path or QUEUE) or {}
+    q_by = {it.get("offer_id"): it for it in q_doc.get("items") or []}
+    pins = ((_read_json(pins_path or PINS) or {}).get("pins") or {})
+
+    candidates = [o for o in offers
+                  if o.get("type") == "digital_product" and o.get("availability") == "LIVE"]
+    dest, titles = {}, {}
+    for o in candidates:
+        d = _norm_url(o.get("url"))
+        if d:
+            dest.setdefault(d, []).append(o["offer_id"])
+        t = (o.get("title") or "").strip().lower()
+        if t:
+            titles.setdefault(t, []).append(o["offer_id"])
+
+    results = []
+    for o in candidates:
+        oid = o["offer_id"]
+        r = reg_by.get(oid)
+        reasons, checks, warnings = [], {}, []
+
+        def flag(code, detail):
+            checks[code] = False
+            reasons.append({"code": code, "detail": detail})
+
+        if not r:
+            flag("ID_MISMATCH", "offer id is not present in the product registry")
+            results.append({"offer_id": oid, "title": o.get("title"), "status": "BLOCKED",
+                            "reasons": reasons, "checks": checks, "warnings": warnings})
+            continue
+        checks["ID_MATCH"] = True
+
+        if _norm_url(o.get("url")) != _norm_url(r.get("url")):
+            flag("URL_MISMATCH", f"offer url {o.get('url')!r} != registry url {r.get('url')!r}")
+        else:
+            checks["URL_MATCH"] = True
+
+        if o.get("price_cents") is None:
+            flag("NO_PRICE", "offer has no price_cents")
+        elif o.get("price_cents") != r.get("price_cents"):
+            flag("PRICE_MISMATCH", f"offer {o.get('price_cents')} != registry {r.get('price_cents')}")
+        else:
+            checks["PRICE_MATCH"] = True
+
+        if not o.get("currency"):
+            flag("NO_CURRENCY", "offer has no currency")
+        else:
+            checks["CURRENCY"] = True
+
+        if r.get("published") is not True:
+            flag("PUBLICATION_MISMATCH",
+                 f"offer is LIVE but registry published={r.get('published')!r}")
+        else:
+            checks["PUBLICATION_MATCH"] = True
+
+        image = (o.get("cover_url") or (pins.get(oid) or {}).get("public_url")
+                 or (q_by.get(oid) or {}).get("image"))
+        if image:
+            checks["IMAGE"] = True
+            if not o.get("cover_url"):
+                warnings.append({"code": "NO_STOREFRONT_COVER",
+                                 "detail": "promotable via pin/queued image, but the listing has no cover_url"})
+        else:
+            flag("NO_IMAGE", "no cover, pin image, or queued image for this live offer")
+
+        d = _norm_url(o.get("url"))
+        shared = [x for x in (dest.get(d) or []) if x != oid]
+        if d and shared:
+            flag("DUPLICATE_DESTINATION", f"destination shared with {sorted(shared)}")
+        t = (o.get("title") or "").strip().lower()
+        twins = [x for x in (titles.get(t) or []) if x != oid]
+        if t and twins:
+            flag("DUPLICATE_LIVE_TITLE", f"live title shared with {sorted(twins)}")
+
+        it = q_by.get(oid)
+        if it and it.get("status") == "READY":
+            problem = _tracking_problem(_queue_pin_link(it), oid, o.get("url"))
+            if problem:
+                flag("TRACKING_INVALID", problem)
+            else:
+                checks["TRACKING"] = True
+
+        if any(x["code"] in IDENTITY_BLOCK_CODES for x in reasons):
+            status = "BLOCKED"
+        elif any(x["code"] in IDENTITY_HOLD_CODES for x in reasons):
+            status = "HOLD"
+        else:
+            status = "PASS"
+        results.append({"offer_id": oid, "title": o.get("title"), "status": status,
+                        "reasons": reasons, "checks": checks, "warnings": warnings})
+
+    from collections import Counter
+    by_status = Counter(x["status"] for x in results)
+    codes = Counter(x["code"] for res in results for x in res["reasons"])
+    return {"scope": "digital_product LIVE offers",
+            "status": "OK",
+            "candidates": results,
+            "summary": {"candidates": len(results), "pass": by_status.get("PASS", 0),
+                        "hold": by_status.get("HOLD", 0), "blocked": by_status.get("BLOCKED", 0),
+                        "unknown": by_status.get("UNKNOWN", 0),
+                        "drafts_not_judged": sum(1 for o in offers
+                                                 if o.get("type") == "digital_product"
+                                                 and o.get("availability") != "LIVE"),
+                        "reasons": dict(codes.most_common())}}
+
+
+def _cls(value, evidence_class, source=None, note=None):
+    out = {"value": value, "evidence_class": evidence_class}
+    if source:
+        out["source"] = source
+    if note:
+        out["note"] = note
+    return out
+
+
+def attribution_readout(sales=None, clicks=None, measured=None, queue_path=None, ledger_path=None,
+                        manual_path=None, registry_path=None, x_queue_path=None):
+    """Read-only per-channel readout, one stable identity (offer_id) across
+    channels. Every value carries an evidence class. A READY/scheduled item is
+    reported as `prepared`, never as published; a view/impression is never a
+    sale; missing analytics stay UNKNOWN, never 0."""
+    from collections import Counter
+    q_doc = _read_json(queue_path or QUEUE) or {}
+    items = q_doc.get("items") or []
+    attempts = _read_rows(ledger_path or PUBLISH_LEDGER)
+    manual = _read_rows(manual_path or LEDGER) or []
+    reg = _read_json(registry_path or REGISTRY) or {"products": []}
+    x_rows = _read_json(x_queue_path or X_QUEUE)
+
+    statuses = Counter(str(i.get("status")) for i in items)
+    direct_ok = sum(1 for a in (attempts or [])
+                    if a.get("event_type") == "pin_attempt" and a.get("status") == "SUCCESS")
+    direct_failed = sum(1 for a in (attempts or [])
+                        if a.get("event_type") == "pin_attempt" and a.get("status") == "FAILED")
+    manual_offers = {str(m.get("offer_id")).lower() for m in manual if m.get("offer_id")}
+    reg_products = reg.get("products") or []
+    published = [p for p in reg_products if p.get("published") is True]
+    recorded_sales = sum(int(p.get("sales_count") or 0) for p in reg_products)
+
+    ledger_known = attempts is not None
+    clicks_known = measured is True
+
+    pinterest = {
+        "prepared": _cls(statuses.get("READY", 0), "OBSERVED", "pinterest_queue.json READY (scheduled, not posted)"),
+        "held_manual": _cls(statuses.get("HELD_MANUAL_POST", 0), "OBSERVED", "pinterest_queue.json HELD_MANUAL_POST"),
+        "rejected": _cls(statuses.get("REJECTED", 0), "OBSERVED", "pinterest_queue.json REJECTED"),
+        "submitted_direct": _cls(direct_ok, "OBSERVED" if ledger_known else "UNKNOWN",
+                                 "pinterest_publish_ledger.jsonl SUCCESS"),
+        "failed_direct": _cls(direct_failed, "OBSERVED" if ledger_known else "UNKNOWN",
+                              "pinterest_publish_ledger.jsonl FAILED"),
+        "submitted_manual": _cls(len(manual_offers), "OBSERVED", "pinterest_manual_posts.jsonl rows"),
+        "verified_published": _cls(statuses.get("PUBLISHED", 0), "OBSERVED",
+                                   "queue status PUBLISHED (local state; not a public-read proof)"),
+        "impressions": _cls(None, "UNKNOWN", note="no impression source observed"),
+        "link_clicks": _cls(clicks if clicks_known else None,
+                            "OBSERVED" if clicks_known else "UNKNOWN",
+                            "Metricool/connector intake" if clicks_known else None,
+                            None if clicks_known else "pin clicks not currently measured; not zero"),
+        "conversion": _cls(None, "UNKNOWN", note="no sale is attributed to a pin"),
+    }
+
+    gumroad = {
+        "published_listings": _cls(len(published), "OBSERVED", "product_registry.json published"),
+        "recorded_sales": _cls(recorded_sales, "OBSERVED",
+                               "product_registry.json sales_count (platform-recorded)"),
+        "verified_sales": (_cls(sales, "OBSERVED", "demand_gate SALE signal") if sales is not None
+                           else _cls(None, "UNKNOWN", note="sales not read this run")),
+    }
+
+    if isinstance(x_rows, list):
+        x_states = Counter(str(i.get("status")) for i in x_rows)
+        x_blocked = any(("402" in s) or ("payment" in s.lower()) for s in x_states)
+        x_channel = {
+            "prepared": _cls(len(x_rows), "OBSERVED", "x_post_queue.json rows"),
+            "states": dict(x_states),
+            "submitted": _cls(None, "UNKNOWN", note="no verified X publish in records"),
+            "note": ("X writes previously returned HTTP 402 (credits depleted); posting needs paid credits"
+                     if x_blocked else None),
+        }
+    else:
+        x_channel = {"prepared": _cls(None, "UNKNOWN", note="no local X queue")}
+
+    absent = {"prepared": _cls(None, "UNKNOWN", note="no local queue or verified publish record")}
+    return {
+        "stable_identity": "offer_id",
+        "channels": {"pinterest": pinterest, "gumroad": gumroad, "x": x_channel,
+                     "linkedin": dict(absent), "youtube": dict(absent)},
+        "separation": "a READY/scheduled item is not a published post; a view or impression is not a sale",
+        "note": "READ ONLY; missing analytics stay UNKNOWN, never zero",
+    }
+
+
 def judge(criteria, today, clicks, sales, measured):
     out = []
     for c in criteria.get("checkpoints", []):
@@ -224,6 +496,8 @@ def report(today=None):
         "selling": {"sales": sales, "source": "demand_gate SALE signal"},
         "monitoring": {"pin_clicks_measured": measured,
                        "source": "connector_intake (Metricool); site visits not measured"},
+        "identity": offer_identity_audit(),
+        "attribution": attribution_readout(sales=sales, clicks=clicks, measured=measured),
     }
     return {"as_of": today.isoformat(), "pins_scheduled_total": total, "pins_due_by_today": due, "pin_outbound_clicks": clicks,
             "pin_clicks_measured": measured, "sales": sales, "site_visits": "NOT MEASURED (no receiver on static GitHub Pages)",
@@ -246,6 +520,18 @@ def main(argv=None):
              f"pins ready {pu['ready']}, held {pu['held_manual']}, rejected {pu['rejected']}, published {pu['published']}, "
              f"direct-posted {pu['direct_publish_success']} (failed {pu['direct_publish_failed']})"
              f"{cov} | sales {r['sales']} | clicks_measured {r['pin_clicks_measured']}")
+    idt = r["stages"]["identity"]
+    if idt.get("status") == "OK":
+        isum = idt["summary"]
+        L.append(f"  IDENTITY: {isum['candidates']} live candidates | pass {isum['pass']}, hold {isum['hold']}, "
+                 f"blocked {isum['blocked']}, unknown {isum['unknown']} | reasons {isum['reasons'] or 'none'}")
+    else:
+        L.append(f"  IDENTITY: UNKNOWN ({idt.get('reason', 'source unavailable')})")
+    pch = r["stages"]["attribution"]["channels"]["pinterest"]
+    L.append(f"  ATTRIBUTION: pinterest prepared {pch['prepared']['value']}, held {pch['held_manual']['value']}, "
+             f"submitted {pch['submitted_direct']['value']}+{pch['submitted_manual']['value']} manual, "
+             f"verified_published {pch['verified_published']['value']}, "
+             f"clicks {pch['link_clicks']['value']} ({pch['link_clicks']['evidence_class']})")
     for c in r["checkpoints"]:
         L.append(f"  {c['id']} {c['date']}: {c['verdict']}" + (f" ({c['days_left']} days)" if "days_left" in c else ""))
     sys.stdout.buffer.write(("\n".join(L) + "\n").encode("utf-8"))

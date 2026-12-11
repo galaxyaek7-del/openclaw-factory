@@ -176,3 +176,160 @@ def test_catalog_pin_coverage_counts_product_without_offer(tmp_path):
 def test_catalog_pin_coverage_missing_source_is_none_not_zero(tmp_path):
     c = f.catalog_pin_coverage(tmp_path / "nope.json", tmp_path / "nope2.json", tmp_path / "nope3.json")
     assert c["published_total"] is None and c["covered"] is None
+
+
+# ── offer identity integrity (Phase 2/3) ─────────────────────────────────────
+
+def _ident_files(tmp_path, reg, offers, queue=None, pins=None):
+    r = tmp_path / "reg.json"; r.write_text(json.dumps({"products": reg}), encoding="utf-8")
+    o = tmp_path / "off.json"; o.write_text(json.dumps({"offers": offers}), encoding="utf-8")
+    q = tmp_path / "q.json"; q.write_text(json.dumps({"items": queue or []}), encoding="utf-8")
+    p = tmp_path / "pins.json"; p.write_text(json.dumps({"pins": pins or {}}), encoding="utf-8")
+    return r, o, q, p
+
+
+def _live(oid="P1", url="https://g/l/p1", price=1500, cover="https://img/c.png", title="T"):
+    return {"offer_id": oid, "type": "digital_product", "availability": "LIVE", "url": url,
+            "price_cents": price, "currency": "USD", "title": title, "cover_url": cover}
+
+
+def test_identity_clean_candidate_passes(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/p1", "price_cents": 1500, "published": True}]
+    r, o, q, p = _ident_files(tmp_path, reg, [_live()])
+    a = f.offer_identity_audit(r, o, q, p)
+    assert a["status"] == "OK" and a["summary"]["pass"] == 1 and a["summary"]["blocked"] == 0
+    assert a["candidates"][0]["status"] == "PASS"
+
+
+def test_identity_id_mismatch_blocks(tmp_path):
+    reg = [{"internal_id": "OTHER", "url": "https://g/l/p1", "price_cents": 1500, "published": True}]
+    r, o, q, p = _ident_files(tmp_path, reg, [_live()])
+    a = f.offer_identity_audit(r, o, q, p)
+    assert a["candidates"][0]["status"] == "BLOCKED"
+    assert a["candidates"][0]["reasons"][0]["code"] == "ID_MISMATCH"
+
+
+def test_identity_url_and_price_mismatch_block(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/other", "price_cents": 1900, "published": True}]
+    r, o, q, p = _ident_files(tmp_path, reg, [_live()])
+    codes = {x["code"] for x in f.offer_identity_audit(r, o, q, p)["candidates"][0]["reasons"]}
+    assert {"URL_MISMATCH", "PRICE_MISMATCH"} <= codes
+
+
+def test_identity_live_offer_against_unpublished_registry_blocks(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/p1", "price_cents": 1500, "published": False}]
+    r, o, q, p = _ident_files(tmp_path, reg, [_live()])
+    codes = {x["code"] for x in f.offer_identity_audit(r, o, q, p)["candidates"][0]["reasons"]}
+    assert "PUBLICATION_MISMATCH" in codes
+
+
+def test_identity_duplicate_destination_blocks_both(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/p1", "price_cents": 1500, "published": True},
+           {"internal_id": "P2", "url": "https://g/l/p1", "price_cents": 1500, "published": True}]
+    offers = [_live("P1", title="Alpha"), _live("P2", title="Beta")]
+    r, o, q, p = _ident_files(tmp_path, reg, offers)
+    a = f.offer_identity_audit(r, o, q, p)
+    assert a["summary"]["blocked"] == 2
+    assert all("DUPLICATE_DESTINATION" in {x["code"] for x in c["reasons"]} for c in a["candidates"])
+
+
+def test_identity_duplicate_live_title_blocks_both(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/p1", "price_cents": 1500, "published": True},
+           {"internal_id": "P2", "url": "https://g/l/p2", "price_cents": 1500, "published": True}]
+    offers = [_live("P1", url="https://g/l/p1", title="Same"), _live("P2", url="https://g/l/p2", title="Same")]
+    r, o, q, p = _ident_files(tmp_path, reg, offers)
+    codes = [{x["code"] for x in c["reasons"]} for c in f.offer_identity_audit(r, o, q, p)["candidates"]]
+    assert all("DUPLICATE_LIVE_TITLE" in c for c in codes)
+
+
+def test_identity_no_image_is_a_hold(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/p1", "price_cents": 1500, "published": True}]
+    r, o, q, p = _ident_files(tmp_path, reg, [_live(cover=None)])
+    a = f.offer_identity_audit(r, o, q, p)
+    assert a["candidates"][0]["status"] == "HOLD"
+    assert "NO_IMAGE" in {x["code"] for x in a["candidates"][0]["reasons"]}
+
+
+def test_identity_pin_image_satisfies_image_but_warns_no_storefront_cover(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/p1", "price_cents": 1500, "published": True}]
+    pins = {"P1": {"public_url": "https://img/pin.jpg"}}
+    r, o, q, p = _ident_files(tmp_path, reg, [_live(cover=None)], pins=pins)
+    c = f.offer_identity_audit(r, o, q, p)["candidates"][0]
+    assert c["status"] == "PASS"
+    assert {w["code"] for w in c["warnings"]} == {"NO_STOREFRONT_COVER"}
+
+
+def _ready(oid, link):
+    return {"offer_id": oid, "status": "READY", "call": {"info": json.dumps({"pinterestData": {"pinLink": link}})}}
+
+
+def test_identity_tracking_invalid_is_a_hold(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/p1", "price_cents": 1500, "published": True}]
+    q_item = _ready("P1", "https://g/l/p1?utm_source=pinterest")  # no utm_content
+    r, o, q, p = _ident_files(tmp_path, reg, [_live()], queue=[q_item])
+    a = f.offer_identity_audit(r, o, q, p)
+    assert a["candidates"][0]["status"] == "HOLD"
+    assert "TRACKING_INVALID" in {x["code"] for x in a["candidates"][0]["reasons"]}
+
+
+def test_identity_valid_tracking_passes(tmp_path):
+    reg = [{"internal_id": "P1", "url": "https://g/l/p1", "price_cents": 1500, "published": True}]
+    link = "https://g/l/p1?utm_source=pinterest&utm_medium=social_organic&utm_content=p1-pinterest-v1"
+    q_item = _ready("P1", link)
+    r, o, q, p = _ident_files(tmp_path, reg, [_live()], queue=[q_item])
+    c = f.offer_identity_audit(r, o, q, p)["candidates"][0]
+    assert c["status"] == "PASS" and c["checks"].get("TRACKING") is True
+
+
+def test_identity_missing_source_is_unknown(tmp_path):
+    a = f.offer_identity_audit(tmp_path / "nope.json", tmp_path / "nope2.json")
+    assert a["status"] == "UNKNOWN" and a["candidates"] == []
+
+
+# ── attribution / feedback (Phase 5) ─────────────────────────────────────────
+
+def _attr_files(tmp_path, queue, ledger_rows, manual_rows, reg_products, x_rows):
+    q = tmp_path / "q.json"; q.write_text(json.dumps({"items": queue}), encoding="utf-8")
+    led = tmp_path / "led.jsonl"; led.write_text("\n".join(json.dumps(r) for r in ledger_rows), encoding="utf-8")
+    man = tmp_path / "man.jsonl"; man.write_text("\n".join(json.dumps(r) for r in manual_rows), encoding="utf-8")
+    reg = tmp_path / "reg.json"; reg.write_text(json.dumps({"products": reg_products}), encoding="utf-8")
+    x = tmp_path / "x.json"; x.write_text(json.dumps(x_rows), encoding="utf-8")
+    return q, led, man, reg, x
+
+
+def test_attribution_keeps_prepared_apart_from_verified_published(tmp_path):
+    q, led, man, reg, x = _attr_files(
+        tmp_path,
+        [{"status": "READY"}, {"status": "READY"}, {"status": "PUBLISHED"}, {"status": "HELD_MANUAL_POST"}],
+        [{"event_type": "pin_attempt", "status": "SUCCESS"}, {"event_type": "pin_attempt", "status": "FAILED"}],
+        [{"offer_id": "P1"}],
+        [{"published": True, "sales_count": 0}],
+        [{"status": "blocked-payment"}],
+    )
+    a = f.attribution_readout(sales=0, clicks=None, measured=None, queue_path=q, ledger_path=led,
+                              manual_path=man, registry_path=reg, x_queue_path=x)
+    p = a["channels"]["pinterest"]
+    assert p["prepared"]["value"] == 2 and p["verified_published"]["value"] == 1   # never conflated
+    assert p["submitted_direct"]["value"] == 1 and p["failed_direct"]["value"] == 1
+    assert p["submitted_manual"]["value"] == 1
+    assert p["link_clicks"]["value"] is None and p["link_clicks"]["evidence_class"] == "UNKNOWN"
+    assert a["channels"]["gumroad"]["verified_sales"] == {"value": 0, "evidence_class": "OBSERVED",
+                                                          "source": "demand_gate SALE signal"}
+    assert a["channels"]["x"]["prepared"]["value"] == 1 and a["channels"]["x"]["note"]
+
+
+def test_attribution_measured_zero_clicks_is_observed_zero_not_unknown(tmp_path):
+    q, led, man, reg, x = _attr_files(tmp_path, [], [], [], [], [])
+    a = f.attribution_readout(sales=0, clicks=0, measured=True, queue_path=q, ledger_path=led,
+                              manual_path=man, registry_path=reg, x_queue_path=x)
+    lc = a["channels"]["pinterest"]["link_clicks"]
+    assert lc["value"] == 0 and lc["evidence_class"] == "OBSERVED"
+
+
+def test_attribution_missing_ledger_is_unknown_not_zero(tmp_path):
+    q, man, reg, x = (tmp_path / "q.json", tmp_path / "man.jsonl", tmp_path / "reg.json", tmp_path / "x.json")
+    q.write_text("{}", encoding="utf-8"); man.write_text("", encoding="utf-8")
+    reg.write_text("{}", encoding="utf-8"); x.write_text("null", encoding="utf-8")
+    a = f.attribution_readout(queue_path=q, ledger_path=tmp_path / "absent.jsonl",
+                              manual_path=man, registry_path=reg, x_queue_path=x)
+    assert a["channels"]["pinterest"]["submitted_direct"]["evidence_class"] == "UNKNOWN"
