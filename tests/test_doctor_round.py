@@ -63,3 +63,38 @@ def test_published_product_ids_reads_live_results_that_created_a_listing(tmp_pat
                                      {"id": "B1-003", "status": "BLOCKED", "product_id": "q"}]},
         {"mode": "DRY", "results": [{"id": "B1-004", "status": "PASS", "product_id": "z"}]}]), encoding="utf-8")
     assert dr.published_product_ids(tmp_path) == {"B1-001", "B1-003"}
+
+
+def test_connector_auth_surfaces_the_last_real_state_not_a_stateless_refresh():
+    recs = [
+        {"kind": "connector_status", "source": "metricool", "payload": {"state": "NEEDS_AUTH", "detail": "401"}},
+        {"kind": "connector_status", "source": "manual_session", "payload": {}},
+    ]
+    a = dr.latest_connector_auth(recs)
+    assert a["source"] == "metricool" and a["state"] == "NEEDS_AUTH" and a["detail"] == "401"
+
+
+def test_connector_auth_is_none_when_only_stateless_records_exist():
+    assert dr.latest_connector_auth([{"kind": "connector_status", "source": "manual_session", "payload": {}}]) is None
+
+
+def test_direct_publisher_status_counts_ready_and_successes(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "pinterest_queue.json").write_text(json.dumps({"items": [
+        {"status": "READY"}, {"status": "READY"}, {"status": "HELD_MANUAL_POST"}, {"status": "PUBLISHED"}]}), encoding="utf-8")
+    (tmp_path / "data" / "pinterest_publish_ledger.jsonl").write_text("\n".join([
+        json.dumps({"event_type": "pin_attempt", "status": "SUCCESS"}),
+        json.dumps({"event_type": "pin_attempt", "status": "FAILED"}),
+        json.dumps({"event_type": "other", "status": "SUCCESS"})]), encoding="utf-8")
+    assert dr.direct_publisher_status(tmp_path) == {"ready": 2, "published_via_direct": 1}
+
+
+def test_direct_publisher_status_missing_queue_is_none_not_zero(tmp_path):
+    s = dr.direct_publisher_status(tmp_path)
+    assert s["ready"] is None and s["published_via_direct"] is None
+
+
+def test_direct_publisher_status_no_ledger_counts_zero_posted(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "pinterest_queue.json").write_text(json.dumps({"items": [{"status": "READY"}]}), encoding="utf-8")
+    assert dr.direct_publisher_status(tmp_path) == {"ready": 1, "published_via_direct": 0}

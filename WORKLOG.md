@@ -451,3 +451,12 @@
 - **اختبار:** +1 (رفض مبكر) + تحديث مسار النجاح ليطابق الـpreflight؛ 23/23.
 - **البوابة:** `python 1104/0 in 90 files; node 35/35`.
 - **لا نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
+
+### 2026-12-11 (جولة 40 — جعل عائق النشر المباشر ظاهرًا في طبيب المصنع)
+
+- **تشخيص:** `check_doctrine` سليم (54/54، 0 ملاحظات)؛ طبيب المصنع يُظهر العوائق كلها خارجية (Amazon/YouTube/Metricool/إيقاع Pinterest).
+- **فجوة ربط:** الطبيب كان يذكر Metricool ولا يذكر الناشر المباشر الجديد. أُضيف `direct_publisher_status()` (من الطابور + السجل، بلا قراءة أسرار) وبند «Needs the founder»: 89 READY و0 منشورًا مباشرة → أضف `PINTEREST_ACCESS_TOKEN` + `PINTEREST_LIVE_PUBLISH=true`، ثم `scripts/pinterest_publish.py --all --live --confirm-live`.
+- **ملاحظة كتالوج:** `GR-ab323215ab` مستبعد لأنه **عنوان مكرّر حيّ** مع `GR-0fa92aeb1a` (منتجان مختلفان، $15، عنوان واحد) → يتطلب إلغاء نشر أحدهما أو تسميته على Gumroad (خارجي).
+- **اختبار:** `tests/test_doctor_round.py` +3؛ 11/11.
+- **البوابة:** `python 1107/0 in 90 files; node 35/35`.
+- **لا نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.

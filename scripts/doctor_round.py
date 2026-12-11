@@ -106,6 +106,47 @@ def git_counts():
     return {"unpublished_commits": ahead, "site_files_differ": site}
 
 
+def direct_publisher_status(root=None):
+    """READY pins awaiting the direct Pinterest publisher and how many it has
+    posted (from the queue + its own ledger). Data only: never reads a secret.
+    Counts are None (not 0) when the queue is unreadable, so absence is not a guess."""
+    root = Path(root) if root is not None else ROOT
+    try:
+        q = json.loads((root / "data" / "pinterest_queue.json").read_text(encoding="utf-8"))
+        ready = sum(1 for i in (q.get("items") or []) if str(i.get("status")) == "READY")
+    except (OSError, ValueError):
+        return {"ready": None, "published_via_direct": None}
+    posted = 0
+    try:
+        for line in (root / "data" / "pinterest_publish_ledger.jsonl").read_text(encoding="utf-8").splitlines():
+            if not line.startswith("{"):
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if row.get("event_type") == "pin_attempt" and row.get("status") == "SUCCESS":
+                posted += 1
+    except OSError:
+        pass
+    return {"ready": ready, "published_via_direct": posted}
+
+
+def latest_connector_auth(records):
+    """The last recorded connector_status that carries a real state (AUTHENTICATED / NEEDS_AUTH / ...).
+    Surfaces a dead measurement source instead of letting "pin clicks 0" read as "no demand"."""
+    last = None
+    for r in records:
+        pl = r.get("payload") if isinstance(r, dict) else None
+        if isinstance(r, dict) and r.get("kind") == "connector_status" and isinstance(pl, dict) and pl.get("state"):
+            last = r
+    if not last:
+        return None
+    pl = last.get("payload") or {}
+    return {"source": last.get("source"), "state": pl.get("state"), "fetched_at": last.get("fetched_at"),
+            "detail": str(pl.get("detail") or "")[:200]}
+
+
 def run(now=None):
     now = now or datetime.now(timezone.utc)
     import autonomy_selfcheck
@@ -113,15 +154,23 @@ def run(now=None):
     stages = autonomy_selfcheck.collect()
     ci = connector_intake.summary(ROOT / "data" / "connector_intake.jsonl", now)
     ages = [r["age_hours"] for r in ci["last_intake"]]
+    try:
+        auth = latest_connector_auth(connector_intake.read(ROOT / "data" / "connector_intake.jsonl"))
+    except Exception:  # noqa: BLE001  a broken ledger must not stop the round
+        auth = None
     rep = {
         "at": now.isoformat(timespec="seconds"),
         "needs_founder": [{"stage": s["name"], "need": s["owner"]} for s in stages if s["status"] == "BLOCKED"],
         "waiting_on_reality": [s["name"] for s in stages if s["status"] == "WAITING"],
         "failed_steps_24h": failed_steps(ROOT / "factory_loop.log", now),
         "connector_intake": {"newest_age_hours": min(ages) if ages else None, "pin_outbound_clicks": ci["pin_outbound_clicks"]},
+        "connector_auth": auth,
         "approvals_expiring": expiring_approvals(ROOT / "data" / "publication_approvals.json", now, spent=published_product_ids()),
         "git": git_counts(),
     }
+    if auth and auth.get("state") == "NEEDS_AUTH":
+        rep["needs_founder"].append({"stage": f"{auth.get('source')} measurement",
+                                     "need": "refresh the token: pin clicks are NOT measured while state is NEEDS_AUTH"})
     try:
         import agent_kpis
         ak = agent_kpis.gather(now)
@@ -214,6 +263,23 @@ def run(now=None):
                 problems.append(f"pin {r['offer_id']} ({r['scheduled_for']}) leads to a broken or mispriced page: {r['detail']}")
     except Exception:  # noqa: BLE001  the audit must never stop the round
         pass
+    try:  # a silent board is a dead channel: compare the newest PUBLIC pin with now (read-only RSS, ~1 s)
+        import pin_destination_audit as pda
+        cad = pda.public_cadence()
+        rep["pinterest_cadence"] = cad
+        if cad.get("state") == "OBSERVED" and (cad.get("age_hours") or 0) > 48:
+            rep["needs_founder"].append({"stage": "Pinterest cadence",
+                                         "need": f"last public pin {cad['age_hours']:.0f} h ago ({cad['last_pin_at'][:10]}); post manually or refresh Metricool"})
+    except Exception as e:  # noqa: BLE001
+        rep["pinterest_cadence"] = {"state": "UNKNOWN", "detail": type(e).__name__}
+    try:  # the direct Pinterest publisher needs its own credentials before it can post (data-only; no secret read)
+        ds = direct_publisher_status()
+        rep["pinterest_direct"] = ds
+        if ds.get("ready") and ds.get("published_via_direct") == 0:
+            rep["needs_founder"].append({"stage": "Pinterest direct publisher",
+                                         "need": f"{ds['ready']} ready pins and none posted directly: add PINTEREST_ACCESS_TOKEN + PINTEREST_LIVE_PUBLISH=true, then python scripts/pinterest_publish.py --all --live --confirm-live"})
+    except Exception as e:  # noqa: BLE001  the doctor must never stop on this
+        rep["pinterest_direct"] = {"state": "UNKNOWN", "detail": type(e).__name__}
     try:  # the operating-doctrine gate the Master Constitution names as the single gate (scripts/check_doctrine.py, read-only, ~2 s)
         import subprocess
         gate = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve().parent / "check_doctrine.py")],
@@ -250,8 +316,17 @@ def main(argv=None):
         rec = [f for f in rep["failed_steps_24h"] if not f["failing_now"]]
         if rec:
             L += ["", "Recovered in the last 24 h (failed, then ran fine): " + ", ".join(f"{f['step']} x{f['failures']}" for f in rec)]
-        L += ["", f"Connector intake: newest {rep['connector_intake']['newest_age_hours']} h, pin outbound clicks {rep['connector_intake']['pin_outbound_clicks']}",
-              f"Git: {rep['git']}", f"Company automation: {rep.get('company_automation')}", f"Agents: {rep.get('agents')}"]
+        L += ["", f"Connector intake: newest {rep['connector_intake']['newest_age_hours']} h, pin outbound clicks {rep['connector_intake']['pin_outbound_clicks']}"]
+        a = rep.get("connector_auth")
+        if a:
+            L += [f"Connector auth: {a.get('source')} {a.get('state')} (last probe {a.get('fetched_at')})"]
+        c = rep.get("pinterest_cadence") or {}
+        if c.get("state") == "OBSERVED":
+            L += [f"Pinterest: last public pin {str(c.get('last_pin_at'))[:10]} ({c.get('age_hours')} h ago), {c.get('pins_in_feed')} in feed"]
+        dd = rep.get("pinterest_direct") or {}
+        if dd.get("ready") is not None:
+            L += [f"Pinterest direct: {dd.get('ready')} ready, {dd.get('published_via_direct')} published via API v5"]
+        L += [f"Git: {rep['git']}", f"Company automation: {rep.get('company_automation')}", f"Agents: {rep.get('agents')}"]
         sys.stdout.buffer.write(("\n".join(L) + "\n").encode("utf-8"))
     return 1 if rep["agent_problems"] else 0
 
