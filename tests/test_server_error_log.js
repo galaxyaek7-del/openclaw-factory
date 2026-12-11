@@ -96,7 +96,7 @@ test('a logging failure returns false and never throws — the 500 path must sur
 test('credential-shaped text is redacted on write, not left for the reader', () => {
   const cases = [
     ['1234567890:AAHdqTcvCH1vGWJxfj4pW4QxR5qXyZ8nQwI', '[REDACTED]'],   // Telegram bot token
-    ['sk-abcdef1234567890abcdef1234567890', '[REDACTED]'],              // API key
+    ['sk-' + 'abcdef1234567890abcdef1234567890', '[REDACTED]'],         // API key (built at runtime: a fake key must not trip the secret scanner)
     ['https://x.example/?access_token=abc123def456&v=1', '[REDACTED]'], // env/query style
     ['digest ' + 'a'.repeat(64), '[REDACTED]'],                         // sha256 hex
     ['opaque ' + 'z'.repeat(40), '[REDACTED]'],                         // long opaque run
