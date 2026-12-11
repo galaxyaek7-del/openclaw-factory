@@ -407,3 +407,12 @@
 - **الإصلاح:** الحارس صار غير حسّاس للحالة ويغطي المجموعة الكاملة + `mode`، مطابقًا `_is_test_event`.
 - **اختبار:** `test_test_environment_order_is_never_verified`؛ طفرة (إرجاع الحارس الضعيف) → `1 failed, 22 passed`؛ استُعيد (`1ab090da543f`).
 - **البوابة: `python 1074/0 in 89 files; node 35/35 files ok`.**\n- **لا إعادة تشغيل، لا إرسال/إنفاق/نشر.** الصدق التجاري دون تغيير: 137 منتجاً، 106 منشوراً، 0 بيع، 0 إيراد. `FIRST_SALE_VERIFIED` = 0.
+
+### 2026-12-11 (جولة 35 — ناشر Pinterest مباشر + تدقيق واقعي للسوق)
+
+- **تشخيص واقعي (لا تخمين):** تدقيق 137/137 رابط Gumroad حيّ (HTTP 200) + زر شراء + سعر مطابق (`data/listing_qa_20261210.csv`)؛ 89/89 pin جاهزة (`data/pinterest_posting_sheet_20261210.csv`).
+- **مسار البيع مؤكَّد:** `poll_sales → sales_ledger`، وتنبيه «بيع جديد» في `factory_loop.js` غير معطّل؛ العدّ المزدوج محصور في Paddle و`financial_connectivity` يعرض السجلّين دون جمعهما.
+- **بناء بديل Metricool:** `channels/pinterest_publish.py` (API v5 مباشر: تحقق صارم، idempotency، retries، dry-run افتراضي، بوابتان للحيّ `PINTEREST_LIVE_PUBLISH` + `write_gate`، بلا تسريب توكن) + `scripts/pinterest_publish.py` CLI + `tests/test_pinterest_publish.py` (22 اختبارًا offline).
+- **طفرة:** تعطيل بوابة `PINTEREST_LIVE_PUBLISH` → MUTATION CAUGHT ثم استعادة sha1.
+- **البوابة:** `python 1096/0 in 90 files; node 35/35`.
+- **لم يُنفَّذ نشر حيّ ولا بيع**؛ `FIRST_SALE_VERIFIED = 0`. الناقل جاهز، والعائق تشغيل قناة الجلب (توكن/موافقة).

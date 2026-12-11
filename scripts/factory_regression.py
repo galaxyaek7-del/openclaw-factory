@@ -126,6 +126,12 @@ PY_TESTS = [
     # NOT revenue_read_model (orders.jsonl + reconciliation), and that the two
     # observed ledgers are never silently merged. Verified 31/31 in 0.85s.
     "test_financial_connectivity",
+    # 2026-12-11: direct Pinterest publishing (API v5) is the reliable
+    # replacement for the blocked Metricool MCP path. Offline tests lock
+    # strict validation, the double live gate (PINTEREST_LIVE_PUBLISH +
+    # write_gate), idempotency, bounded retries, token non-leakage, and the
+    # CLI's queue-immutability on dry-run. Verified 22/22 before listing.
+    "test_pinterest_publish",
     # 2026-12-09: health_trend.py is the Python mirror lib/health_trend.js
     # feeds; it is consumed live by resilience_monitor/ceo_score/ceo_brain/
     # enterprise_operations/tool_intelligence. It and its freshness gate were
