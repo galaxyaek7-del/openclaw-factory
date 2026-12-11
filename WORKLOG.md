@@ -487,3 +487,11 @@
 - **اختبار:** `tests/test_funnel_report.py` +17 (اصطناعي، بلا شبكة/سجلات حقيقية) → 32 passed.
 - **البوابة:** `python 1123/0 في 90 + node 35/35`.
 - **لا نشر/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
+
+### 2026-12-11 (جولة 44 — تسليح مسار أول بيع: دفعة إرسال طازجة GO)
+
+- **دفعة إرسال جديدة** من الـ89 READY: `data/pinterest_submission_batch_2026-12-11.json` — 10 pins (12-12..12-21)، 0 تخطٍّ، 0 صورة غير متحققة؛ `pinterest_next_call.py --check` = **GO** (كان DONE/NO-GO على الدفعات المنتهية).
+- **تحقق خارجي لأول pin (B13-001):** الوجهة HTTP 200 + `InStock` + السعر $15.00 مطابق؛ الصورة HTTP 200 image/jpeg (104653 بايت). الحمولة كاملة (boardId 1106619008379856440، autoPublish=true، utm_content=b13-001-pinterest-v1).
+- **المسار المباشر:** `pinterest_publish.py --all` dry-run = 89 READY (يتطلب `PINTEREST_ACCESS_TOKEN` + `PINTEREST_LIVE_PUBLISH=true`).
+- **الحالة:** المساران مسلَّحان؛ يتبقى إرسال بشري معتمد + مشترٍ حقيقي. **لا نشر/بيع/إنفاق؛ `FIRST_SALE_VERIFIED = 0`.**
+- ملف الدفعة ناتج تشغيلي غير متتبَّع، لم يُلتزم.
