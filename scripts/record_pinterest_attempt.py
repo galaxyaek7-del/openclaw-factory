@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -22,7 +23,19 @@ if str(ROOT) not in sys.path:
 
 from social_distribution import metricool  # noqa: E402
 
-BATCH = ROOT / "data" / "pinterest_submission_batch_2026-11-30.json"
+# Evidence that actually proves a Pin exists: Metricool's own read-back. A free
+# text note or a bare HTTP status is NOT proof of publication.
+ALLOWED_VERIFICATION = ("getScheduledPosts", "getScheduledPosts:post_id", "connector-readback")
+_HTTP_ONLY = re.compile(r"^\s*(HTTP\s*)?[1-5]\d{2}\b", re.IGNORECASE)
+
+
+def latest_batch() -> Path:
+    """The newest batch by ISO filename; a hardcoded date went stale overnight."""
+    files = sorted((ROOT / "data").glob("pinterest_submission_batch_*.json"))
+    return files[-1] if files else (ROOT / "data" / "pinterest_submission_batch_2026-11-30.json")
+
+
+BATCH = latest_batch()
 
 
 def find_item(doc: dict, n: int | None, offer_id: str | None) -> dict:
@@ -46,6 +59,8 @@ def main(argv=None) -> int:
     ap.add_argument("--n", type=int)
     ap.add_argument("--offer-id")
     ap.add_argument("--post-id")
+    ap.add_argument("--read-back-post-id",
+                    help="the id returned by getScheduledPosts; must equal --post-id")
     ap.add_argument("--response", required=True)
     ap.add_argument("--verified-by", required=True)
     ap.add_argument("--not-created", action="store_true",
@@ -59,6 +74,38 @@ def main(argv=None) -> int:
     offer_id = item.get("ledger_offer_id") or str(item["offer_id"]).lower()
 
     if not a.not_created:
+        # Guard 1: a creation needs a real read-back id, not a blank one.
+        if not str(a.post_id or "").strip():
+            print(json.dumps({"action": "refused", "kept": True,
+                              "detail": "created=true requires --post-id (the Metricool read-back id)"},
+                             ensure_ascii=False))
+            return 1
+        # Guard 2: the evidence must be a recognised read-back, not free text.
+        if str(a.verified_by or "").strip() not in ALLOWED_VERIFICATION:
+            print(json.dumps({"action": "refused", "kept": True,
+                              "detail": f"--verified-by must be one of {list(ALLOWED_VERIFICATION)}"},
+                             ensure_ascii=False))
+            return 1
+        # Guard 3: an HTTP status alone is reachability, never publication.
+        if _HTTP_ONLY.match(str(a.response or "")):
+            print(json.dumps({"action": "refused", "kept": True,
+                              "detail": "an HTTP status is not publication evidence; pass the connector reply"},
+                             ensure_ascii=False))
+            return 1
+        # Guard 4: the payload must belong to the batch item's exact offer.
+        expected = metricool._offer_id_from_call(item["call"])
+        want = str(offer_id).lower()
+        if expected and expected != want:
+            print(json.dumps({"action": "refused", "kept": True,
+                              "detail": f"payload belongs to {expected!r}, batch item is {want!r}"},
+                             ensure_ascii=False))
+            return 1
+        # Guard 5: the recorded id must match the id read back from Metricool.
+        if a.read_back_post_id and str(a.read_back_post_id).strip() != str(a.post_id).strip():
+            print(json.dumps({"action": "refused", "kept": True,
+                              "detail": f"--post-id {a.post_id!r} does not match read-back {a.read_back_post_id!r}"},
+                             ensure_ascii=False))
+            return 1
         for row in metricool.read_attempts(ledger):
             if row.get("created") and str(row.get("offer_id", "")).lower() == offer_id:
                 print(json.dumps({"action": "refused", "kept": True,

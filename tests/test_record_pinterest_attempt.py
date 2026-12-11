@@ -48,15 +48,15 @@ class TestRecordAttempt(unittest.TestCase):
         return code, json.loads(out.getvalue().strip().splitlines()[-1])
 
     def test_records_by_n_and_keeps_the_offer_id(self):
-        code, row = self.run_cli("--n", "1", "--post-id", "P1", "--response", "ok", "--verified-by", "read-back")
+        code, row = self.run_cli("--n", "1", "--post-id", "P1", "--response", "ok", "--verified-by", "getScheduledPosts")
         self.assertEqual(code, 0)
         self.assertEqual(row["action"], "recorded")
         self.assertEqual(row["offer_id"], "b14-001")
         self.assertTrue(metricool.read_attempts(self.ledger)[0]["created"])
 
     def test_refuses_a_second_created_record_for_the_same_offer(self):
-        self.run_cli("--n", "1", "--post-id", "P1", "--response", "ok", "--verified-by", "read-back")
-        code, row = self.run_cli("--offer-id", "b14-001", "--post-id", "P2", "--response", "ok", "--verified-by", "read-back")
+        self.run_cli("--n", "1", "--post-id", "P1", "--response", "ok", "--verified-by", "getScheduledPosts")
+        code, row = self.run_cli("--offer-id", "b14-001", "--post-id", "P2", "--response", "ok", "--verified-by", "getScheduledPosts")
         self.assertEqual(code, 1)
         self.assertEqual(row["action"], "refused")
         self.assertEqual(len(metricool.read_attempts(self.ledger)), 1)
@@ -66,8 +66,57 @@ class TestRecordAttempt(unittest.TestCase):
                                  "--verified-by", "connector", "--not-created")
         self.assertEqual(code, 0)
         self.assertFalse(row["created"])
-        code, _ = self.run_cli("--n", "1", "--post-id", "P9", "--response", "ok", "--verified-by", "read-back")
+        code, _ = self.run_cli("--n", "1", "--post-id", "P9", "--response", "ok", "--verified-by", "getScheduledPosts")
         self.assertEqual(code, 0)
+
+    # --- GF-PINTEREST-AUDIT-002 hardening guards (synthetic fixtures) ---------
+
+    def write_batch(self, items):
+        self.batch.write_text(json.dumps({"items": items}), encoding="utf-8")
+
+    def test_refuses_created_without_post_id(self):
+        code, row = self.run_cli("--n", "1", "--response", "ok", "--verified-by", "getScheduledPosts")
+        self.assertEqual((code, row["action"]), (1, "refused"))
+        self.assertEqual(metricool.read_attempts(self.ledger), [])
+
+    def test_refuses_created_with_blank_post_id(self):
+        code, _ = self.run_cli("--n", "1", "--post-id", "   ", "--response", "ok",
+                               "--verified-by", "getScheduledPosts")
+        self.assertEqual(code, 1)
+        self.assertEqual(metricool.read_attempts(self.ledger), [])
+
+    def test_refuses_unknown_verification_evidence(self):
+        code, _ = self.run_cli("--n", "1", "--post-id", "P1", "--response", "ok",
+                               "--verified-by", "trust me")
+        self.assertEqual(code, 1)
+        self.assertEqual(metricool.read_attempts(self.ledger), [])
+
+    def test_refuses_http_status_as_publication(self):
+        code, _ = self.run_cli("--n", "1", "--post-id", "P1", "--response", "HTTP 200 OK",
+                               "--verified-by", "getScheduledPosts")
+        self.assertEqual(code, 1)
+        self.assertEqual(metricool.read_attempts(self.ledger), [])
+
+    def test_refuses_payload_offer_mismatch(self):
+        other = dict(OFFER)
+        other["offer_id"] = "B99-999"
+        foreign = metricool.build_pinterest_review_post(
+            offer=other, board_id="1234567890123456789", when_local="2026-10-27T10:00:00",
+            tz="Europe/Paris", reviewers="founder@example.com", brand_record=BRAND, now=NOW)
+        self.write_batch([{"n": 1, "offer_id": "B14-001", "ledger_offer_id": "b14-001", "call": foreign}])
+        code, _ = self.run_cli("--n", "1", "--post-id", "P1", "--response", "ok",
+                               "--verified-by", "getScheduledPosts")
+        self.assertEqual(code, 1)
+        self.assertEqual(metricool.read_attempts(self.ledger), [])
+
+    def test_refuses_post_id_readback_mismatch(self):
+        code, _ = self.run_cli("--n", "1", "--post-id", "P1", "--read-back-post-id", "P2",
+                               "--response", "ok", "--verified-by", "getScheduledPosts")
+        self.assertEqual(code, 1)
+        self.assertEqual(metricool.read_attempts(self.ledger), [])
+
+    def test_default_batch_is_the_newest(self):
+        self.assertEqual(rpa.BATCH.name, rpa.latest_batch().name)
 
 
 if __name__ == "__main__":

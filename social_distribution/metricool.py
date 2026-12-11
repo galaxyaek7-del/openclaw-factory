@@ -151,6 +151,14 @@ def _offer_id_from_call(call: dict) -> str | None:
 
 def record_attempt(call: dict, *, created: bool, response: str, post_id=None, verified_by: str,
                    offer_id: str | None = None, attempts_path=ATTEMPTS) -> dict:
+    # A creation is a claim that Metricool returned a real post. Without a
+    # read-back id it is unverifiable, so refuse it here as a second line of
+    # defence (the CLI checks first). Fail closed, never record a phantom post.
+    if created:
+        if not str(post_id or "").strip():
+            raise ValueError("created=True requires a non-blank post_id (Metricool read-back id)")
+        if not str(verified_by or "").strip():
+            raise ValueError("created=True requires explicit verification evidence")
     row = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "fingerprint": fingerprint(call),
            "offer_id": (offer_id or _offer_id_from_call(call)),
            "blogId": call["blogId"], "date": call["date"], "approvalSystem": call["approvalSystem"],
