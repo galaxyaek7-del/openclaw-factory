@@ -138,6 +138,19 @@ def main(argv=None) -> int:
               file=sys.stderr)
         return 2
 
+    if args.live:
+        missing = []
+        if not pp._env_true(pp.LIVE_ENV):
+            missing.append(f"{pp.LIVE_ENV}=true")
+        try:
+            pp._token()
+        except Exception:
+            missing.append(f"{pp.TOKEN_ENV} set")
+        if missing:
+            print("REFUSED: live publish needs " + " and ".join(missing) + " in .env; "
+                  "nothing was posted.", file=sys.stderr)
+            return 2
+
     dry_run = not args.live
     gate = None
     if not dry_run:

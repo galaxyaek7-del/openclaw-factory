@@ -215,6 +215,8 @@ def test_cli_live_requires_confirm(tmp_path, monkeypatch):
 def test_cli_live_success_updates_queue(tmp_path, monkeypatch):
     q = tmp_path / "q.json"
     _write_queue(q, [_queue_item(), _queue_item(offer_id="B14-006")])
+    monkeypatch.setattr(pp, "_env_true", lambda name: True)
+    monkeypatch.setattr(pp, "_token", lambda: "t")
     monkeypatch.setattr(pp, "post_pin", lambda pin, **kw: {
         "ok": True, "status": "PUBLISHED", "pin_id": "777", "url": "https://www.pinterest.com/pin/777/",
     })
@@ -226,3 +228,16 @@ def test_cli_live_success_updates_queue(tmp_path, monkeypatch):
     assert len(published) == 1
     assert published[0]["pinterest_pin_id"] == "777"
     assert published[0]["offer_id"] == "B13-001"
+
+
+def test_cli_live_refuses_early_when_gate_or_token_missing(tmp_path, monkeypatch, capsys):
+    q = tmp_path / "q.json"
+    _write_queue(q, [_queue_item()])
+    called = {"n": 0}
+    monkeypatch.setattr(pp, "post_pin", lambda *a, **k: called.__setitem__("n", called["n"] + 1))
+    monkeypatch.setattr(pp, "_env_true", lambda name: False)
+    rc = cli.main(["--next", "1", "--live", "--confirm-live", "--queue", str(q),
+                   "--ledger", str(tmp_path / "l.jsonl")])
+    err = capsys.readouterr().err
+    assert rc == 2 and called["n"] == 0
+    assert "PINTEREST_LIVE_PUBLISH" in err and "nothing was posted" in err

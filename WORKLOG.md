@@ -442,3 +442,12 @@
 - **اختبار:** `tests/test_mcp_readonly_server.py` — ربط المسار في setUp + تأكيد `{"success":1,"failed":1}` مع تجاهل صف غير محاولة؛ 20 passed/1 skipped.
 - **البوابة:** `python 1103/0 in 90 files; node 35/35`.
 - **لا نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
+
+### 2026-12-11 (جولة 39 — التحقق من مسارَي النشر والبيع + preflight واضح للنشر الحيّ)
+
+- **النشر (Pinterest):** فحص جاف `--check` على الطابور الحقيقي: `selected 89 | dry-run 89 | blocked 0 | failed 0` (لوحة/عنوان/وصف/روابط https سليمة). **الحيّ محجوب فقط** بغياب `PINTEREST_ACCESS_TOKEN` و`PINTEREST_LIVE_PUBLISH` في `.env`.
+- **مسار البيع (تحقق):** `factory_loop → POST /api/sales/poll → server.js يطلق poll_sales.py → main()` يشغّل `poll_sales()` + `reconcile_ledger_to_finance()`، فيُكتب `sales_ledger.jsonl` **و**`finance_data.json` → `demand_gate.SALE` يقرأه. **لا فجوة** (record_sale وحده لا يكتب finance، لكن main() يسوّي).
+- **إصلاح مسار:** `scripts/pinterest_publish.py` يرفض مبكرًا في وضع `--live` إذا نقصت البوابة/التوكن (رسالة واحدة تسمّي الناقص، exit 2، بلا نشر وبلا سطر BLOCKED لكل عنصر).
+- **اختبار:** +1 (رفض مبكر) + تحديث مسار النجاح ليطابق الـpreflight؛ 23/23.
+- **البوابة:** `python 1104/0 in 90 files; node 35/35`.
+- **لا نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
