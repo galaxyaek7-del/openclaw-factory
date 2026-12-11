@@ -495,3 +495,11 @@
 - **المسار المباشر:** `pinterest_publish.py --all` dry-run = 89 READY (يتطلب `PINTEREST_ACCESS_TOKEN` + `PINTEREST_LIVE_PUBLISH=true`).
 - **الحالة:** المساران مسلَّحان؛ يتبقى إرسال بشري معتمد + مشترٍ حقيقي. **لا نشر/بيع/إنفاق؛ `FIRST_SALE_VERIFIED = 0`.**
 - ملف الدفعة ناتج تشغيلي غير متتبَّع، لم يُلتزم.
+
+### 2026-12-11 (جولة 45 — تصليب مُسجِّل محاولات Pinterest fail-closed)
+
+- **الأمر:** GF-PINTEREST-AUDIT-002 (قراءة فقط، ثم تصليب بموافقة المؤسس).
+- **مطبَّق (efecd546):** metricool.record_attempt يرفض created بلا post_id/دليل؛ CLI يضيف 5 حرّاس: post-id غير فارغ، verified-by من قائمة، رفض HTTP-status كدليل نشر، مطابقة هوية الحمولة/utm مع بند الدفعة، و--read-back-post-id == --post-id. الدفعة الافتراضية أصبحت الأحدث لا 2026-11-30.
+- **اختبارات:** 56 passed (منها 8/8 كانت 6 فاشلة) + 70 passed/26 subtests للبوابات.
+- **تناقض موثَّق بلا تغيير:** .env فيه FACTORY_LIVE_PUBLISH=TRUE (يخالف «الآمن=false»)؛ PINTEREST_LIVE_PUBLISH غائب → النشر المباشر محجوب.
+- **لا نشر/جدولة/كتابة Metricool/تعديل سجل أو env؛ لا push. FIRST_SALE_VERIFIED = 0.**
