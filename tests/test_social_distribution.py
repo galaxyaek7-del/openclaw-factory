@@ -220,6 +220,14 @@ class TestScenarios(Base):
         self.assertTrue(r["duplicate"])
         self.assertEqual(sum(1 for c in self.t.calls if c[0] == "publish"), 1)
 
+    def test_10b_identical_link_in_bio_text_new_campaign_is_new_job(self):
+        o = product()
+        j1 = self.jobs.add_draft(self.draft(o, "tiktok", campaign="gf-test-202610"))
+        j2 = self.jobs.add_draft(self.draft(o, "tiktok", campaign="gf-test-202611"))
+        self.assertNotEqual(j1, j2)
+        self.assertEqual(self.jobs.job(j2)["campaign"], "gf-test-202611")
+        self.assertEqual(self.jobs.add_draft(self.draft(o, "tiktok", campaign="gf-test-202611")), j2)
+
     def test_11_partial_multi_platform_failure_is_isolated(self):
         o = product()
         self.jobs.adapters["linkedin"] = campaigns.Adapter("linkedin", transport=FakeTransport(fail=[campaigns.PermissionDenied("no")]),
@@ -443,3 +451,35 @@ class TestRegressions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_unpublished_duplicate_title_does_not_block_the_published_listing():
+    reg = {"generated_at": "x", "products": [
+        {"internal_id": "LIVE-1", "external_ids": {"gumroad": "g1"}, "title": "Reset Playbook", "price_cents": 1500,
+         "published": True, "url": "https://shop.example.com/l/a", "sales_count": 0, "manifest": "m",
+         "primary_state": "PUBLIC_LISTING_VERIFIED"},
+        {"internal_id": "DRAFT-2", "external_ids": {"gumroad": "g2"}, "title": "Reset Playbook", "price_cents": 1500,
+         "published": False, "url": "https://shop.example.com/l/b", "sales_count": 0, "manifest": "m",
+         "primary_state": "UPLOAD_COMPLETED"},
+    ]}
+    live = [{"id": "g1", "description": DESC, "tags": [], "currency": "usd"},
+            {"id": "g2", "description": DESC, "tags": [], "currency": "usd"}]
+    got = {o["offer_id"]: o for o in offers.product_offers(reg, live)}
+    assert got["LIVE-1"]["eligibility"]["status"] == "ELIGIBLE"
+    assert not any("duplicate" in x for x in got["LIVE-1"]["eligibility"]["reasons"])
+
+
+def test_two_published_duplicate_titles_are_still_flagged():
+    reg = {"generated_at": "x", "products": [
+        {"internal_id": "P-1", "external_ids": {"gumroad": "g1"}, "title": "Same Title", "price_cents": 100,
+         "published": True, "url": "https://shop.example.com/l/a", "sales_count": 0, "manifest": "m",
+         "primary_state": "PUBLIC_LISTING_VERIFIED"},
+        {"internal_id": "P-2", "external_ids": {"gumroad": "g2"}, "title": "Same Title", "price_cents": 100,
+         "published": True, "url": "https://shop.example.com/l/b", "sales_count": 0, "manifest": "m",
+         "primary_state": "PUBLIC_LISTING_VERIFIED"},
+    ]}
+    live = [{"id": "g1", "description": DESC, "tags": [], "currency": "usd"},
+            {"id": "g2", "description": DESC, "tags": [], "currency": "usd"}]
+    got = offers.product_offers(reg, live)
+    assert all(o["eligibility"]["status"] == "NEEDS_REVIEW" for o in got)
+    assert all(any("duplicate live title" in x for x in o["eligibility"]["reasons"]) for o in got)

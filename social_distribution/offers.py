@@ -104,9 +104,12 @@ def delivery_issues(root=ROOT) -> dict:
 
 def product_offers(registry: dict, live: list, delivery: dict | None = None) -> list:
     by_gid = {p["id"]: p for p in live or []}
+    # Only LIVE listings can duplicate a live title: an UNPUBLISHED draft twin
+    # must not put a published product into NEEDS_REVIEW (2026-12-11).
     titles = {}
     for r in registry.get("products", []):
-        titles.setdefault(r["title"].strip().lower(), []).append(r["internal_id"])
+        if r.get("published"):
+            titles.setdefault(r["title"].strip().lower(), []).append(r["internal_id"])
     out = []
     for r in registry.get("products", []):
         gid = (r.get("external_ids") or {}).get("gumroad")
@@ -125,7 +128,7 @@ def product_offers(registry: dict, live: list, delivery: dict | None = None) -> 
         if slug and slug in (delivery or {}):
             d = delivery[slug]
             block.append(f"delivery audit ({d['report']}): {', '.join(d['issues'])}; repair before promoting")
-        if len(titles[r["title"].strip().lower()]) > 1:
+        if r.get("published") and len(titles[r["title"].strip().lower()]) > 1:
             review.append(f"duplicate live title shared with {sorted(titles[r['title'].strip().lower()])}")
         out.append({
             "offer_id": r["internal_id"], "arm": "digital_products", "type": "digital_product",
