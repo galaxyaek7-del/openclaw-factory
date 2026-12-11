@@ -132,9 +132,47 @@ def test_report_includes_all_four_stages(tmp_path, monkeypatch):
     monkeypatch.setattr(f, "REGISTRY", reg)
     monkeypatch.setattr(f, "QUEUE", q)
     monkeypatch.setattr(f, "PUBLISH_LEDGER", led)
+    offers = tmp_path / "off.json"
+    offers.write_text(json.dumps({"offers": []}), encoding="utf-8")
+    monkeypatch.setattr(f, "OFFERS", offers)
     r = f.report(today=date(2026, 12, 11))
     st = r["stages"]
     assert st["production"]["published"] == 1 and st["production"]["products_total"] == 2
     assert st["publishing"]["ready"] == 1 and st["publishing"]["direct_publish_success"] == 1
     assert st["selling"]["sales"] == 1
-    assert "monitoring" in st
+    assert "monitoring" in st and "coverage" in st
+
+def _cov_files(tmp_path, reg, offers, queue):
+    r = tmp_path / "reg.json"; r.write_text(json.dumps({"products": reg}), encoding="utf-8")
+    o = tmp_path / "off.json"; o.write_text(json.dumps({"offers": offers}), encoding="utf-8")
+    q = tmp_path / "q.json"; q.write_text(json.dumps({"items": queue}), encoding="utf-8")
+    return r, o, q
+
+
+def test_catalog_pin_coverage_joins_urls_and_excludes_rejected(tmp_path):
+    reg = [{"internal_id": "A", "url": "https://g/l/a/", "published": True},
+           {"internal_id": "B", "url": "https://g/l/b", "published": True},
+           {"internal_id": "C", "url": "https://g/l/c", "published": True},
+           {"internal_id": "D", "url": "https://g/l/d", "published": False}]
+    offers = [{"offer_id": "A", "url": "https://g/l/a"},
+              {"offer_id": "B", "url": "https://g/l/b?x=1"},
+              {"offer_id": "C", "url": "https://g/l/c"}]
+    queue = [{"offer_id": "A", "status": "READY"},
+             {"offer_id": "B", "status": "HELD_MANUAL_POST"},
+             {"offer_id": "C", "status": "REJECTED"}]
+    r, o, q = _cov_files(tmp_path, reg, offers, queue)
+    c = f.catalog_pin_coverage(r, o, q)
+    assert c["published_total"] == 3 and c["covered"] == 2 and c["gap"] == 1 and c["no_offer"] == 0
+    assert c["gaps"][0]["offer_id"] == "C"
+
+
+def test_catalog_pin_coverage_counts_product_without_offer(tmp_path):
+    reg = [{"internal_id": "X", "url": "https://g/l/x", "published": True}]
+    r, o, q = _cov_files(tmp_path, reg, [], [])
+    c = f.catalog_pin_coverage(r, o, q)
+    assert c["published_total"] == 1 and c["no_offer"] == 1 and c["covered"] == 0 and c["gap"] == 0
+
+
+def test_catalog_pin_coverage_missing_source_is_none_not_zero(tmp_path):
+    c = f.catalog_pin_coverage(tmp_path / "nope.json", tmp_path / "nope2.json", tmp_path / "nope3.json")
+    assert c["published_total"] is None and c["covered"] is None

@@ -425,3 +425,12 @@
 - **اختبار:** `tests/test_funnel_report.py` +4 (catalog، pipeline، غياب الملف=None، report يشمل الطبقات الأربع)؛ 15/15.
 - **البوابة:** `python 1100/0 in 90 files; node 35/35`.
 - **لم يُنفَّذ نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
+
+### 2026-12-11 (جولة 37 — جسر الإنتاج↔النشر: تغطية المنتجات المنشورة بالـpins)
+
+- **تحقق قبل الكود:** ربط `registry.url ↔ offer.url ↔ queue.offer_id` يعيد بدقة 116 منشورًا، 115 مغطى، فجوة 1 = `GR-ab323215ab` (مطابق للتدقيق اليدوي) — لذلك شُحن.
+- **دالة:** `catalog_pin_coverage()` في `scripts/funnel_report.py`: تطبيع الـURL، استبعاد `REJECTED`، وحساب `covered/gap/no_offer`؛ `None` عند غياب أي مصدر لا صفر.
+- **الربط الظاهر:** `report()["stages"]["coverage"]` + سطر STAGES: `coverage 115/116 (gap 1)`.
+- **اختبار:** +3 (join/تطبيع URL، منتج بلا عرض، مصدر ناقص=None)؛ 18/18.
+- **البوابة:** `python 1103/0 in 90 files; node 35/35`.
+- **لا نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.

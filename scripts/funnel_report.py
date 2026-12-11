@@ -28,6 +28,7 @@ INTAKE = ROOT / "data" / "connector_intake.jsonl"
 QUEUE = ROOT / "data" / "pinterest_queue.json"
 PUBLISH_LEDGER = ROOT / "data" / "pinterest_publish_ledger.jsonl"
 REGISTRY = ROOT / "data" / "product_registry.json"
+OFFERS = ROOT / "data" / "distribution_offers.json"
 
 
 def pin_counts(ledger=LEDGER, today=None):
@@ -140,6 +141,47 @@ def pinterest_pipeline(queue_path=None, ledger_path=None):
     return counts
 
 
+def _norm_url(u):
+    return (u or "").strip().split("?")[0].rstrip("/")
+
+
+def catalog_pin_coverage(registry_path=None, offers_path=None, queue_path=None):
+    """Production<->publishing bridge: published products whose Gumroad URL has no
+    live pin (READY/HELD_MANUAL_POST/PUBLISHED). Joins registry.url to offer.url,
+    then offer.offer_id to queue.offer_id. With intact data it reproduces the
+    audited 115/116; counts are None (not 0) when a source is missing, never a guess."""
+    registry_path = Path(registry_path) if registry_path else REGISTRY
+    offers_path = Path(offers_path) if offers_path else OFFERS
+    queue_path = Path(queue_path) if queue_path else QUEUE
+    try:
+        prods = json.loads(registry_path.read_text(encoding="utf-8")).get("products") or []
+        offers = json.loads(offers_path.read_text(encoding="utf-8")).get("offers") or []
+        items = json.loads(queue_path.read_text(encoding="utf-8")).get("items") or []
+    except (OSError, ValueError):
+        return {"published_total": None, "covered": None, "gap": None, "no_offer": None,
+                "gaps": [], "source": "registry/offers/queue (unavailable)"}
+    url2oid = {}
+    for o in offers:
+        url2oid[_norm_url(o.get("url"))] = o.get("offer_id")
+    live = {it.get("offer_id") for it in items
+            if str(it.get("status")) in {"READY", "HELD_MANUAL_POST", "PUBLISHED"}}
+    published = [p for p in prods if p.get("published") is True]
+    covered = gap = no_offer = 0
+    gaps = []
+    for p in published:
+        oid = url2oid.get(_norm_url(p.get("url")))
+        if oid is None:
+            no_offer += 1
+        elif oid in live:
+            covered += 1
+        else:
+            gap += 1
+            gaps.append({"offer_id": oid, "internal_id": p.get("internal_id"), "title": p.get("title")})
+    return {"published_total": len(published), "covered": covered, "gap": gap,
+            "no_offer": no_offer, "gaps": gaps,
+            "source": "registry.url <-> offer.url <-> queue.offer_id"}
+
+
 def judge(criteria, today, clicks, sales, measured):
     out = []
     for c in criteria.get("checkpoints", []):
@@ -178,6 +220,7 @@ def report(today=None):
     stages = {
         "production": catalog_counts(),
         "publishing": pinterest_pipeline(),
+        "coverage": catalog_pin_coverage(),
         "selling": {"sales": sales, "source": "demand_gate SALE signal"},
         "monitoring": {"pin_clicks_measured": measured,
                        "source": "connector_intake (Metricool); site visits not measured"},
@@ -196,10 +239,13 @@ def main(argv=None):
     L = [f"FUNNEL {r['as_of']}: pins scheduled {r['pins_scheduled_total']} (due {r['pins_due_by_today']}), measured pin clicks {r['pin_outbound_clicks']} "
          f"(measured={r['pin_clicks_measured']}), sales {r['sales']}, site visits {r['site_visits']}"]
     pr, pu = r["stages"]["production"], r["stages"]["publishing"]
+    cv = r["stages"]["coverage"]
+    cov = (f" | coverage {cv['covered']}/{cv['published_total']} (gap {cv['gap']})"
+           if cv.get("published_total") is not None else " | coverage UNKNOWN")
     L.append(f"  STAGES: products {pr['published']}/{pr['products_total']} published | "
              f"pins ready {pu['ready']}, held {pu['held_manual']}, rejected {pu['rejected']}, published {pu['published']}, "
-             f"direct-posted {pu['direct_publish_success']} (failed {pu['direct_publish_failed']}) | "
-             f"sales {r['sales']} | clicks_measured {r['pin_clicks_measured']}")
+             f"direct-posted {pu['direct_publish_success']} (failed {pu['direct_publish_failed']})"
+             f"{cov} | sales {r['sales']} | clicks_measured {r['pin_clicks_measured']}")
     for c in r["checkpoints"]:
         L.append(f"  {c['id']} {c['date']}: {c['verdict']}" + (f" ({c['days_left']} days)" if "days_left" in c else ""))
     sys.stdout.buffer.write(("\n".join(L) + "\n").encode("utf-8"))
