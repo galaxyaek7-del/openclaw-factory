@@ -334,6 +334,7 @@ DIST_DASHBOARD = ROOT / "data" / "distribution_dashboard.json"
 PINTEREST_QUEUE = ROOT / "data" / "pinterest_queue.json"
 METRICOOL_BRAND = ROOT / "data" / "metricool_brand.json"
 METRICOOL_ATTEMPTS = ROOT / "data" / "metricool_submissions.jsonl"
+PINTEREST_PUBLISH_LEDGER = ROOT / "data" / "pinterest_publish_ledger.jsonl"
 VIDEO_PROJECTS = ROOT / "video_studio" / "projects"
 VIDEO_OUTPUT = ROOT / "video_studio" / "output"
 
@@ -407,6 +408,23 @@ def tool_pinterest_queue_status(args):
                 continue
     except FileNotFoundError:
         pass
+    direct = {"success": 0, "failed": 0}
+    try:
+        for line in PINTEREST_PUBLISH_LEDGER.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("{"):
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if row.get("event_type") != "pin_attempt":
+                continue
+            if row.get("status") == "SUCCESS":
+                direct["success"] += 1
+            elif row.get("status") == "FAILED":
+                direct["failed"] += 1
+    except FileNotFoundError:
+        pass
     items = q.get("items") or []
     nxt = next((i for i in items if i.get("status") == "READY"), None)
     return {"status": "OK", "generated_at": q.get("generated_at"), "age_seconds": _age_s(q.get("generated_at")),
@@ -417,7 +435,8 @@ def tool_pinterest_queue_status(args):
             "metricool": {"brand_label": brand.get("label"), "connected_networks": sorted(brand.get("connected_networks") or {}),
                           "post_creation": brand.get("post_creation")},
             "submissions": {"attempts": len(attempts), "created": sum(1 for a in attempts if a.get("created") is True)},
-            "note": "a post counts as created only after a getScheduledPosts read-back; this tool never calls Metricool"}
+            "direct_publisher": direct,
+            "note": "a post counts as created only after a getScheduledPosts read-back; direct_publisher counts the direct API v5 ledger; this tool never calls Metricool or Pinterest"}
 
 
 def tool_video_studio_status(args):

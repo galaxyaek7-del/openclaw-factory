@@ -305,6 +305,10 @@ class TestFactoryStateTools(unittest.TestCase):
                          "items": [{"offer_id": "B14-001", "status": "BLOCKED_NO_BOARD", "when_local": "2026-10-27T10:00:00",
                                     "call": {"reviewers": "founder@example.com", "info": "{}"}}]})
         w("brand.json", {"label": "galaxyaek7", "connected_networks": {"pinterest": "p", "tiktok": "t"}, "post_creation": "BLOCKED_NEEDS_BOARD"})
+        (self.d / "publish_ledger.jsonl").write_text(
+            json.dumps({"event_type": "pin_attempt", "status": "SUCCESS"}) + "\n" +
+            json.dumps({"event_type": "pin_attempt", "status": "FAILED"}) + "\n" +
+            json.dumps({"event_type": "other", "status": "SUCCESS"}) + "\n", encoding="utf-8")
         # 2026-11-18 agent-facing readers: hermetic temp sources, no health probe.
         w("state.json", {"updated_at": "2026-10-24T00:00:00+00:00", "current_task": {},
                           "last_successful_checkpoint": {"stage": "learning", "at": "2026-10-24T00:00:00+00:00"}})
@@ -321,6 +325,7 @@ class TestFactoryStateTools(unittest.TestCase):
                         mock.patch.object(S, "PINTEREST_QUEUE", self.d / "queue.json"),
                         mock.patch.object(S, "METRICOOL_BRAND", self.d / "brand.json"),
                         mock.patch.object(S, "METRICOOL_ATTEMPTS", self.d / "attempts.jsonl"),
+                        mock.patch.object(S, "PINTEREST_PUBLISH_LEDGER", self.d / "publish_ledger.jsonl"),
                         mock.patch.object(S, "VIDEO_PROJECTS", self.d / "projects"),
                         mock.patch.object(S, "VIDEO_OUTPUT", self.d / "output"),
                         mock.patch.object(S, "FACTORY_STATE", self.d / "state.json"),
@@ -347,6 +352,7 @@ class TestFactoryStateTools(unittest.TestCase):
         self.assertNotIn("missing_credentials", d["platforms"]["x"])          # credential names are not repeated
         _, q = self.call("pinterest_queue_status")
         self.assertEqual((q["board_found"], q["summary"], q["submissions"]), (False, {"BLOCKED_NO_BOARD": 1}, {"attempts": 0, "created": 0}))
+        self.assertEqual(q["direct_publisher"], {"success": 1, "failed": 1})   # direct API v5 ledger, non-attempt rows ignored
         self.assertNotIn("founder@example.com", json.dumps(q))                  # the post bodies stay in the file
         _, v = self.call("video_studio_status")
         self.assertEqual(v["videos"], [])

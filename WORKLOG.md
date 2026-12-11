@@ -434,3 +434,11 @@
 - **اختبار:** +3 (join/تطبيع URL، منتج بلا عرض، مصدر ناقص=None)؛ 18/18.
 - **البوابة:** `python 1103/0 in 90 files; node 35/35`.
 - **لا نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
+
+### 2026-12-11 (جولة 38 — ربط الناشر المباشر بأداة المراقبة gf_readonly)
+
+- **الفجوة:** `gf_readonly.pinterest_queue_status` كان يعرض طابور Metricool فقط ولا يرى ناشر API v5 المباشر (`pinterest_publish_ledger.jsonl`).
+- **الربط:** الأداة تقرأ السجل الآن (قراءة فقط، متسامحة مع غياب الملف) وتضيف `direct_publisher: {success, failed}` (تستبعد الصفوف غير `pin_attempt`). الوصف يوضّح أنها لا تتصل بـMetricool/Pinterest.
+- **اختبار:** `tests/test_mcp_readonly_server.py` — ربط المسار في setUp + تأكيد `{"success":1,"failed":1}` مع تجاهل صف غير محاولة؛ 20 passed/1 skipped.
+- **البوابة:** `python 1103/0 in 90 files; node 35/35`.
+- **لا نشر حيّ/بيع/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
