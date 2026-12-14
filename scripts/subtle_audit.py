@@ -90,11 +90,29 @@ def check_registry(root=ROOT):
     drift = reg.get("drift") or reg.get("drifts") or []
     if isinstance(drift, dict):
         drift = [{"kind": k, "detail": v} for k, v in drift.items()]
+    # 2026-12-14: product_registry.drift() carries inventories as well as
+    # contradictions. Gumroad itself reports the 21 unpublished drafts as
+    # published=false (scripts/verify_registry_publication.py: 21/21
+    # CONFIRMED_UNPUBLISHED), so "unpublished_on_platform" agrees with the
+    # platform; zero sales past the threshold is a demand signal; QA-passed
+    # rows not listed are an approval backlog. Reporting any of them as MEDIUM
+    # "drift" told the reader to edit the source for a state that is correct.
+    consistent = {"unpublished_on_platform"}
+    demand = {"published_zero_sales_past_threshold"}
+    backlog = {"qa_passed_not_listed"}
     for d in drift[:8]:
         if isinstance(d, dict) and not d.get("detail"):
             continue  # an empty drift list is agreement, not a finding
         kind = d.get("kind") if isinstance(d, dict) else str(d)
-        out.append(F("MEDIUM", "registry", f"registry drift: {kind}: {str(d.get('detail') if isinstance(d, dict) else '')[:140]}", "see product_registry.run(); fix the source, not the registry"))
+        detail = str(d.get("detail") if isinstance(d, dict) else "")[:140]
+        if kind in consistent:
+            continue
+        if kind in demand:
+            out.append(F("INFO", "registry", f"published, zero sales past threshold: {detail}", "demand/reality signal; do not edit the registry"))
+        elif kind in backlog:
+            out.append(F("INFO", "registry", f"QA-passed products not listed: {detail}", "review for approval; not a registry error"))
+        else:
+            out.append(F("MEDIUM", "registry", f"registry drift: {kind}: {detail}", "see product_registry.run(); fix the source, not the registry"))
     states = Counter(p.get("primary_state") for p in reg.get("products", []))
     if states.get("UPLOAD_COMPLETED", 0) > 0:
         out.append(F("INFO", "registry", f"{states['UPLOAD_COMPLETED']} products are UPLOAD_COMPLETED (uploaded, never verified public): old test/held listings", "decide per product: verify, unpublish or leave"))

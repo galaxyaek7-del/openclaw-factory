@@ -511,3 +511,11 @@
 - **جولة الطبيب:** المتبقي: إنعاش المُدخِل (يتطلب جلسة موصِّل غير متاحة هنا) وC2 (Metricool 401 → نقرات الدبابيس غير مقيسة). `research_chain_daily` فشل مرة واحدة وتعافى؛ لا خطوات فاشلة الآن.
 - **Pinterest:** الدفعة القديمة `2026-12-11` صارت **NO-GO** (3 مواعيد فاتت)؛ أُعيد البناء → `data/pinterest_submission_batch_2026-12-14.json` = 10 pins (12-15..12-24)، 0 تخطٍّ، **صور 10/10 HTTP 200**، **وجهات 10/10 OK** (HTTP 200 + InStock + السعر مطابق)، `--check` = **GO**. الملف ناتج تشغيلي غير متتبَّع.
 - **لا نشر/جدولة/كتابة Metricool/إنفاق**؛ يتبقى إرسال مؤسس معتمد (token + live) ثم مشترٍ حقيقي؛ `FIRST_SALE_VERIFIED = 0`.
+
+### 2026-12-14 (جولة 47 — تنظيف إنذارات التدقيق الكاذبة بعد تحقق Gumroad الحيّ)
+
+- **تحقق قراءة فقط (Gumroad GET /v2/products/:id):** الـ21 قائمة `UPLOAD_COMPLETED` كلها **CONFIRMED_UNPUBLISHED** (السجل والمنصة متطابقان؛ لا انحراف). `data/listing_health.json` (07:00Z): **116 قائمة حيّة، 0 ملاحظات**.
+- **إصلاح `scripts/subtle_audit.py::check_registry`:** لم يعد يعرض `unpublished_on_platform` (مسودات متطابقة مع المنصة) ولا `qa_passed_not_listed` كانحراف MEDIUM؛ صفريّ المبيعات صار INFO «إشارة طلب» لا «انحراف سجل». السبب: رسالة MEDIUM كانت تطلب تعديل المصدر لحالة صحيحة.
+- **اختبار:** +1 (`test_drafts_and_zero_sales_are_not_registry_drift`) → **17 passed** في `test_subtle_audit` و`test_doctor_round`.
+- **الطبيب:** الوسائط 5→3، والمتبقي كله خارج صلاحيتي: تكرار دبابيس مقصود، جدول ينتهي حتى إرسال مؤسس، ومُدخِل بلا جلسة موصِّل.
+- **لا نشر/جدولة/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.

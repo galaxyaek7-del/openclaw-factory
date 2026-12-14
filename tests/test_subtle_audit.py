@@ -15,6 +15,25 @@ def test_empty_drift_is_not_a_finding(tmp_path):
     assert len(f) == 1 and "duplicate_live_titles" in f[0]["what"]
 
 
+def test_drafts_and_zero_sales_are_not_registry_drift(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "product_registry.json").write_text(json.dumps({
+        "drift": {
+            "unpublished_on_platform": ["GR-1", "GR-2"],
+            "published_zero_sales_past_threshold": ["B13-001"],
+            "qa_passed_not_listed": ["B99-001"],
+            "catalog_rows_not_live": ["GR-X"],
+        },
+        "products": [],
+    }), encoding="utf-8")
+    f = a.check_registry(tmp_path)
+    assert all("unpublished_on_platform" not in x["what"] for x in f)
+    assert not any(x["severity"] == "MEDIUM" and "zero sales" in x["what"] for x in f)
+    assert any(x["severity"] == "INFO" and "zero sales past threshold" in x["what"] for x in f)
+    assert any(x["severity"] == "INFO" and "QA-passed products not listed" in x["what"] for x in f)
+    assert any(x["severity"] == "MEDIUM" and "catalog_rows_not_live" in x["what"] for x in f)
+
+
 def test_double_scheduled_pin_and_over_cap_day_are_high(tmp_path):
     (tmp_path / "data").mkdir()
     rows = [{"offer_id": "A", "scheduled_for": "2026-11-20"}] * 2 + [{"offer_id": f"P{i}", "scheduled_for": "2026-11-21"} for i in range(6)]
