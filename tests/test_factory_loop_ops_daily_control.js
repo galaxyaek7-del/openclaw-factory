@@ -21,9 +21,24 @@ function fakeScript(body) {
 }
 
 test('daily gate: skips when the dated ops record already exists', async () => {
-  const r = await fl.maybeRunDailyOpsControl(new Date('2026-10-17T12:00:00Z'));
-  assert.equal(r.action, 'none');
-  assert.match(r.detail, /2026-10-17\.json/);
+  // The record lives at a fixed repo path and is not committed (runtime data),
+  // so a clean CI checkout has none. Create a non-transient fixture when
+  // absent and remove it afterwards; use the real record when it exists.
+  const datedPath = path.join(__dirname, '..', 'data', 'ops_daily', '2026-10-17.json');
+  const existed = fs.existsSync(datedPath);
+  if (!existed) {
+    fs.mkdirSync(path.dirname(datedPath), { recursive: true });
+    fs.writeFileSync(datedPath, JSON.stringify({
+      date: '2026-10-17', labels: { website: 'HOLD' }, findings: [],
+    }));
+  }
+  try {
+    const r = await fl.maybeRunDailyOpsControl(new Date('2026-10-17T12:00:00Z'));
+    assert.equal(r.action, 'none');
+    assert.match(r.detail, /2026-10-17\.json/);
+  } finally {
+    if (!existed) fs.unlinkSync(datedPath);
+  }
 });
 
 test('assessed: parses real probe output and surfaces the overall label', async () => {
