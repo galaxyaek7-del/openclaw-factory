@@ -1,7 +1,7 @@
 // Daily operational checks (Phase 10C — Operations Automation & CI/CD
 // Pipeline). Read-only — never mutates anything. Checks the REAL,
-// already-running factory where that's safe to do (only unauthenticated,
-// GET-only endpoints: /api/dashboard), plus local file-based checks that
+// already-running factory where that's safe to do (only the unauthenticated,
+// GET-only /health probe), plus local file-based checks that
 // need no network access at all. Never wired to run on a schedule by
 // this session (this factory's "no scheduler" principle, CLAUDE.md) —
 // a standalone tool for a human (or the founder's own OS task
@@ -26,7 +26,7 @@ function report(name, status, detail) {
 
 async function checkServerAvailability() {
   try {
-    const res = await fetch(`${baseUrl}/api/dashboard`, { signal: AbortSignal.timeout(5000) });
+    const res = await fetch(`${baseUrl}/health`, { signal: AbortSignal.timeout(5000) });
     const contentType = res.headers.get('content-type') || '';
     if (contentType.includes('text/html')) {
       // A real, previously-undetected failure mode: the request reached
@@ -38,7 +38,7 @@ async function checkServerAvailability() {
     }
     if (!res.ok) return report('Server availability', 'error', `HTTP ${res.status}`);
     const body = await res.json();
-    const status = body.health?.status || 'unknown';
+    const status = body.status || 'unknown';
     report('Server availability', status === 'critical' ? 'warn' : 'ok', `reachable, real health status: ${status}`);
   } catch (err) {
     report('Server availability', 'error', `unreachable: ${err.message}`);
