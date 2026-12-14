@@ -211,16 +211,16 @@ jobs:
       # as their own steps below to keep the fast pure-unit set from blocking
       # on a full server boot.
       - name: JS batch 1 of 19
-        run: node scripts/run_js_group.js tests/test_attribution_log_bounds.js tests/test_founder_alert.js tests/test_factory_loop_heal_finance.js
+        run: node scripts/run_js_group.js tests/test_attribution_log_bounds.js tests/test_founder_alert.js tests/test_factory_loop_heal_finance.js tests/test_pending_founder_alerts.js
 
       - name: JS batch 2 of 19
-        run: node scripts/run_js_group.js tests/test_bkl002_pagevisit_receiver.js tests/test_brand_dna_preamble_consistency.js tests/test_server_error_handler.js
+        run: node scripts/run_js_group.js tests/test_bkl002_pagevisit_receiver.js tests/test_brand_dna_preamble_consistency.js tests/test_server_error_handler.js tests/test_server_error_log.js tests/test_server_error_log_wiring.js
 
       - name: JS batch 3 of 19
         run: node scripts/run_js_group.js tests/test_ceo_command_center.js tests/test_commercial_funnel.js tests/test_check_jsonl_duplication.js tests/test_click_origin_fields.js tests/test_n8n_watchdog.js tests/test_low_disk_mode.js tests/test_customer_auth.js tests/test_customer_front_door.js tests/test_gf_pageview.js tests/test_public_catalog.js tests/test_hold_policy_catalog.js tests/test_site_reachability.js tests/test_customer_site_static_fallback.js tests/test_solutions_static_fallback.js tests/test_attribution_filter.js tests/test_factory_loop_demand_gate.js tests/test_gf_outbound_utm.js tests/test_ops_retry.js tests/test_storefront_links.js
 
       - name: JS batch 4 of 19
-        run: node scripts/run_js_group.js tests/test_department_events.js tests/test_deploy_production.js tests/test_founder_controls.js tests/test_qa_engine.js tests/test_scout_brief_v2.js tests/test_umrah_agency.js tests/test_umrah_assistant.js tests/test_umrah_onboarding.js tests/test_umrah_pilot_pack.js
+        run: node scripts/run_js_group.js tests/test_department_events.js tests/test_deploy_production.js tests/test_founder_controls.js tests/test_qa_engine.js tests/test_qa_engine_path_safety.js tests/test_scout_brief_v2.js tests/test_umrah_agency.js tests/test_umrah_assistant.js tests/test_umrah_onboarding.js tests/test_umrah_pilot_pack.js
 
       - name: JS batch 5 of 19
         run: node scripts/run_js_group.js tests/test_factory_loop_arm_status_watch.js tests/test_factory_loop_autonomous_loop_closures.js tests/test_factory_loop_business_blueprint_generation.js tests/test_factory_loop_commission_opportunity_scan.js tests/test_factory_loop_daily_ai_doctor_report.js tests/test_factory_loop_daily_commercial_readiness_snapshot.js tests/test_factory_loop_daily_department_health_report.js tests/test_factory_loop_daily_evolution_queue_intake.js tests/test_factory_loop_daily_evolution_report.js tests/test_factory_loop_daily_executive_brief.js
@@ -229,7 +229,7 @@ jobs:
         run: node scripts/run_js_group.js tests/test_factory_loop_daily_growth_stage_snapshot.js tests/test_factory_loop_daily_knowledge_graph.js tests/test_factory_loop_evidence_recording_audit.js tests/test_factory_loop_freelancer_grant_resume.js tests/test_factory_loop_freelancer_state_monitor.js tests/test_factory_loop_golden.js tests/test_factory_loop_internal_token.js tests/test_factory_loop_lock.js tests/test_factory_loop_lock_identity.js tests/test_factory_loop_monthly_galaxy_evolution_report.js
 
       - name: JS batch 7 of 19
-        run: node scripts/run_js_group.js tests/test_factory_loop_notification.js tests/test_factory_loop_payment_status_check_tick.js tests/test_factory_loop_pricing_review.js tests/test_factory_loop_quarterly_annual_reviews.js tests/test_factory_loop_reality_integrity_check.js tests/test_factory_loop_resilience_monitor_tick.js tests/test_factory_loop_seo_distribution.js tests/test_factory_loop_tick_overlap.js tests/test_factory_loop_step_timing.js tests/test_factory_loop_weekly_executive_report.js tests/test_factory_loop_x_queued_post.js tests/test_factory_heartbeat_stop.js
+        run: node scripts/run_js_group.js tests/test_factory_loop_notification.js tests/test_factory_loop_payment_status_check_tick.js tests/test_factory_loop_pricing_review.js tests/test_factory_loop_quarterly_annual_reviews.js tests/test_factory_loop_reality_integrity_check.js tests/test_factory_loop_resilience_monitor_tick.js tests/test_factory_loop_seo_distribution.js tests/test_factory_loop_tick_overlap.js tests/test_factory_loop_step_timing.js tests/test_factory_loop_weekly_executive_report.js tests/test_factory_loop_x_queued_post.js tests/test_factory_heartbeat_stop.js tests/test_factory_loop_log_rotation.js tests/test_factory_loop_ops_daily_control.js
 
       - name: JS batch 8 of 19
         run: node scripts/run_js_group.js tests/test_factory_state.js
@@ -238,7 +238,7 @@ jobs:
         run: node scripts/run_js_group.js tests/test_harden_file_acls.js tests/test_health_checks.js tests/test_health_monitor.js tests/test_health_trend.js
 
       - name: JS batch 10 of 19
-        run: node scripts/run_js_group.js tests/test_index_html_xss_fix.js tests/test_infrastructure_intelligence.js tests/test_public_lead_ingest.js
+        run: node scripts/run_js_group.js tests/test_index_html_xss_fix.js tests/test_infrastructure_intelligence.js tests/test_public_lead_ingest.js tests/test_ingestion_hardening.js tests/test_run_node_script.js
 
       - name: JS batch 11 of 19
         run: node scripts/run_js_group.js tests/test_job_queue.js tests/test_jsonl.js
@@ -262,7 +262,7 @@ jobs:
         run: node scripts/run_js_group.js tests/test_recovery_log.js tests/test_restore_file_from_git.js
 
       - name: JS batch 18 of 19
-        run: node scripts/run_js_group.js tests/test_security_p1.js tests/test_self_awareness_precomputed_health.js tests/test_server_crash_handlers.js tests/test_supervisor.js tests/test_supervisor_stop_rotation.js
+        run: node scripts/run_js_group.js tests/test_security_p1.js tests/test_self_awareness_precomputed_health.js tests/test_server_crash_handlers.js tests/test_supervisor.js tests/test_supervisor_stop_rotation.js tests/test_p0_security.js tests/test_security_factory_qa_auth.js tests/test_supervisor_hang_watchdog.js
 
       - name: JS batch 19 of 19
         run: node scripts/run_js_group.js tests/test_telegram_commands.js tests/test_telegram_direct.js tests/test_trust_center.js
@@ -270,7 +270,7 @@ jobs:
       # 2026-10-23: agent runtime, handoff chains, Sensing classifier and
       # demand sensing. Fake model clients and fake network only; no Groq call.
       - name: JS batch -- agents and sensing
-        run: node scripts/run_js_group.js tests/test_agent_runtime.js tests/test_agent_chain_e2e.js tests/test_connection_status.js tests/test_trend_classifier.js tests/test_product_chain.js tests/test_demand_sensing.js
+        run: node scripts/run_js_group.js tests/test_agent_runtime.js tests/test_agent_chain_e2e.js tests/test_connection_status.js tests/test_trend_classifier.js tests/test_product_chain.js tests/test_demand_sensing.js tests/test_llm_client.js
 
       - name: Every JS test file runs in exactly one place
         run: |
