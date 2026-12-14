@@ -152,8 +152,17 @@ class Jobs:
 
     def add_draft(self, draft):
         jid = self.job_id_for(draft)
-        if self.job(jid):
-            return jid  # same content for the same offer and platform: one job
+        existing = self.job(jid)
+        # A "link in bio" script (TikTok, Instagram) has no link in its fields, so
+        # its hash is identical in a later campaign. That is a new month's post
+        # with a new tracking link, not a duplicate of the old job: scope the id
+        # to the campaign and leave the old job's state and approvals untouched.
+        if (existing and existing.get("campaign") and draft.get("campaign")
+                and existing["campaign"] != draft["campaign"]):
+            jid = "SJ-" + hashlib.sha256(f"{jid}|{draft['campaign']}".encode()).hexdigest()[:12]
+            existing = self.job(jid)
+        if existing:
+            return jid  # same content, same campaign: one job
         self._append(jid, "CONTENT_CREATED", offer_id=draft["offer_id"], arm=draft["arm"], platform=draft["platform"],
                      campaign=draft["campaign"], link=draft["link"], content_sha256=draft["content_sha256"],
                      draft=draft, offer_snapshot=draft["offer_snapshot"])
