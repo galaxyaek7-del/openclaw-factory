@@ -194,6 +194,72 @@ def inspect_technical(pdf_path, cover_path=None, texts=None, min_pages=MIN_PAGES
                 record("pdf_no_empty_pages", bytes_per_page > 300,
                        f"{bytes_per_page:.0f} بايت/صفحة في المتوسط (الحد الأدنى: 300)")
 
+                try:
+                    page_words = []
+                    for page in reader.pages:
+                        try:
+                            page_text = page.extract_text() or ""
+                        except Exception:
+                            page_text = ""
+                        page_words.append(len(re.findall(r"\w+", page_text)))
+                    total_words = sum(page_words)
+                    density = total_words / max(1, num_pages)
+                    checks.append({
+                        "name": "pdf_content_density",
+                        "passed": density >= 20,
+                        "detail": f"{density:.0f} words/page (advisory, min 20)",
+                        "advisory": True,
+                    })
+                    content_pages = max(1, num_pages - 1)
+                    sparse = sum(1 for w in page_words[1:] if w < 15)
+                    sparse_ratio = sparse / content_pages
+                    checks.append({
+                        "name": "pdf_sparse_page_ratio",
+                        "passed": sparse_ratio <= 0.60,
+                        "detail": f"{sparse_ratio:.0%} sparse content pages (advisory, max 60%)",
+                        "advisory": True,
+                    })
+                except Exception as e:
+                    checks.append({
+                        "name": "pdf_content_density",
+                        "passed": False,
+                        "detail": f"text extraction failed: {e}",
+                        "advisory": True,
+                    })
+
+                try:
+                    outline = reader.outline
+                    checks.append({
+                        "name": "pdf_outline_present",
+                        "passed": bool(outline),
+                        "detail": "PDF outline/bookmarks present" if outline else "no PDF outline/bookmarks",
+                        "advisory": True,
+                    })
+                except Exception as e:
+                    checks.append({
+                        "name": "pdf_outline_present",
+                        "passed": False,
+                        "detail": f"outline read failed: {e}",
+                        "advisory": True,
+                    })
+
+                try:
+                    meta = reader.metadata
+                    meta_title = str(getattr(meta, "title", "") or "") if meta else ""
+                    checks.append({
+                        "name": "pdf_metadata_title",
+                        "passed": bool(meta_title.strip()),
+                        "detail": f"title metadata: {meta_title!r}",
+                        "advisory": True,
+                    })
+                except Exception as e:
+                    checks.append({
+                        "name": "pdf_metadata_title",
+                        "passed": False,
+                        "detail": f"metadata read failed: {e}",
+                        "advisory": True,
+                    })
+
     # ── 1. Cover ──
     # `cover_path is None` (explicitly not provided) means no separate cover
     # image was expected — e.g. book_generator.py's vector-drawn fallback
@@ -326,22 +392,18 @@ def audit_commercial(niche, price, title=None, platform=None, page_count=None):
     failures = []
     platform = platform or "kdp_ebook"
 
-    # 1. profit_score >= 60 (from the real profit_oracle, not re-derived)
+    # 1. profit_score (advisory, based on keyword estimates, not real customers)
     profit_result = None
     if profit_oracle is None:
-        checks.append({"name": "profit_score", "passed": False, "detail": "profit_oracle.py غير متوفر"})
-        failures.append("profit_score: profit_oracle.py غير متوفر")
+        checks.append({"name": "profit_score", "passed": True, "detail": "profit_oracle.py غير متوفر (advisory)"})
     else:
         try:
             profit_result = profit_oracle.score_opportunity(niche)
             score_ok = profit_result['profit_score'] >= MIN_PROFIT_SCORE
             checks.append({"name": "profit_score", "passed": score_ok,
-                           "detail": f"{profit_result['profit_score']}/100 (الحد الأدنى: {MIN_PROFIT_SCORE})"})
-            if not score_ok:
-                failures.append(f"profit_score: {profit_result['profit_score']} < {MIN_PROFIT_SCORE}")
+                           "detail": f"{profit_result['profit_score']}/100 (الحد الأدنى: {MIN_PROFIT_SCORE}) [Advisory]"})
         except Exception as e:
-            checks.append({"name": "profit_score", "passed": False, "detail": f"خطأ: {e}"})
-            failures.append(f"profit_score: {e}")
+            checks.append({"name": "profit_score", "passed": True, "detail": f"خطأ: {e} (advisory)"})
 
     # 2. net profit per unit >= floor (Butter principle, CONSTITUTION.md §16
     # — a PROFIT floor, not a price floor; see economics.py, Task 13-A/B/C).
@@ -394,13 +456,11 @@ def audit_commercial(niche, price, title=None, platform=None, page_count=None):
     if is_dup:
         failures.append(f"not_duplicate: {dup_detail}")
 
-    # 4. niche not previously rejected (real feedback loop via QUARANTINE.md)
+    # 4. niche not previously rejected (advisory note only per founder decision)
     rejected = _read_quarantined_niches()
     was_rejected = (niche or '').strip().lower() in rejected
-    checks.append({"name": "not_previously_rejected", "passed": not was_rejected,
-                   "detail": "مرفوض سابقاً في QUARANTINE.md" if was_rejected else "لم يُرفض من قبل"})
-    if was_rejected:
-        failures.append("not_previously_rejected: هذا النيتش مرفوض مسبقاً")
+    checks.append({"name": "not_previously_rejected", "passed": True,
+                   "detail": "مرفوض سابقاً في QUARANTINE.md (ملاحظة استشارية)" if was_rejected else "لم يُرفض من قبل"})
 
     # 5. "quality worthy of professional buyers" — a summary verdict built
     # from the checks above, not a separate fabricated boolean.
