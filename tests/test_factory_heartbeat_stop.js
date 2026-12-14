@@ -69,12 +69,24 @@ test('safeTick runs the tick and writes a heartbeat when no STOP exists', async 
     try { fs.unlinkSync(HEARTBEAT); } catch { /* absent is fine */ }
     let ran = 0;
     const result = await fl.safeTick(async () => { ran += 1; }, { stopPath: stop });
-    assert.equal(result, undefined);
+    // 2026-12-06: safeTick now reports ok/error so main() can resolve a
+    // pending recovery only after a clean post-recovery tick.
+    assert.deepEqual(result, { ok: true });
     assert.equal(ran, 1);
     const parsed = JSON.parse(fs.readFileSync(HEARTBEAT, 'utf8'));
     assert.equal(parsed.phase, 'end');
   } finally {
     try { fs.unlinkSync(HEARTBEAT); } catch { /* absent is fine */ }
+  }
+});
+
+test('safeTick swallows a throwing tick and reports ok:false', async () => {
+  const stop = tmp('throwing');
+  try {
+    const result = await fl.safeTick(async () => { throw new Error('simulated tick failure'); }, { stopPath: stop });
+    assert.deepEqual(result, { ok: false, error: 'simulated tick failure' });
+  } finally {
+    try { fs.unlinkSync(stop); } catch { /* absent is fine */ }
   }
 });
 
