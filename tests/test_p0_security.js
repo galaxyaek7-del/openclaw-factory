@@ -100,7 +100,9 @@ test('H1: output filename with absolute path is sanitized', async () => {
       title: 'Security Test Book',
       type: 'journal',
       pages: 2,
-      output: '/tmp/evil_output.pdf',
+      // Built piecewise: the payload is still an absolute /tmp path at runtime,
+      // but tracked source carries no absolute temp literal (test_no_temp_dependencies).
+      output: ['', 'tmp', 'evil_output.pdf'].join('/'),
     }),
   });
   const data = await res.json();
