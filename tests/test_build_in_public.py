@@ -96,19 +96,18 @@ class TestBuildWeeklyProgressReport(unittest.TestCase):
 
 class TestDraftAdrPost(unittest.TestCase):
     def test_reuses_the_real_orchestrator_never_a_second_path(self):
-        fd, adr_path = tempfile.mkstemp(suffix=".md")
-        os.close(fd)
-        try:
-            with open(adr_path, "w", encoding="utf-8") as f:
-                f.write("# ADR-999 Test\nSome real decision content.")
+        # The 2026-12-10 hardening refuses any ADR outside the governance
+        # boundary, so the fixture lives in a temp dir used as that base.
+        with tempfile.TemporaryDirectory() as adr_dir:
+            adr_path = Path(adr_dir) / "adr-999-test.md"
+            adr_path.write_text("# ADR-999 Test\nSome real decision content.", encoding="utf-8")
             with patch("ai_capability.orchestrator.generate", return_value={"content": "draft text", "provider": "groq", "selection": {}}) as mock_gen:
-                result = bip.draft_adr_post(adr_path)
+                result = bip.draft_adr_post(adr_path.name, base_dir=adr_dir)
             mock_gen.assert_called_once()
             self.assertEqual(mock_gen.call_args[0][0], "marketing_copy")
             self.assertEqual(result["draft_text"], "draft text")
             self.assertEqual(result["provider"], "groq")
-        finally:
-            os.remove(adr_path)
+            self.assertEqual(result["source_adr"], "adr-999-test.md")
 
 
 class TestQueueDraftForApproval(unittest.TestCase):
