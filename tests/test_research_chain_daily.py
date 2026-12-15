@@ -57,6 +57,36 @@ class T(unittest.TestCase):
         self.assertFalse(r.has_trends("2026-11-07", f))
         self.assertFalse(r.has_trends("2026-11-06", f + ".missing"))
 
+    def test_main_always_prints_json_on_a_crash(self):
+        # 2026-12-07: a crash printed only a traceback, so the loop reported
+        # `Unexpected end of JSON input` and lost the cause.
+        import contextlib
+        import io
+        from unittest import mock
+        buf = io.StringIO()
+        with mock.patch.object(r, "run_once", side_effect=PermissionError("state file locked")):
+            with contextlib.redirect_stdout(buf):
+                r.main()
+        out = json.loads(buf.getvalue())
+        self.assertEqual(out["action"], "failed")
+        self.assertIn("PermissionError", out["detail"])
+        self.assertNotIn("Traceback", buf.getvalue())
+
+    def test_main_emits_ascii_json_for_non_ascii_detail(self):
+        # 2026-12-14: a brief title with U+2011 crashed the stdout write on the
+        # Windows console encoding, so the loop parsed truncated JSON.
+        import contextlib
+        import io
+        from unittest import mock
+        detail = "Break\u2011Even Calculator"
+        buf = io.StringIO()
+        with mock.patch.object(r, "run_once", return_value={"action": "ran", "detail": detail}):
+            with contextlib.redirect_stdout(buf):
+                r.main()
+        raw = buf.getvalue()
+        raw.encode("ascii")  # the loop's pipe must not depend on the console codec
+        self.assertEqual(json.loads(raw)["detail"], detail)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -94,7 +94,15 @@ def run_once(now=None, state_path=STATE, runner=None, trends_fn=None):
 
 
 def main():
-    sys.stdout.write(json.dumps(run_once(), ensure_ascii=False) + "\n")
+    try:
+        result = run_once()
+    except Exception as e:  # noqa: BLE001  the loop parses stdout as JSON: a crash must still answer
+        result = {"action": "failed", "detail": f"research chain crashed: {type(e).__name__}: {e}"[:300]}
+    # The loop parses stdout; on Windows the console encoding is not UTF-8, and a
+    # non-breaking hyphen in a brief title (U+2011) crashed this write with
+    # UnicodeEncodeError, leaving the loop with truncated JSON. ASCII-escaped JSON
+    # is valid JSON and decodes back to the same text.
+    sys.stdout.write(json.dumps(result, ensure_ascii=True) + "\n")
 
 
 if __name__ == "__main__":
