@@ -208,7 +208,7 @@
   const T = (lang, o) => (lang === 'fr' ? o.fr : lang === 'dz' ? (o.dz || o.ar) : o.ar);
   function money(n, lang, agency) {
     const s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-    return s + ' ' + agency.currency[fam(lang)];
+    return '\u2066' + s + ' ' + agency.currency[fam(lang)] + '\u2069';
   }
   function dateText(iso, lang) {
     const [y, m, d] = iso.split('-').map(Number);
@@ -217,6 +217,9 @@
   const bullets = (arr) => arr.map((x) => '• ' + x).join('\n');
   const pname = (p, lang) => p.names[fam(lang)];
   const aname = (agency, lang) => agency.name[fam(lang)];
+  const starsText = (n, lang) => (Number.isInteger(n) && n >= 1 && n <= 5
+    ? n + '★'
+    : T(lang, { ar: 'نجوم غير مؤكدة', dz: 'نجوم غير مؤكدة', fr: 'étoiles à confirmer' }));
 
   function findPackage(agency, norm) {
     for (const p of agency.packages) {
@@ -304,12 +307,12 @@
         fr: 'La formule comprend :\n' + bullets(a.includes.fr) + '\nNe comprend pas : ' + a.excludes.fr.join(', ') + '.'
       });
       if (!p) {
-        const lines = a.packages.map((x) => '• ' + pname(x, lang) + ' : ' + T(lang, { ar: 'مكة ' + x.makkah.stars + '★ على بعد ' + x.makkah.distance_m + ' م، المدينة ' + x.madinah.stars + '★ على بعد ' + x.madinah.distance_m + ' م، ' + x.meals.ar, fr: 'La Mecque ' + x.makkah.stars + '★ à ' + x.makkah.distance_m + ' m, Médine ' + x.madinah.stars + '★ à ' + x.madinah.distance_m + ' m, ' + x.meals.fr }));
+        const lines = a.packages.map((x) => '• ' + pname(x, lang) + ' : ' + T(lang, { ar: 'مكة ' + starsText(x.makkah.stars, lang) + ' على بعد ' + x.makkah.distance_m + ' م، المدينة ' + starsText(x.madinah.stars, lang) + ' على بعد ' + x.madinah.distance_m + ' م، ' + x.meals.ar, fr: 'La Mecque ' + starsText(x.makkah.stars, lang) + ' à ' + x.makkah.distance_m + ' m, Médine ' + starsText(x.madinah.stars, lang) + ' à ' + x.madinah.distance_m + ' m, ' + x.meals.fr }));
         return base + '\n\n' + T(lang, { ar: 'الفنادق حسب الباقة:', dz: 'الفنادق حسب الباقة:', fr: 'Hôtels selon la formule :' }) + '\n' + lines.join('\n');
       }
       return base + '\n\n' + T(lang, {
-        ar: pname(p, lang) + ': مكة ' + p.makkah.stars + '★ على بعد ' + p.makkah.distance_m + ' م من الحرم، المدينة ' + p.madinah.stars + '★ على بعد ' + p.madinah.distance_m + ' م، ' + p.meals.ar + '، ' + p.room.ar + '.',
-        fr: pname(p, lang) + ' : La Mecque ' + p.makkah.stars + '★ à ' + p.makkah.distance_m + ' m du Haram, Médine ' + p.madinah.stars + '★ à ' + p.madinah.distance_m + ' m, ' + p.meals.fr + ', ' + p.room.fr + '.'
+        ar: pname(p, lang) + ': مكة ' + starsText(p.makkah.stars, lang) + ' على بعد ' + p.makkah.distance_m + ' م من الحرم، المدينة ' + starsText(p.madinah.stars, lang) + ' على بعد ' + p.madinah.distance_m + ' م، ' + p.meals.ar + '، ' + p.room.ar + '.',
+        fr: pname(p, lang) + ' : La Mecque ' + starsText(p.makkah.stars, lang) + ' à ' + p.makkah.distance_m + ' m du Haram, Médine ' + starsText(p.madinah.stars, lang) + ' à ' + p.madinah.distance_m + ' m, ' + p.meals.fr + ', ' + p.room.fr + '.'
       });
     },
     duration(a, lang) {
@@ -317,6 +320,15 @@
       return T(lang, { ar: 'مدة الرحلة حسب الباقة:\n' + lines.join('\n'), dz: 'مدة الرحلة حسب الباقة:\n' + lines.join('\n'), fr: 'Durée du séjour selon la formule :\n' + lines.join('\n') });
     },
     payment(a, lang) {
+      const known = Number.isInteger(a.deposit_dzd) && a.deposit_dzd > 0
+        && Number.isInteger(a.balance_days_before) && a.balance_days_before > 0;
+      if (!known) {
+        return T(lang, {
+          ar: 'التسبيق ومهلة دفع الباقي تؤكدهما الوكالة عند الحجز.\nطرق الدفع: ' + a.payment_methods.ar.join('، ') + '.',
+          dz: 'التسبيق ومهلة دفع الباقي تؤكدهم الوكالة عند الحجز.\nطرق الدفع: ' + a.payment_methods.ar.join('، ') + '.',
+          fr: "Le montant de l'acompte et la date limite du solde sont confirmés par l'agence à la réservation.\nModes de paiement : " + a.payment_methods.fr.join(', ') + '.'
+        });
+      }
       return T(lang, {
         ar: 'التسبيق ' + money(a.deposit_dzd, lang, a) + ' للشخص عند الحجز، والباقي قبل السفر بـ ' + a.balance_days_before + ' يوماً.\nطرق الدفع: ' + a.payment_methods.ar.join('، ') + '.',
         dz: 'التسبيق ' + money(a.deposit_dzd, lang, a) + ' للشخص كي تحجز، والباقي قبل السفر بـ ' + a.balance_days_before + ' يوم.\nطرق الدفع: ' + a.payment_methods.ar.join('، ') + '.',
