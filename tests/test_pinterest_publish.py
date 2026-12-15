@@ -241,3 +241,19 @@ def test_cli_live_refuses_early_when_gate_or_token_missing(tmp_path, monkeypatch
     err = capsys.readouterr().err
     assert rc == 2 and called["n"] == 0
     assert "PINTEREST_LIVE_PUBLISH" in err and "nothing was posted" in err
+
+
+def test_cli_json_output_is_ascii_safe(tmp_path, capsys):
+    # A Windows cp1252 console cannot decode an em dash emitted as UTF-8.
+    q = tmp_path / "q.json"
+    item = _queue_item()
+    info = json.loads(item["call"]["info"])
+    info["pinterestData"]["pinTitle"] = "Dash \u2014 title"
+    item["title"] = info["pinterestData"]["pinTitle"]
+    item["call"]["info"] = json.dumps(info, ensure_ascii=False)
+    _write_queue(q, [item])
+    rc = cli.main(["--check", "--json", "--queue", str(q), "--ledger", str(tmp_path / "l.jsonl")])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert out.isascii(), "json output must survive a cp1252 console"
+    assert json.loads(out)["summary"]["selected"] == 1

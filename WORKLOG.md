@@ -527,3 +527,16 @@
 - **`data/distribution_dashboard.json`:** أسباب QA_FAILED = وسائط غير مُولَّدة (JPEG لإنستغرام، فيديو لتيك توك) وحقوق فيديو غير محسومة؛ تبقى مالكية/محتوى ولا تُختلق.
 - **HELD (26):** مجدولة في `data/pinterest_manual_posts.jsonl` (مسار متصفح المؤسس) — صحة تصميم لا خطأ.
 - **المتبقي من التدقيق:** 3 وسائط، كلها مالكية (تكرار مقصود، جدول ينتهي حتى إرسال، مُدخِّل بلا جلسة). `FIRST_SALE_VERIFIED = 0`؛ لا نشر/جدولة/إنفاق.
+
+### 2026-12-15 (جولة 49 — إصلاحات Windows، حارس نوم الطبيب، والتحقق من 89 دبوسًا)
+
+- **التزامان محليان:** `304dcf0a` (research_chain_daily stdout ASCII + اختبار U+2011) و`565e686a` (Umrah stale departures + internal draft، مع `validate_agency.js` لأن HEAD بلا `validateForDraft`). لم يُدفعا.
+- **الطبيب:** `--json` صار ASCII (كان ينهار cp1252 على نص عربي)، وأُضيف حارس نوم `SUSPEND_MS=30m`: مهلة عبر نوم الجهاز تُوسم `suspended` ولا تُحسب `failing_now`. `test_doctor_round` 14/14.
+- **`subtle_audit`:** رسالة `connector_intake` القديمة تدل الآن على جولة موصلات بجلسة، لا على خطوة حلقة غير موجودة؛ +1 اختبار.
+- **`pinterest_publish --check --json`:** كان يخرج UTF-8 غير صالح لـcp1252 (0x97) فينكسر أي قارئ؛ صار `ensure_ascii=True`. التحقق: **89 READY، 0 blocked، 0 failed**. +1 اختبار (24/24).
+- **دفعة إرسال جديدة:** `data/pinterest_submission_batch_2026-12-16.json` — 10 pins (12-16..12-25)، 0 تخطٍّ، 0 صورة غير متحققة؛ `pinterest_next_call --check` = **GO**. لم تُرسل.
+- **البوابة:** `python 1128/0 في 90 + node 35/35`؛ `check_doctrine` 54/54.
+- **جولة خارجية حقيقية (قراءة فقط):** `pin_destination_audit --batch` الجديد: **10/10 وجهات OK** (HTTP 200 + InStock + السعر) و**10/10 صور OK**؛ `poll_sales`: Gumroad 0 مبيعات جديدة، Paddle 403 مؤجل؛ `listing_health`: 116 حية، 0 ملاحظات؛ آخر دبوس عام 2026-11-27 (430h)، 25 في feed. محاولة النشر الحي رُفضت: لا token ولا live flag؛ لم يُنشر شيء.
+- **الأداة:** `pin_destination_audit.py --batch` + اختباران (7/7) لفحص دفعة الإرسال قبل التسليم. ملفاها غير ملتزمين لأنهما يحملان تغييرات سابقة (`public_cadence`) لم أخلطها في هذا الالتزام.
+- **المتبقي:** `connector_intake` قديم 166h وC2 غير مقيس — كلاهما يحتاج Metricool/Gmail في جلسة؛ لا نشر/جدولة/إنفاق؛ `FIRST_SALE_VERIFIED = 0`.
+- **الالتزام:** الطبيب + subtle + pinterest + هذا السجل.

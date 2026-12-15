@@ -183,18 +183,26 @@ STATE_FILES = {  # file -> max age in hours before it is suspicious
     "data/tool_pages_daily_state.json": 50, "data/connector_intake.jsonl": 72, "data/digital_discovery_run.json": 30,
 }
 
+# connector_intake.jsonl is written by a Claude session, not by the headless
+# loop (see scripts/connector_intake.py). Sending a future session to "the loop
+# step" sends it looking for code that cannot exist.
+STATE_NEXT = {
+    "data/connector_intake.jsonl": "run a session connector round (Metricool/Gmail); the headless loop cannot write this ledger",
+}
+
 
 def check_stale_state(root=ROOT, now=None):
     out = []
     now = now or datetime.now(timezone.utc).timestamp()
     for rel, hrs in STATE_FILES.items():
         p = root / rel
+        hint = STATE_NEXT.get(rel, "check the loop step that writes it")
         if not p.exists():
-            out.append(F("MEDIUM", "state", f"{rel} does not exist", "the step that writes it never ran"))
+            out.append(F("MEDIUM", "state", f"{rel} does not exist", hint))
             continue
         age = (now - p.stat().st_mtime) / 3600
         if age > hrs:
-            out.append(F("MEDIUM", "state", f"{rel} was last written {age:.0f} h ago (expected within {hrs} h)", "check the loop step that writes it"))
+            out.append(F("MEDIUM", "state", f"{rel} was last written {age:.0f} h ago (expected within {hrs} h)", hint))
     return out
 
 

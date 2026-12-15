@@ -1,5 +1,7 @@
 import json
+import os
 import sys
+import time
 from datetime import date
 from pathlib import Path
 
@@ -49,6 +51,19 @@ def test_dead_flag_is_reported(tmp_path):
 
 def test_missing_state_file_is_flagged(tmp_path):
     assert all(x["severity"] == "MEDIUM" for x in a.check_stale_state(tmp_path))
+
+
+def test_connector_intake_staleness_points_at_a_session_round(tmp_path):
+    # The headless loop cannot write this ledger; telling a session to check
+    # "the loop step" sent it looking for code that does not exist.
+    (tmp_path / "data").mkdir()
+    p = tmp_path / "data" / "connector_intake.jsonl"
+    p.write_text("", encoding="utf-8")
+    old = time.time() - 100 * 3600
+    os.utime(p, (old, old))
+    row = next(x for x in a.check_stale_state(tmp_path, now=time.time()) if "connector_intake" in x["what"])
+    assert "session connector round" in row["next"]
+    assert "loop step" not in row["next"]
 
 
 def test_daily_registry_syncs_the_catalog_before_rebuilding(tmp_path):

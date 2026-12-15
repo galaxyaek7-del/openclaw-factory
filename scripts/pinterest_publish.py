@@ -191,7 +191,8 @@ def main(argv=None) -> int:
     }
 
     if args.json:
-        print(json.dumps({"summary": summary, "results": results}, ensure_ascii=False, indent=2))
+        # ASCII-safe so a Windows cp1252 console/pipe can always read it back.
+        print(json.dumps({"summary": summary, "results": results}, ensure_ascii=True, indent=2))
     else:
         print(f"MODE {summary['mode']} | selected {summary['selected']} | "
               f"published {summary['published']} | already {summary['already_published']} | "

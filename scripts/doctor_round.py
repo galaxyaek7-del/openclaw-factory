@@ -25,11 +25,27 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
+SUSPEND_MS = 30 * 60 * 1000
+
+
+def _looks_suspended(action):
+    """A timeout whose wall-clock duration is far beyond any real step is a
+    system-sleep artifact: the Node timer does not run while the machine is
+    asleep, so it fires only on wake and stamps hours of elapsed_ms. A real
+    hang still shows the normal timeout duration and stays a problem."""
+    ms = action.get("elapsed_ms")
+    if not isinstance(ms, (int, float)) or ms < SUSPEND_MS:
+        return False
+    detail = str(action.get("detail") or "").lower()
+    return "timed out" in detail or "timeout" in detail or "مهلة" in detail
+
+
 def failed_steps(log_path, now, hours=24):
     """Per step with failures in the window: how many, the last detail, and whether it is failing NOW (its most recent
-    action is a failure). A step that failed and then ran fine is recovered: listed, not raised as a problem."""
+    action is a failure). A step that failed and then ran fine is recovered: listed, not raised as a problem. A timeout
+    that only fired after the machine woke is marked suspended, not failing."""
     since = (now - timedelta(hours=hours)).isoformat()
-    c, last, latest = Counter(), {}, {}
+    c, last, latest, suspended = Counter(), {}, {}, {}
     try:
         for line in Path(log_path).read_text(encoding="utf-8", errors="ignore").splitlines():
             try:
@@ -49,9 +65,11 @@ def failed_steps(log_path, now, hours=24):
                 if a.get("action") == "failed":
                     c[st] += 1
                     last[st] = str(a.get("detail"))[:110].replace("\n", " ")
+                    suspended[st] = _looks_suspended(a)
     except OSError:
         pass
-    return [{"step": s, "failures": n, "last": last[s], "failing_now": latest.get(s) == "failed"} for s, n in c.most_common()]
+    return [{"step": s, "failures": n, "last": last[s], "failing_now": latest.get(s) == "failed" and not suspended.get(s),
+             "suspended": bool(suspended.get(s))} for s, n in c.most_common()]
 
 
 def published_product_ids(root=None):
@@ -307,15 +325,22 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     rep = run()
     if "--json" in argv:
-        sys.stdout.write(json.dumps(rep, ensure_ascii=False, indent=1) + "\n")
+        # The Windows console codec is cp1252 and cannot encode the Arabic that
+        # routinely appears in needs_founder/agent_problems, so a plain write
+        # crashed the doctor before it could report anything. ASCII-escaped JSON
+        # is valid JSON and decodes back to the same text.
+        sys.stdout.write(json.dumps(rep, ensure_ascii=True, indent=1) + "\n")
     else:
         L = [f"DOCTOR ROUND {rep['at']}", "", f"Needs the founder ({len(rep['needs_founder'])}):"]
         L += [f"  - {x['stage']}: {x['need']}" for x in rep["needs_founder"]]
         L += ["", "Waiting for real data: " + ", ".join(rep["waiting_on_reality"]), "", "Agent problems:"]
         L += [f"  ! {p}" for p in rep["agent_problems"]] or ["  none"]
-        rec = [f for f in rep["failed_steps_24h"] if not f["failing_now"]]
+        rec = [f for f in rep["failed_steps_24h"] if not f["failing_now"] and not f["suspended"]]
         if rec:
             L += ["", "Recovered in the last 24 h (failed, then ran fine): " + ", ".join(f"{f['step']} x{f['failures']}" for f in rec)]
+        sus = [f for f in rep["failed_steps_24h"] if f["suspended"]]
+        if sus:
+            L += ["", "Suspended during system sleep (not a step failure): " + ", ".join(f"{f['step']} x{f['failures']}" for f in sus)]
         L += ["", f"Connector intake: newest {rep['connector_intake']['newest_age_hours']} h, pin outbound clicks {rep['connector_intake']['pin_outbound_clicks']}"]
         a = rep.get("connector_auth")
         if a:

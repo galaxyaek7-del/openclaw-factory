@@ -98,3 +98,42 @@ def test_direct_publisher_status_no_ledger_counts_zero_posted(tmp_path):
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "pinterest_queue.json").write_text(json.dumps({"items": [{"status": "READY"}]}), encoding="utf-8")
     assert dr.direct_publisher_status(tmp_path) == {"ready": 1, "published_via_direct": 0}
+
+def test_json_output_stays_ascii_when_the_report_contains_arabic(monkeypatch, capsys):
+    # 2026-12-15: the cp1252 console codec crashed --json before it could print
+    # the Arabic needs_founder entries, so the doctor reported nothing.
+    rep = {
+        "at": "2026-12-15T00:00:00+00:00",
+        "needs_founder": [{"stage": "connector", "need": "تجديد رمز Metricool"}],
+        "waiting_on_reality": [],
+        "agent_problems": [],
+        "failed_steps_24h": [],
+        "connector_intake": {"newest_age_hours": 1, "pin_outbound_clicks": 0},
+        "git": {},
+        "company_automation": 0,
+        "agents": {},
+    }
+    monkeypatch.setattr(dr, "run", lambda: rep)
+    assert dr.main(["--json"]) == 0
+    out = capsys.readouterr().out
+    out.encode("ascii")
+    assert json.loads(out)["needs_founder"][0]["need"] == "تجديد رمز Metricool"
+
+
+def _failed_step(tmp_path, elapsed_ms, detail):
+    p = tmp_path / "l.log"
+    p.write_text(json.dumps({"timestamp": "2026-11-06T14:00:00Z", "actions": [
+        {"step": "pinterest_queue", "action": "failed", "detail": detail, "elapsed_ms": elapsed_ms}]}) + "\n", encoding="utf-8")
+    return {f["step"]: f for f in dr.failed_steps(p, NOW)}["pinterest_queue"]
+
+
+def test_a_timeout_that_only_fired_on_wake_is_suspended_not_failing(tmp_path):
+    # 2026-12-15: the PC slept mid-tick; Node's timer paused for hours and then
+    # stamped 28,370,398 ms, which the doctor reported as a current step failure.
+    r = _failed_step(tmp_path, 28_370_398, "pinterest_queue.py timed out (480s)")
+    assert r["suspended"] is True and r["failing_now"] is False
+
+
+def test_a_normal_timeout_stays_a_current_failure(tmp_path):
+    r = _failed_step(tmp_path, 500_000, "pinterest_queue.py timed out (480s)")
+    assert r["suspended"] is False and r["failing_now"] is True
