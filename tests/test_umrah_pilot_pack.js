@@ -48,6 +48,8 @@ test('builds a complete offline pilot pack from a valid agency', () => {
     assert.doesNotMatch(readme, /https?:\/\//);
 
     assert.equal(manifest.status, 'SIMULATION');
+    assert.equal(manifest.stale_departure, false);
+    assert.deepEqual(manifest.stale_departures, []);
     assert.equal(manifest.no_network, true);
     assert.equal(manifest.no_publish, true);
     assert.equal(manifest.no_send, true);
@@ -71,6 +73,63 @@ test('refuses incomplete agency data before creating the output', () => {
 
     assert.throws(
       () => buildPilotPack({ agencyFile: bad, outDir: out }),
+      /agency data not usable/
+    );
+    assert.equal(fs.existsSync(out), false);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('draft mode builds an internal preview when only known fields are missing', () => {
+  const root = tempDir();
+  try {
+    const draftFile = path.join(root, 'draft.json');
+    const agency = JSON.parse(fs.readFileSync(EXAMPLE, 'utf8'));
+    agency.deposit_dzd = 0;
+    agency.balance_days_before = 0;
+    agency.hours = { ar: 'REMPLIR', fr: 'REMPLIR' };
+    agency.packages[0].madinah.stars = 0;
+    fs.writeFileSync(draftFile, JSON.stringify(agency), 'utf8');
+    const out = path.join(root, 'pack');
+
+    assert.throws(
+      () => buildPilotPack({ agencyFile: draftFile, outDir: out }),
+      /agency data not usable/
+    );
+    assert.equal(fs.existsSync(out), false);
+
+    const result = buildPilotPack({ agencyFile: draftFile, outDir: out, allowIncomplete: true });
+    assert.equal(result.manifest.status, 'DRAFT_INCOMPLETE');
+    assert.equal(result.manifest.draft, true);
+    assert.ok(result.manifest.incomplete.length >= 3);
+
+    const demo = fs.readFileSync(path.join(out, 'demo', 'index.html'), 'utf8');
+    const checklist = fs.readFileSync(path.join(out, 'checklist.html'), 'utf8');
+    const readme = fs.readFileSync(path.join(out, 'README.txt'), 'utf8');
+
+    assert.match(demo, /مسودة داخلية/);
+    assert.match(demo, /نجوم غير مؤكدة/);
+    assert.match(demo, /تؤكدهما الوكالة/);
+    assert.match(checklist, /مسودة داخلية/);
+    assert.match(readme, /مسودة داخلية/);
+    assert.doesNotMatch(demo, /REMPLIR/);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('draft mode still refuses errors outside the deferred fields', () => {
+  const root = tempDir();
+  try {
+    const bad = path.join(root, 'bad.json');
+    const agency = JSON.parse(fs.readFileSync(EXAMPLE, 'utf8'));
+    agency.name.ar = '';
+    fs.writeFileSync(bad, JSON.stringify(agency), 'utf8');
+    const out = path.join(root, 'pack');
+
+    assert.throws(
+      () => buildPilotPack({ agencyFile: bad, outDir: out, allowIncomplete: true }),
       /agency data not usable/
     );
     assert.equal(fs.existsSync(out), false);
@@ -109,6 +168,49 @@ test('builds a collection sheet for incomplete data without a demo', () => {
     assert.equal(result.manifest.no_demo, true);
     assert.equal(result.manifest.no_network, true);
     assert.ok(result.manifest.errors.length > 0);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('flags a departure date that has already passed, in the pack and the collection sheet', () => {
+  const root = tempDir();
+  try {
+    const staleFile = path.join(root, 'stale.json');
+    const agency = JSON.parse(fs.readFileSync(EXAMPLE, 'utf8'));
+    agency.departures = [{ date: '2026-01-01', packages: [agency.packages[0].id] }];
+    fs.writeFileSync(staleFile, JSON.stringify(agency), 'utf8');
+
+    const out = path.join(root, 'pack');
+    const result = buildPilotPack({
+      agencyFile: staleFile,
+      outDir: out,
+      generatedAt: '2026-12-03T00:00:00.000Z'
+    });
+    assert.equal(result.manifest.stale_departure, true);
+    assert.deepEqual(result.manifest.stale_departures, ['2026-01-01']);
+
+    const checklist = fs.readFileSync(path.join(out, 'checklist.html'), 'utf8');
+    const readme = fs.readFileSync(path.join(out, 'README.txt'), 'utf8');
+    const demo = fs.readFileSync(path.join(out, 'demo', 'index.html'), 'utf8');
+    assert.match(checklist, /موعد سفر فائت/);
+    assert.match(checklist, /2026-01-01/);
+    assert.match(readme, /موعد سفر فائت/);
+    assert.match(demo, /موعد سفر فائت/);
+    assert.match(demo, /2026-01-01/);
+
+    agency._status = 'REAL';
+    agency.phone = 'REMPLIR';
+    fs.writeFileSync(staleFile, JSON.stringify(agency), 'utf8');
+    const collectDir = path.join(root, 'collect');
+    const collect = buildCollectionSheet({
+      agencyFile: staleFile,
+      outDir: collectDir,
+      generatedAt: '2026-12-03T00:00:00.000Z'
+    });
+    assert.equal(collect.manifest.stale_departure, true);
+    assert.deepEqual(collect.manifest.stale_departures, ['2026-01-01']);
+    assert.match(fs.readFileSync(collect.collect, 'utf8'), /موعد سفر فائت/);
   } finally {
     cleanup(root);
   }

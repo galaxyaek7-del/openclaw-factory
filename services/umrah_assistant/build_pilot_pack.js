@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { validate } = require('./validate_agency.js');
+const { validate, validateForDraft } = require('./validate_agency.js');
 const { build } = require('./build_demo.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -23,7 +23,8 @@ function listItems(value) {
 
 function money(value) {
   if (!Number.isInteger(value)) return esc(value);
-  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const formatted = String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `<span dir="ltr">${formatted}</span>`;
 }
 
 function sha256(value) {
@@ -41,6 +42,14 @@ function externalResources(html) {
 
 function safeSlug(value) {
   return String(value).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'agency';
+}
+
+function staleDepartures(agency, asOf) {
+  const day = String(asOf || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return [];
+  return (agency.departures || [])
+    .map((d) => d && d.date)
+    .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date || '') && date < day);
 }
 
 function packageRows(agency) {
@@ -83,6 +92,12 @@ function checklistHtml(agency, meta) {
   const warning = simulation
     ? '<p class="warn">SIMULATION: بيانات وهمية. لا تُعرض أمام وكالة حقيقية.</p>'
     : '';
+  const draft = meta.draft
+    ? `<p class="warn">مسودة داخلية — ${meta.incomplete?.length || 0} حقول قيد التأكيد. لا تُعرض على الوكالة قبل اكتمالها.</p>`
+    : '';
+  const stale = meta.staleDepartures?.length
+    ? `<p class="warn">⚠ موعد سفر فائت: ${esc(meta.staleDepartures.join('، '))} — الديمو يعرض رحلة مضت. حدّث الموعد وأعد البناء قبل أي عرض.</p>`
+    : '';
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -123,7 +138,7 @@ function checklistHtml(agency, meta) {
   <p>حزمة طيار محلية — لا تُنشر، ولا تُرسل، ولا تحتوي بيانات زبائن.</p>
 </header>
 <main>
-  ${warning}
+  ${warning}${draft}${stale}
   <section class="meta">
     <div><strong>الوكالة:</strong> ${esc(agency.name?.ar)}</div>
     <div><strong>Nom:</strong> ${esc(agency.name?.fr)}</div>
@@ -189,8 +204,14 @@ function checklistHtml(agency, meta) {
 }
 
 function readmeText(agency, meta) {
+  const draftNote = meta.draft
+    ? `\n⚠ مسودة داخلية — ${meta.incomplete?.length || 0} حقول قيد التأكيد. لا تُعرض على الوكالة قبل اكتمالها.\n`
+    : '';
+  const staleNote = meta.staleDepartures?.length
+    ? `\n⚠ موعد سفر فائت: ${meta.staleDepartures.join(', ')} — لا تعرض الديمو قبل تحديث البرنامج.\n`
+    : '';
   return `حزمة طيار محلية — ${agency.name?.ar || 'الوكالة'}
-
+${draftNote}${staleNote}
 الملفات:
 - demo/index.html : الديمو المخصص (يعمل بلا إنترنت).
 - checklist.html : قائمة مراجعة قابلة للطباعة، يوقعها المالك قبل الاستخدام.
@@ -255,7 +276,7 @@ function collectPackageRows(agency) {
 
 function collectDepartureRows(agency) {
   const rows = (agency.departures || []).map((d) => `<tr>
-    <td>${/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? esc(d.date) : '<span class="fill">REMPLIR</span>'}</td>
+    <td>${/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? `<span dir="ltr">${esc(d.date)}</span>` : '<span class="fill">REMPLIR</span>'}</td>
     <td>${listText(d.packages)}</td>
   </tr>`);
   return rows.length ? rows.join('') : '<tr><td colspan="2" class="fill">لا مواعيد بعد</td></tr>';
@@ -300,14 +321,15 @@ function collectHtml(agency, errors, meta) {
 </header>
 <main>
   <p class="warn">هذه المسودة غير صالحة لبناء الديمو بعد. املأ الحقول الناقصة، ثم أعد الفحص. لا تخترع سعراً أو موعداً.</p>
+  ${meta.staleDepartures?.length ? `<p class="warn">⚠ موعد سفر فائت: ${esc(meta.staleDepartures.join('، '))} — حدّث الموعد قبل بناء الديمو.</p>` : ''}
 
   <section class="meta">
     <div><strong>الوكالة:</strong> ${esc(agency.name?.ar)}</div>
     <div><strong>Nom:</strong> ${esc(agency.name?.fr)}</div>
     <div><strong>المدينة:</strong> ${esc(agency.city?.ar)}</div>
-    <div><strong>الهاتف:</strong> ${esc(agency.phone)}</div>
+    <div><strong>الهاتف:</strong> <span dir="ltr">${esc(agency.phone)}</span></div>
     <div><strong>الحالة:</strong> ${esc(agency._status)}</div>
-    <div><strong>تاريخ الورقة:</strong> ${esc(meta.generatedAt.slice(0, 10))}</div>
+    <div><strong>تاريخ الورقة:</strong> <span dir="ltr">${esc(meta.generatedAt.slice(0, 10))}</span></div>
     <div><strong>ملاحظة المصدر:</strong> ${esc(agency._note || '—')}</div>
   </section>
 
@@ -388,7 +410,8 @@ function buildCollectionSheet({ agencyFile, outDir, generatedAt = new Date().toI
   if (check.ok) throw new Error('agency data is valid; build the pilot pack instead of a collection sheet');
 
   fs.mkdirSync(target, { recursive: true });
-  const meta = { generatedAt, agencyFile: source, outDir: target };
+  const stale = staleDepartures(agency, generatedAt);
+  const meta = { generatedAt, agencyFile: path.relative(ROOT, source) || source, outDir: target, staleDepartures: stale };
   const collectPath = path.join(target, 'collect.html');
   const manifestPath = path.join(target, 'manifest.json');
   const html = collectHtml(agency, check.errors, meta);
@@ -402,6 +425,8 @@ function buildCollectionSheet({ agencyFile, outDir, generatedAt = new Date().toI
     status: 'INCOMPLETE',
     errors: check.errors,
     warnings: check.warnings,
+    stale_departure: stale.length > 0,
+    stale_departures: stale,
     no_network: !externalResources(html),
     no_publish: true,
     no_send: true,
@@ -412,21 +437,23 @@ function buildCollectionSheet({ agencyFile, outDir, generatedAt = new Date().toI
   return { outDir: target, collect: collectPath, manifest };
 }
 
-function buildPilotPack({ agencyFile, outDir, generatedAt = new Date().toISOString() }) {
+function buildPilotPack({ agencyFile, outDir, generatedAt = new Date().toISOString(), allowIncomplete = false }) {
   const source = path.resolve(agencyFile);
   const target = path.resolve(outDir);
   const agency = JSON.parse(fs.readFileSync(source, 'utf8'));
-  const check = validate(agency);
+  const check = allowIncomplete ? validateForDraft(agency) : validate(agency);
   if (!check.ok) {
-    const error = new Error('agency data not usable:\n  - ' + check.errors.join('\n  - '));
+    const errors = check.fatal || check.errors || [];
+    const error = new Error('agency data not usable:\n  - ' + errors.join('\n  - '));
     error.validation = check;
     throw error;
   }
 
   fs.mkdirSync(target, { recursive: true });
-  const demo = build({ agencyFile: source, outDir: path.join(target, 'demo') });
+  const stale = staleDepartures(agency, generatedAt);
+  const demo = build({ agencyFile: source, outDir: path.join(target, 'demo'), allowIncomplete, staleDepartures: stale });
   const demoHtml = fs.readFileSync(demo.out, 'utf8');
-  const meta = { generatedAt, agencyFile: source, outDir: target };
+  const meta = { generatedAt, agencyFile: source, outDir: target, draft: allowIncomplete, incomplete: check.incomplete || [], staleDepartures: stale };
   const checklistPath = path.join(target, 'checklist.html');
   const readmePath = path.join(target, 'README.txt');
   const manifestPath = path.join(target, 'manifest.json');
@@ -439,8 +466,12 @@ function buildPilotPack({ agencyFile, outDir, generatedAt = new Date().toISOStri
     generated_at: generatedAt,
     agency_file: path.relative(ROOT, source) || source,
     agency_sha256: sha256(fs.readFileSync(source)),
-    status: check.status,
+    status: allowIncomplete ? 'DRAFT_INCOMPLETE' : check.status,
+    draft: Boolean(allowIncomplete),
+    incomplete: check.incomplete || [],
     warnings: check.warnings,
+    stale_departure: stale.length > 0,
+    stale_departures: stale,
     no_network: !externalResources(demoHtml),
     no_publish: true,
     no_send: true,
@@ -464,11 +495,12 @@ function arg(name) {
 if (require.main === module) {
   const agencyArg = arg('--agency');
   if (!agencyArg) {
-    console.error('usage: node build_pilot_pack.js --agency <agency.json> [--out <dir>] [--collect]');
+    console.error('usage: node build_pilot_pack.js --agency <agency.json> [--out <dir>] [--collect] [--allow-incomplete]');
     process.exit(2);
   }
   const agencyFile = path.resolve(agencyArg);
   const collect = process.argv.includes('--collect');
+  const allowIncomplete = process.argv.includes('--allow-incomplete');
   const slug = safeSlug(path.basename(agencyFile, path.extname(agencyFile)));
   const outDir = path.resolve(arg('--out') || path.join(__dirname, 'agencies', `${slug}_${collect ? 'collect' : 'pilot'}`));
   const agenciesRoot = path.join(__dirname, 'agencies') + path.sep;
@@ -479,13 +511,16 @@ if (require.main === module) {
     if (collect) {
       const result = buildCollectionSheet({ agencyFile, outDir });
       for (const warning of result.manifest.warnings) console.log('WARNING:', warning);
+      if (result.manifest.stale_departure) console.log('STALE DEPARTURE:', result.manifest.stale_departures.join(', '));
       console.log('wrote collection sheet:', result.collect);
       console.log('errors to collect:', result.manifest.errors.length);
       console.log('no external resources:', result.manifest.no_network);
     } else {
-      const result = buildPilotPack({ agencyFile, outDir });
+      const result = buildPilotPack({ agencyFile, outDir, allowIncomplete });
       for (const warning of result.manifest.warnings) console.log('WARNING:', warning);
-      console.log('wrote pilot pack:', result.outDir);
+      if (result.manifest.stale_departure) console.log('STALE DEPARTURE:', result.manifest.stale_departures.join(', '));
+      for (const item of result.manifest.incomplete) console.log('INCOMPLETE:', item);
+      console.log('wrote pilot pack:', result.outDir, '(' + result.manifest.status + ')');
       console.log('demo:', result.demo.out, result.demo.bytes, 'bytes');
       console.log('checklist:', path.join(result.outDir, 'checklist.html'));
       console.log('no external resources:', result.manifest.no_network);

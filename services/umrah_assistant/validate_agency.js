@@ -85,6 +85,24 @@ function validate(a) {
   return { ok: errors.length === 0, errors, warnings, status };
 }
 
+// Draft mode: an internal preview may defer a small, explicit set of operational
+// fields (Madinah stars, deposit, balance deadline, opening hours). Every other
+// error still blocks. Default validate() stays strict.
+const DRAFT_INCOMPLETE = [
+  /^packages\[\d+\]\.madinah\.stars must be 1\.\.5$/,
+  /^deposit_dzd must be a positive integer \(per person\)$/,
+  /^balance_days_before must be a positive integer$/,
+  /^hours\.ar and hours\.fr are required$/,
+  /^unfilled placeholder at hours\.(ar|fr):/
+];
+
+function validateForDraft(a) {
+  const r = validate(a);
+  const incomplete = r.errors.filter((e) => DRAFT_INCOMPLETE.some((re) => re.test(e)));
+  const fatal = r.errors.filter((e) => !DRAFT_INCOMPLETE.some((re) => re.test(e)));
+  return { ok: fatal.length === 0, fatal, incomplete, warnings: r.warnings, status: r.status };
+}
+
 function validateFile(file) {
   let data;
   try { data = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return { ok: false, errors: [`cannot read/parse ${file}: ${e.message}`], warnings: [], status: null }; }
@@ -100,4 +118,4 @@ if (require.main === module) {
   console.log(r.ok ? `OK (${r.status}): usable` : `FAIL: ${r.errors.length} error(s)`);
   process.exit(r.ok ? 0 : 1);
 }
-module.exports = { validate, validateFile };
+module.exports = { validate, validateForDraft, validateFile };
