@@ -150,6 +150,27 @@ def direct_publisher_status(root=None):
     return {"ready": ready, "published_via_direct": posted}
 
 
+def latest_pinterest_batch(root=None):
+    """The newest build_pinterest_batch.py file, if one is readable.
+    Used so the doctor tells the founder to post the reviewed batch, never --all."""
+    root = Path(root) if root is not None else ROOT
+    try:
+        files = sorted((root / "data").glob("pinterest_submission_batch_*.json"))
+    except OSError:
+        return None
+    if not files:
+        return None
+    try:
+        doc = json.loads(files[-1].read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    items = doc.get("items") or []
+    offers = [i.get("offer_id") for i in items if i.get("offer_id")]
+    if not offers:
+        return None
+    return {"path": files[-1].name, "count": len(items), "offers": offers}
+
+
 def latest_connector_auth(records):
     """The last recorded connector_status that carries a real state (AUTHENTICATED / NEEDS_AUTH / ...).
     Surfaces a dead measurement source instead of letting "pin clicks 0" read as "no demand"."""
@@ -294,8 +315,16 @@ def run(now=None):
         ds = direct_publisher_status()
         rep["pinterest_direct"] = ds
         if ds.get("ready") and ds.get("published_via_direct") == 0:
+            batch = latest_pinterest_batch()
+            if batch:
+                args = " ".join(f"--offer {o}" for o in batch["offers"])
+                cmd = f"python scripts/pinterest_publish.py {args} --live --confirm-live"
+                scope = f"only the fresh {batch['count']}-pin batch ({batch['path']})"
+            else:
+                cmd = "python scripts/pinterest_publish.py --next 1 --live --confirm-live"
+                scope = "one reviewed pin"
             rep["needs_founder"].append({"stage": "Pinterest direct publisher",
-                                         "need": f"{ds['ready']} ready pins and none posted directly: add PINTEREST_ACCESS_TOKEN + PINTEREST_LIVE_PUBLISH=true, then python scripts/pinterest_publish.py --all --live --confirm-live"})
+                                         "need": f"{ds['ready']} ready pins and none posted directly: add PINTEREST_ACCESS_TOKEN + PINTEREST_LIVE_PUBLISH=true, then publish {scope}: {cmd}"})
     except Exception as e:  # noqa: BLE001  the doctor must never stop on this
         rep["pinterest_direct"] = {"state": "UNKNOWN", "detail": type(e).__name__}
     try:  # the operating-doctrine gate the Master Constitution names as the single gate (scripts/check_doctrine.py, read-only, ~2 s)

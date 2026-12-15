@@ -137,3 +137,15 @@ def test_a_timeout_that_only_fired_on_wake_is_suspended_not_failing(tmp_path):
 def test_a_normal_timeout_stays_a_current_failure(tmp_path):
     r = _failed_step(tmp_path, 500_000, "pinterest_queue.py timed out (480s)")
     assert r["suspended"] is False and r["failing_now"] is True
+
+
+def test_latest_pinterest_batch_names_the_reviewed_offers(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "pinterest_submission_batch_2026-12-16.json").write_text(
+        json.dumps({"items": [{"offer_id": "B13-001"}, {"offer_id": "B13-002"}]}), encoding="utf-8")
+    b = dr.latest_pinterest_batch(tmp_path)
+    assert b["count"] == 2 and b["offers"] == ["B13-001", "B13-002"]
+
+
+def test_no_batch_returns_none_not_a_guess(tmp_path):
+    assert dr.latest_pinterest_batch(tmp_path) is None
