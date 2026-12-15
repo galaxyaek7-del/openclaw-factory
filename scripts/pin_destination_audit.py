@@ -3,6 +3,7 @@
 """Do the scheduled pins still lead to a buyable page? (2026-11-07). Read-only: HTTP GET only, paced.
 
     python scripts/pin_destination_audit.py [--days 14] [--json]
+    python scripts/pin_destination_audit.py --batch data/pinterest_submission_batch_2026-12-16.json --json
 
 For every ledger row in data/pinterest_manual_posts.jsonl scheduled in the next N days (default 14):
   * the destination answers HTTP 200 (one retry with a pause: Gumroad rate-limits bursts and recovers, which is NOT a dead listing);
@@ -17,7 +18,8 @@ import json
 import re
 import sys
 import time
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,10 +49,94 @@ def catalog_prices(path=CATALOG):
     return {p["id"]: p for p in prods}
 
 
+def batch_rows(path):
+    """Rows from a build_pinterest_batch.py file, in the shape check_one() wants."""
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    items = doc.get("items") or []
+    out = []
+    for it in items:
+        info = {}
+        raw = (it.get("call") or {}).get("info")
+        if isinstance(raw, str):
+            try:
+                info = json.loads(raw)
+            except ValueError:
+                info = {}
+        elif isinstance(raw, dict):
+            info = raw
+        pd = info.get("pinterestData") or {}
+        media = info.get("media") or []
+        out.append({
+            "offer_id": it.get("offer_id"),
+            "scheduled_for": str(it.get("scheduled_local") or it.get("when_local") or "")[:10],
+            "link": it.get("destination_url") or pd.get("pinLink") or "",
+            "image_url": it.get("image_url") or (media[0] if media else ""),
+        })
+    return out
+
+
 def get(url, timeout=25):
     import requests
     r = requests.get(url.split("?")[0], timeout=timeout, headers={"User-Agent": "Mozilla/5.0 (galaxy-forge destination audit)"})
     return r.status_code, r.text
+
+
+QUEUE = ROOT / "data" / "pinterest_queue.json"
+
+
+def board_rss_url(path=QUEUE):
+    """The public RSS of the real board from the queue document; None when unknown."""
+    try:
+        board = json.loads(Path(path).read_text(encoding="utf-8")).get("board") or {}
+    except (OSError, ValueError):
+        return None
+    url = str(board.get("url") or "").strip()
+    if not url:
+        return None
+    if url.startswith("/"):
+        url = "https://www.pinterest.com" + url
+    return url.rstrip("/") + ".rss"
+
+
+def parse_last_pin(xml):
+    """Newest <pubDate> in a public board feed, as UTC. Pure; no network."""
+    seen = []
+    for raw in re.findall(r"<pubDate>(.*?)</pubDate>", xml or "", re.S):
+        try:
+            d = parsedate_to_datetime(raw.strip())
+        except (TypeError, ValueError):
+            continue
+        seen.append(d.replace(tzinfo=timezone.utc) if d.tzinfo is None else d)
+    if not seen:
+        return None
+    last = max(seen).astimezone(timezone.utc)
+    return {"last_pin_at": last.isoformat(), "pins_in_feed": len(seen)}
+
+
+def public_cadence(rss_url=None, fetch=None, now=None, timeout=10):
+    """How long since the newest public pin? Read-only GET of the board RSS.
+    An unreachable feed is UNKNOWN, never 'no pins' — the same Truth First rule the audit uses."""
+    url = rss_url or board_rss_url()
+    if not url:
+        return {"state": "UNKNOWN", "detail": "no board url in data/pinterest_queue.json"}
+    try:
+        if fetch:
+            status, body = fetch(url)
+        else:
+            import requests
+            r = requests.get(url, timeout=timeout, headers={"User-Agent": "Mozilla/5.0 (galaxy-forge cadence)"})
+            status, body = r.status_code, r.text
+    except Exception as e:  # noqa: BLE001
+        return {"state": "UNKNOWN", "detail": type(e).__name__}
+    if status != 200:
+        return {"state": "UNKNOWN", "detail": f"HTTP {status}"}
+    last = parse_last_pin(body)
+    if not last:
+        return {"state": "UNKNOWN", "detail": "no pubDate in feed"}
+    now = now or datetime.now(timezone.utc)
+    age = (now - datetime.fromisoformat(last["last_pin_at"])).total_seconds() / 3600
+    return {"state": "OBSERVED", "last_pin_at": last["last_pin_at"], "age_hours": round(age, 1),
+            "pins_in_feed": last["pins_in_feed"]}
 
 
 def due(ledger_rows, days, today=None):
@@ -108,13 +194,19 @@ def audit(days=14, today=None, fetch=get, ledger=LEDGER, catalog=CATALOG, pause=
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     days = int(argv[argv.index("--days") + 1]) if "--days" in argv else 14
-    res = audit(days)
+    batch = argv[argv.index("--batch") + 1] if "--batch" in argv else None
+    if batch:
+        prods = catalog_prices()
+        res = [check_one(r, prods) for r in batch_rows(batch)]
+    else:
+        res = audit(days)
     if "--json" in argv:
         sys.stdout.write(json.dumps(res, ensure_ascii=False, indent=1) + "\n")
     else:
         from collections import Counter
         c = Counter(r["status"] for r in res)
-        L = [f"PIN DESTINATIONS next {days} days: {len(res)} pins: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items()))]
+        scope = f"batch {Path(batch).name}" if batch else f"next {days} days"
+        L = [f"PIN DESTINATIONS {scope}: {len(res)} pins: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items()))]
         L += [f"  [{r['status']}] {r['offer_id']} {r['scheduled_for']}: {r['detail']}" for r in res if r["status"] != "OK"]
         sys.stdout.buffer.write(("\n".join(L) + "\n").encode("utf-8"))
     return 1 if any(r["status"] == "BROKEN" for r in res) else 0
