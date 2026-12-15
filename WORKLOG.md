@@ -553,5 +553,5 @@
 - **الفشل:** CI على `d560b32c` و`46817f8c` سقط في `JS batch 4 of 19`، لا في اختبار عابر. إعادة الإنتاج في worktree نظيف عند `d560b32c` أعطت **97/98**: `draft mode builds an internal preview...` يتوقع `/نجوم غير مؤكدة/`.
 - **السبب الجذري:** `565e686a` أضاف الاختبار الذي يطلب `starsText` من المحرّك، لكنه لم يلتزم `services/umrah_assistant/engine.js` ولا الديمو المولّد `services/umrah_assistant/demo/index.html`. الاختبارات المحلية كانت تنجح من شجرة متسخة؛ checkout نظيف كشف النقص.
 - **الإصلاح:** `9f5eb851` يلتزم المحرّك (نجوم غير مؤكدة + عزل bidi + دفع غير مؤكد) والديمو المولّد معًا. في الـworktree النظيف بعد النسخ: **batch 4 = 98/98**، وملفات Umrah **57/57**.
-- **CI:** `9f5eb851` **PASS 36/36** عبر أداة الحالة؛ `pages` success. هذا السجل نفسه التزام docs يُفحص في دورة CI تالية.
+- **CI:** `9f5eb851` **PASS 36/36** و`01cab383` **PASS 36/36**؛ `pages` success. `check_doctrine` 54/54.
 - **لا نشر/جدولة/إنفاق**؛ `FIRST_SALE_VERIFIED = 0`.
