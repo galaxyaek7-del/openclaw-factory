@@ -1,0 +1,39 @@
+{
+  "lead_id": "LEAD-STL-SITES-20261216",
+  "recorded_at": "2026-12-16T00:00:00+00:00",
+  "source": "community.n8n.io jobs category, topic 336171",
+  "source_url": "https://community.n8n.io/t/336171",
+  "post_title": "[HIRING] Long-term n8n + AI voice developer for a US home services agency (remote, freelance)",
+  "posted_at": "2026-12-14T04:35:46.947Z",
+  "buyer": "STL Sites (Evan Harris), Marietta/Atlanta, USA",
+  "public_contact_email": "info@speedtoleadsites.com",
+  "buyer_need": "n8n and AI voice receptionist build/maintain work for HVAC, plumbing, roofing, restoration and remodeling clients",
+  "fit": "partial: buyer wants a builder; factory can offer a narrow paid pre-demo QA review, not a long-term build commitment",
+  "proposed_offer": "fixed $150 pre-demo stress test of one n8n or voice-agent workflow, findings document only, no rebuild",
+  "disclosure": "0 prior reviews delivered; no portfolio or references claimed",
+  "status": "OUTREACH_SENT_VERIFIED_DUPLICATE_5",
+  "verified_at": "2026-12-16T08:40:00+01:00",
+  "verification": {
+    "method": "Gmail web UI search, read-only, via browser accessibility tree",
+    "search": "to:info@speedtoleadsites.com",
+    "sent_rows_observed": 5,
+    "sent_times_local": ["08:06", "08:16", "08:18", "08:20", "08:23"],
+    "subject": "Paid trial: $150 pre-demo stress test for one n8n / AI voice workflow",
+    "replies_observed": 0,
+    "classification": "OBSERVED"
+  },
+  "duplicate_incident": {
+    "count": 5,
+    "cause": "repeated automated compose/Send attempts; each one sent independently because the browser-UI path had no idempotency key",
+    "impact": "the prospect received the same cold email five times; this cannot be undone",
+    "containment": "all outreach automation stopped; no further contact without explicit founder approval"
+  },
+  "next_if_replied": "scope one workflow, agree fixed $150, create/enable a real checkout only after scope agreement and founder approval, deliver findings document",
+  "next_if_silent": "no follow-up email automatically; founder decides whether one single follow-up is acceptable",
+  "not_done": [
+    "no reply received",
+    "no checkout created",
+    "no payment received",
+    "no work delivered"
+  ]
+}
