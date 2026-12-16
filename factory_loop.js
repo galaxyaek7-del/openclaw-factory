@@ -4190,6 +4190,65 @@ function runGoldenHunterRefresh({ timeoutMs = 60000, pythonPath } = {}) {
   });
 }
 
+// ── PERSISTENT TIER-1 TASK QUEUE (2026-12-16) ──
+// factory_change_queue.py is a durable, append-only queue with idempotency
+// keys, bounded retries/backoff and verified artifacts, and
+// scripts/autonomy_loop_test.py proves restart recovery end to end. The gap was
+// that nothing drained it. This step enqueues the day's safe evidence tasks
+// (idempotent per UTC day) and executes at most two whitelisted TIER_1 actions.
+// The whitelist is read-only/report only: this path cannot publish, spend,
+// contact anyone or change any platform, whatever the env says.
+const TIER1_QUEUE_SCRIPT = path.join(FACTORY_DIR, 'scripts', 'tier1_queue_tick.py');
+
+function runTier1Queue({ timeoutMs = 2 * 60 * 1000, pythonPath, queuePath, limit = 2 } = {}) {
+  return new Promise((resolve) => {
+    let python;
+    try {
+      const env = queuePath
+        ? { ...process.env, GF_FACTORY_CHANGE_QUEUE_PATH: queuePath }
+        : process.env;
+      python = spawn(pythonPath || detectPythonForHunter(),
+        [TIER1_QUEUE_SCRIPT, '--once', '--limit', String(limit)], { cwd: FACTORY_DIR, env });
+    } catch (err) {
+      resolve({ ok: false, detail: `could not start tier1_queue_tick: ${err.message}` });
+      return;
+    }
+
+    let output = '', errOut = '', settled = false;
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(result);
+    };
+    const timer = setTimeout(() => {
+      try { python.kill(); } catch (_) { /* best effort */ }
+      finish({ ok: false, detail: `tier1_queue_tick timed out (${timeoutMs / 1000}s)` });
+    }, timeoutMs);
+
+    python.stdout.on('data', d => { output += d.toString(); });
+    python.stderr.on('data', d => { errOut += d.toString(); });
+    python.on('error', (err) => finish({ ok: false, detail: err.message }));
+    python.on('close', () => {
+      try {
+        const line = output.trim().split(/\r?\n/).filter(Boolean).pop();
+        const result = JSON.parse(line);
+        finish({
+          ok: result.action !== 'failed',
+          action: result.action || 'none',
+          detail: result.detail || '',
+          executed: result.executed || [],
+          queue: result.queue || {},
+        });
+      } catch (e) {
+        const tail = errOut.trim().split('\n').filter(Boolean).slice(-2).join(' ').slice(0, 200);
+        finish({ ok: false, detail: `could not parse tier1_queue_tick output: ${e.message}${tail ? ` | stderr: ${tail}` : ''}` });
+      }
+    });
+    python.stdin.end();
+  });
+}
+
 async function maybeRunDailyGoldenRefresh(now = new Date()) {
   const today = isoDate(now);
   let lastRun = null;
@@ -6078,6 +6137,19 @@ async function runTick() {
     });
   }
 
+  // Persistent Tier-1 task queue (2026-12-16): factory_change_queue.py is a
+  // durable, append-only queue with idempotency keys, bounded retries/backoff
+  // and verified artifacts, and scripts/autonomy_loop_test.py proves restart
+  // recovery end to end. The gap was that nothing drained it. This step runs
+  // once per tick, at most two whitelisted TIER_1 actions, and enqueues the
+  // day's safe evidence tasks idempotently. The whitelist in
+  // factory_change_queue.py is local read-only/report only: this path cannot
+  // publish, spend, contact anyone or change any platform. Runs regardless of
+  // dashboard reachability because every task is a local file read.
+  markStep('tier1_queue');
+  const tier1Queue = await runTier1Queue({ timeoutMs: 8 * 60 * 1000 });
+  actions.push({ step: 'tier1_queue', ...(tier1Queue.ok ? tier1Queue : { action: 'failed', detail: tier1Queue.detail }) });
+
   // Runs regardless of reachability — every data source it needs (books/,
   // finance_data.json, factory_loop.log, OPPORTUNITIES.md) is a direct
   // filesystem read; only the health section degrades to "unreachable" if
@@ -6658,6 +6730,7 @@ module.exports = {
   runDailyRealityIntegrityCheck, maybeRunDailyRealityIntegrityCheck,
   runSeoDistribution, maybeRunDailySeoDistribution,
   runGoldenHunterRefresh, maybeRunDailyGoldenRefresh,
+  runTier1Queue,
   runExperimentCycle, maybeRunDailyExperimentCycle,
   runExecutiveOrchestrator, maybeRunDailyExecutiveOrchestrator,
   runEuAiActPricingReview, maybeCheckEuAiActPricingReview,
