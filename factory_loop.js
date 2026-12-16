@@ -4241,7 +4241,7 @@ function runTier1Queue({ timeoutMs = 2 * 60 * 1000, pythonPath, queuePath, limit
           queue: result.queue || {},
         });
       } catch (e) {
-        const tail = errOut.trim().split('\n').filter(Boolean).slice(-2).join(' ').slice(0, 200);
+        const tail = errOut.trim().split(/\r?\n/).map(l => l.trim()).filter(l => l.length).slice(-2).join(' ').slice(0, 200);
         finish({ ok: false, detail: `could not parse tier1_queue_tick output: ${e.message}${tail ? ` | stderr: ${tail}` : ''}` });
       }
     });
