@@ -67,6 +67,39 @@ class Audit(unittest.TestCase):
         self.assertEqual(out["workflows"][0]["verdict"], "FAILING")
         self.assertEqual(audit.from_api_exports([{"id": "9", "name": "B", "active": False}], [])[0][0]["name"], "B")
 
+    def test_markdown_findings_document_lists_counts_attention_and_reasons(self):
+        doc = json.load(open(ROOT / "services" / "automation_health" / "demo_input.json", encoding="utf-8"))
+        out = audit.assess(doc["workflows"], doc["executions"], doc["expected_minutes"],
+                           audit._ts(doc["now"]))
+        md = audit.render_markdown(out)
+        self.assertTrue(md.startswith("# Automation health audit"))
+        self.assertIn("OK: 2, STALE: 1, FAILING: 1, INACTIVE: 1, UNKNOWN: 1", md)
+        self.assertIn("- Lead form to CRM", md)
+        self.assertIn("latest execution error", md)
+        self.assertIn("Read-only audit", md)
+
+    def test_markdown_escapes_pipes_and_reports_no_attention(self):
+        out = audit.assess([wf("1", "Pipe | Name")],
+                           [{"workflowId": "1", "status": "success", "startedAt": "2026-10-29T11:59:00Z"}],
+                           {"Pipe | Name": 60}, NOW)
+        md = audit.render_markdown(out)
+        self.assertIn("None.", md)
+        self.assertIn("Pipe \\| Name", md)
+
+    def test_cli_md_flag_returns_markdown_and_default_returns_json(self):
+        import subprocess
+        script = str(ROOT / "services" / "automation_health" / "audit.py")
+        demo = str(ROOT / "services" / "automation_health" / "demo_input.json")
+        md = subprocess.run([sys.executable, script, "--md", demo], capture_output=True, text=True,
+                            encoding="utf-8")
+        js = subprocess.run([sys.executable, script, demo], capture_output=True, text=True,
+                            encoding="utf-8")
+        self.assertEqual(md.returncode, 0, md.stderr)
+        self.assertEqual(js.returncode, 0, js.stderr)
+        self.assertTrue(md.stdout.startswith("# Automation health audit"))
+        self.assertIn("FAILING", md.stdout)
+        self.assertEqual(json.loads(js.stdout)["counts"]["FAILING"], 1)
+
     def test_the_audit_reads_no_database_and_writes_nothing(self):
         src = (ROOT / "services" / "automation_health" / "audit.py").read_text(encoding="utf-8")
         for forbidden in ("sqlite3", "database.sqlite", "requests.post", "urlopen("):

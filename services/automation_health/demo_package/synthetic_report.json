@@ -1,0 +1,98 @@
+{
+ "generated_at": "2026-10-29T12:00:00+00:00",
+ "workflows": [
+  {
+   "workflow": "Order sync to sheet",
+   "active": true,
+   "runs": 2,
+   "errors": 0,
+   "last_status": "success",
+   "last_started_at": "2026-10-29T11:00:05Z",
+   "last_success_at": "2026-10-29T11:00:05Z",
+   "expected_every_minutes": 60,
+   "reasons": [],
+   "verdict": "OK"
+  },
+  {
+   "workflow": "Weekly invoice reminder",
+   "active": true,
+   "runs": 1,
+   "errors": 0,
+   "last_status": "success",
+   "last_started_at": "2026-10-13T08:00:00Z",
+   "last_success_at": "2026-10-13T08:00:00Z",
+   "expected_every_minutes": 10080,
+   "reasons": [
+    "no successful run within 20160 minutes"
+   ],
+   "verdict": "STALE"
+  },
+  {
+   "workflow": "Lead form to CRM",
+   "active": true,
+   "runs": 2,
+   "errors": 1,
+   "last_status": "error",
+   "last_started_at": "2026-10-29T11:45:00Z",
+   "last_success_at": "2026-10-29T11:30:00Z",
+   "expected_every_minutes": 15,
+   "reasons": [
+    "latest execution error"
+   ],
+   "verdict": "FAILING"
+  },
+  {
+   "workflow": "Manual export",
+   "active": true,
+   "runs": 1,
+   "errors": 0,
+   "last_status": "success",
+   "last_started_at": "2026-10-20T09:12:00Z",
+   "last_success_at": "2026-10-20T09:12:00Z",
+   "expected_every_minutes": null,
+   "reasons": [],
+   "verdict": "OK"
+  },
+  {
+   "workflow": "Old Slack digest",
+   "active": false,
+   "runs": 0,
+   "errors": 0,
+   "last_status": null,
+   "last_started_at": null,
+   "last_success_at": null,
+   "expected_every_minutes": null,
+   "reasons": [
+    "workflow is switched off"
+   ],
+   "verdict": "INACTIVE"
+  },
+  {
+   "workflow": "Review request mailer",
+   "active": true,
+   "runs": 0,
+   "errors": 0,
+   "last_status": null,
+   "last_started_at": null,
+   "last_success_at": null,
+   "expected_every_minutes": null,
+   "reasons": [
+    "no execution evidence"
+   ],
+   "verdict": "UNKNOWN"
+  }
+ ],
+ "counts": {
+  "OK": 2,
+  "STALE": 1,
+  "FAILING": 1,
+  "INACTIVE": 1,
+  "UNKNOWN": 1
+ },
+ "needs_attention": [
+  "Weekly invoice reminder",
+  "Lead form to CRM",
+  "Review request mailer"
+ ],
+ "scope_note": "status and timing only; business results of successful runs need human review"
+}

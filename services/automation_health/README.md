@@ -3,6 +3,8 @@
 Status: **demonstration only**; no customer, no inquiry, nothing published. Demo input is synthetic.
 
 Reproduce: `python services/automation_health/audit.py services/automation_health/demo_input.json`
+Saved synthetic demo output: `demo_package/synthetic_report.md` and `demo_package/synthetic_report.json`
+(produced only from `demo_input.json`; not a customer report).
 
 ## The problem
 
@@ -28,14 +30,15 @@ STALE, UNKNOWN or INACTIVE, with the reason, and a short list of what needs atte
 ## Processing
 
 `audit.assess()` joins workflows to executions and applies the verdict rules in its docstring
-(same rules as the factory's internal tool). Output: JSON report plus a short written summary.
+(same rules as the factory's internal tool). Output: JSON report by default, or the written
+findings document with `--md` (`python services/automation_health/audit.py --md demo_input.json`).
 
 ## Quality checks and error handling
 
 - A workflow is never OK without a successful, fresh execution and a declared schedule.
 - Missing schedule -> UNKNOWN with the reason, not OK.
 - Malformed timestamps count as no evidence.
-- 8 unit tests (`tests/test_automation_health_audit.py`), including the demo result.
+- 12 unit tests (`tests/test_automation_health_audit.py`), including the demo result and the `--md` report.
 
 ## Security boundaries
 
@@ -66,6 +69,19 @@ $49 per audit (one instance, up to ~30 workflows). Comparable offers read on 202
 
 Difference: those fix one workflow; this audits every workflow on the instance from the read-only API and
 names the silent ones (stale schedules, inactive or never-run workflows), without fixing anything.
+
+## Outreach already made with a different, narrower promise (2026-12-16, OBSERVED)
+
+One cold email to STL Sites (`info@speedtoleadsites.com`) offered **$150 for a pre-demo stress test
+of one n8n or AI voice workflow, findings document only, no rebuild**, with an explicit note that
+this factory has no prior reviews. Gmail Sent showed **five duplicate copies** of that email
+(08:06-08:23 local; recorded as incident `INC-4cdd70964fd6`); **0 replies, 0 sales, no checkout**.
+
+That promise is **broader than `audit.py` implements today**: this service checks status and timing
+of an n8n instance from read-only exports; it does not stress-test a workflow and has no AI-voice
+adapter. It also differs from the $49 instance-audit hypothesis above. If the lead replies, either
+narrow the scope explicitly in writing (and charge only for what is delivered) or extend the service
+before accepting payment. Do not invoice for a scope that is not implemented.
 
 ## Cheapest test
 

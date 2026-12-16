@@ -23,6 +23,7 @@ data, so whether a successful run did the right business thing is left to
 human review. Nothing here writes to n8n.
 
     python services/automation_health/audit.py services/automation_health/demo_input.json
+    python services/automation_health/audit.py --md services/automation_health/demo_input.json
     python services/automation_health/audit.py --api workflows.json executions.json schedule.json
       (the customer's raw API exports; schedule.json maps workflow name -> minutes, null = manual)
 """
@@ -84,6 +85,52 @@ def assess(workflows, executions, expected_minutes, now):
             "scope_note": "status and timing only; business results of successful runs need human review"}
 
 
+VERDICT_ORDER = ("OK", "STALE", "FAILING", "INACTIVE", "UNKNOWN")
+
+
+def _cell(value):
+    return str("never" if value is None else value).replace("|", "\\|").replace("\n", " ")
+
+
+def render_markdown(out):
+    """The written findings document for a customer: counts, the attention
+    list, then every workflow with the reason for its verdict. Deterministic
+    for a given report; no advice is invented beyond the recorded reasons."""
+    counts = out.get("counts") or {}
+    lines = ["# Automation health audit",
+             "",
+             "Generated at: " + str(out.get("generated_at") or "UNKNOWN"),
+             "",
+             "## Summary",
+             "",
+             ", ".join("%s: %d" % (v, counts.get(v, 0)) for v in VERDICT_ORDER),
+             ""]
+    attention = out.get("needs_attention") or []
+    lines.append("## Needs attention")
+    lines.append("")
+    if attention:
+        lines.extend("- " + _cell(name) for name in attention)
+    else:
+        lines.append("None.")
+    lines.extend(["", "## All workflows", "",
+                  "| Workflow | Verdict | Active | Last status | Last success | Expected every | Reason |",
+                  "| --- | --- | --- | --- | --- | --- | --- |"])
+    for r in out.get("workflows") or []:
+        interval = r.get("expected_every_minutes")
+        expected = "manual" if interval is None else "%s min" % interval
+        lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+            _cell(r.get("workflow")), _cell(r.get("verdict")), "yes" if r.get("active") else "no",
+            _cell(r.get("last_status")), _cell(r.get("last_success_at")), expected,
+            _cell("; ".join(r.get("reasons") or []) or "-")))
+    notes = out.get("input_notes") or []
+    if notes:
+        lines.extend(["", "## Input notes", ""])
+        lines.extend("- " + _cell(n) for n in notes)
+    lines.extend(["", "Scope: " + str(out.get("scope_note") or "status and timing only"),
+                  "", "Read-only audit: no workflow payloads, credentials or database were read."])
+    return "\n".join(lines) + "\n"
+
+
 def from_api_exports(workflows_doc, executions_doc):
     """The raw n8n API responses, as the customer exports them: one page
     {"data": [...], "nextCursor": ...}, a list of such pages, or a bare list.
@@ -112,6 +159,8 @@ def from_api_exports(workflows_doc, executions_doc):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    markdown = "--md" in argv
+    argv = [a for a in argv if a != "--md"]
     if not argv:
         print(__doc__)
         return 2
@@ -124,12 +173,12 @@ def main(argv=None):
         wfs, exes, notes = from_api_exports(wdoc, edoc)
         out = assess(wfs, exes, schedule, now)
         out["input_notes"] = notes
-        print(json.dumps(out, indent=1))
+        print(render_markdown(out) if markdown else json.dumps(out, indent=1))
         return 0
     doc = json.load(open(argv[0], encoding="utf-8"))
     now = _ts(doc.get("now")) or datetime.now(timezone.utc)
     out = assess(doc["workflows"], doc["executions"], doc.get("expected_minutes", {}), now)
-    print(json.dumps(out, indent=1))
+    print(render_markdown(out) if markdown else json.dumps(out, indent=1))
     return 0
 
 
