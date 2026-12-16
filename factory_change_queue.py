@@ -60,6 +60,10 @@ ACTION_PRIORITY = {
 
 DEFAULT_MAX_ATTEMPTS = int(os.environ.get("GF_FACTORY_QUEUE_MAX_ATTEMPTS", "3"))
 MAX_ACTIVE_QUEUE = int(os.environ.get("GF_FACTORY_QUEUE_MAX_ACTIVE", "100"))
+# A process killed between its RUNNING event and its DONE/RETRY event leaves a
+# task stuck forever unless a later tick recovers it. Only a RUNNING row older
+# than this is retried; a fresh one may still be executing.
+RUNNING_STALE_SECONDS = int(os.environ.get("GF_FACTORY_QUEUE_RUNNING_STALE_SECONDS", "900"))
 MAX_RESULT_CHARS = 500
 
 
@@ -348,6 +352,17 @@ def _runnable(now):
         state = item.get("state")
         if state == "QUEUED":
             runnable.append(item)
+        elif state == "RUNNING":
+            # A hard kill between the RUNNING event and the matching DONE/RETRY
+            # event leaves the task stuck forever unless a later tick recovers
+            # it. A fresh RUNNING row is left alone: it may still be executing.
+            stamp = item.get("started_at") or item.get("at")
+            try:
+                started = _now(stamp) if stamp else None
+            except (TypeError, ValueError):
+                started = None
+            if started is None or (now - started).total_seconds() >= RUNNING_STALE_SECONDS:
+                runnable.append(item)
         elif state == "RETRY":
             next_at = item.get("next_attempt_at")
             try:
