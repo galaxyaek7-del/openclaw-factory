@@ -579,4 +579,4 @@
 - **إصلاح تناقض تشخيص الفجوات:** `affiliate/diagnostics.py` كان يعلن `NO_PUBLICATION` و«nothing published» ويذكر 10 منتجات وMedium QA-passed، بينما 116 listing حي. صار `PRIMARY_BOTTLENECK=NO_TRACKED_AFFILIATE_LANDING` والنصوص توضح أن القمع الأفلييت هو غير المقيس وأن نشر المتجر يُتتبَّع في `product_registry`. و`factory_gap_engine.py` يوسم دليل `G-BOTTLENECK` بـ`affiliate-funnel:`؛ اختبارات محدّثة/جديدة في diagnostics وautonomy وgap_engine.
 - **الاختبارات:** 63 ناجحة (diagnostics/autonomy/lifecycle/orchestrator/gap_engine). أُعيد توليد تقرير الفجوات المحلي غير المتتبع بأثر صحيح (`biggest_bottleneck=NO_TRACKED_AFFILIATE_LANDING`).
 - **بوابة الانحدار:** آخر سجل PASS `2026-12-17T09:23:36Z` (Python 1132/0 + Node 35/35، `failed=0`)؛ `--status` أفاد أنها نُفذت لـ2026-12-17؛ التالي بعد منتصف ليل UTC.
-- **CI:** يُتحقق بعد الدفع. **لا نشر/إنفاق/تواصل**؛ `sales_count=0` و`FIRST_SALE_VERIFIED = 0`؛ المتبقي قرارات المؤسس.
+- **CI:** `fb706df7` PASS 36/36. **لا نشر/إنفاق/تواصل**؛ `sales_count=0` و`FIRST_SALE_VERIFIED = 0`؛ المتبقي قرارات المؤسس.
