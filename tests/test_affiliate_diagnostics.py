@@ -108,6 +108,19 @@ class TestQueueAndFounder(unittest.TestCase):
                   "factory_can_do", "single_founder_action"):
             self.assertTrue(feb[k])
 
+    def test_16_affiliate_scope_not_misstated_as_nothing_published(self):
+        feb = dg.founder_effort_blocker()
+        text = " ".join(str(feb[k]) for k in ("blocker", "why_it_exists",
+                                               "factory_completed", "single_founder_action")).lower()
+        self.assertNotIn("nothing published", text)
+        self.assertNotIn("nothing is published", text)
+        self.assertNotIn("10 gumroad products", text)
+        self.assertIn("affiliate", feb["blocker"].lower())
+        b = dg.bottleneck_engine()
+        self.assertEqual(b["PRIMARY_BOTTLENECK"], "NO_TRACKED_AFFILIATE_LANDING")
+        self.assertNotIn("nothing published", b["EVIDENCE"].lower())
+        self.assertIn("storefront", b["EVIDENCE"].lower())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

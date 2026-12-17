@@ -54,7 +54,7 @@ def funnel_diagnostic() -> dict:
                   "evidence": "OBSERVED — affiliate_clicks.jsonl (test-burst pattern)" if clicks else "UNKNOWN"},
         "LANDING": {"available_data": False, "freshness": "UNKNOWN",
                     "sample": 0, "status": "NOT_IN_MARKET",
-                    "evidence": "UNKNOWN — nothing published, no landing to measure"},
+                    "evidence": "UNKNOWN — no tracked affiliate landing surface; storefront listings are tracked separately"},
         "SIGNUP": {"available_data": False, "freshness": "UNKNOWN",
                    "sample": 0, "status": "NOT_IN_MARKET", "evidence": "UNKNOWN"},
         "PURCHASE": {"available_data": False, "freshness": "UNKNOWN",
@@ -143,7 +143,8 @@ def diagnose_bottleneck(funnel=None) -> dict:
     stages = funnel["stages"]
     if stages["LANDING"]["status"] == "NOT_IN_MARKET":
         return {"bottleneck": "NOT_IN_MARKET",
-                "reason": "nothing published — no market test exists to diagnose"}
+                "reason": "no tracked affiliate landing surface; storefront listings "
+                          "are tracked separately (affiliate funnel unmeasurable)"}
     tw = tracking_firewall()
     if tw["status"] == "HOLD":
         return {"bottleneck": "TRACKING_FAILURE",
@@ -159,19 +160,18 @@ def diagnose_bottleneck(funnel=None) -> dict:
 
 
 def founder_effort_blocker() -> dict:
-    """One blocked state → one founder action. Current state has exactly
-    one structural blocker upstream of everything: nothing is published,
-    so no market test exists. The factory lists what IT already did so
-    the founder sees a single unlock, not a task list."""
+    """Affiliate funnel states one blocked launch surface and one founder
+    action for that funnel. Storefront catalog publication is tracked by
+    product_registry, not asserted here."""
     return {
-        "blocker": "NOT_IN_MARKET — no published surface, no measurable journey",
-        "why_it_exists": "publication is founder-gated (account credentials + "
+        "blocker": "NOT_IN_MARKET — no tracked affiliate landing surface with a measurable journey",
+        "why_it_exists": "an affiliate landing launch is founder-gated (account credentials + "
                          "brand authority live outside the factory)",
-        "factory_completed": ("10 Gumroad products live; Systeme.io video + package ready; "
-                              "Medium draft QA-passed; affiliate OS + diagnostics operational"),
+        "factory_completed": ("affiliate link registry + diagnostics operational; "
+                              "storefront catalog publication is tracked separately"),
         "factory_can_do": "monitor, diagnose, queue opportunities — everything short of publishing",
-        "single_founder_action": "publish ONE surface (Medium draft is QA-ready) — "
-                                 "that single act opens EXPOSURE→VIEW→CLICK measurement",
+        "single_founder_action": "publish ONE tracked affiliate landing surface — "
+                                 "that single act opens EXPOSURE→VIEW→CLICK→LANDING measurement",
     }
 
 
@@ -187,7 +187,7 @@ def bottleneck_engine() -> dict:
                   "INSUFFICIENT_DATA": "LEVEL 2 (monitor, await window)"}.get(
                       primary, "LEVEL 1 (diagnose only)")
     return {
-        "PRIMARY_BOTTLENECK": "NO_PUBLICATION" if primary == "NOT_IN_MARKET" else primary,
+        "PRIMARY_BOTTLENECK": "NO_TRACKED_AFFILIATE_LANDING" if primary == "NOT_IN_MARKET" else primary,
         "SECONDARY_BOTTLENECKS": [
             b for b in ("TRACKING_FAILURE[hold=%s]" % (tw["status"] == "HOLD"),
                         "DATA_CONTAMINATION[attribution-flood-quarantined]",
@@ -197,8 +197,8 @@ def bottleneck_engine() -> dict:
         ],
         "EVIDENCE": base["reason"],
         "CONFIDENCE": "HIGH" if primary == "NOT_IN_MARKET" else "MEDIUM",
-        "RECOMMENDED_NEXT_ACTION": "founder publishes ONE surface" if primary == "NOT_IN_MARKET"
-                                   else "continue monitoring",
+        "RECOMMENDED_NEXT_ACTION": "founder publishes ONE tracked affiliate landing surface"
+                                   if primary == "NOT_IN_MARKET" else "continue monitoring",
         "AUTOMATION_LEVEL": automation,
         "FOUNDER_GATE_REQUIRED": primary == "NOT_IN_MARKET",
     }

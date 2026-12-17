@@ -116,9 +116,10 @@ def detect_gaps(obs=None):
     bn = obs.get("bottleneck")
     if isinstance(bn, dict) and bn.get("PRIMARY_BOTTLENECK"):
         add("G-BOTTLENECK", "commercially_valuable", "conversion",
-            "PRIMARY=%s; EVIDENCE=%s" % (bn.get("PRIMARY_BOTTLENECK"), bn.get("EVIDENCE")),
+            "affiliate-funnel: PRIMARY=%s; EVIDENCE=%s" % (
+                bn.get("PRIMARY_BOTTLENECK"), bn.get("EVIDENCE")),
             "do NOT build new products while this holds (s22); monitor only",
-            "PRIMARY_BOTTLENECK advances past current stage")
+            "affiliate-funnel bottleneck clears (storefront tracked separately)")
     if obs.get("revenue_usd") == 0:
         add("G-FIRST-SALE", "missing", "conversion",
             "totalSales=0, 0 sale rows in sales_ledger (V69/V70 re-reads)",

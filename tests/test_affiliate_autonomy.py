@@ -142,7 +142,7 @@ class TestMaintenanceLoop(unittest.TestCase):
                   "CONFIDENCE", "RECOMMENDED_NEXT_ACTION", "AUTOMATION_LEVEL",
                   "FOUNDER_GATE_REQUIRED"):
             self.assertIn(k, b)
-        self.assertEqual(b["PRIMARY_BOTTLENECK"], "NO_PUBLICATION")
+        self.assertEqual(b["PRIMARY_BOTTLENECK"], "NO_TRACKED_AFFILIATE_LANDING")
 
     def test_signal_quality_ladder(self):
         q = dg.signal_quality()

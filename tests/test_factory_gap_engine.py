@@ -32,6 +32,15 @@ class TestGapEngine(unittest.TestCase):
         for g in rep["gaps"]:
             self.assertIn(g["class"], ge.GAP_CLASSES)
 
+    def test_bottleneck_gap_is_scoped_to_affiliate_funnel(self):
+        obs = {"bottleneck": {"PRIMARY_BOTTLENECK": "NO_TRACKED_AFFILIATE_LANDING",
+                              "EVIDENCE": "no tracked affiliate landing surface; "
+                                          "storefront listings are tracked separately"}}
+        gaps = ge.detect_gaps(obs)
+        bn = [g for g in gaps if g["gap_id"] == "G-BOTTLENECK"][0]
+        self.assertTrue(bn["evidence"].startswith("affiliate-funnel: PRIMARY=NO_TRACKED_AFFILIATE_LANDING"))
+        self.assertNotIn("nothing published", bn["evidence"].lower())
+
 
 class TestLearningGate(unittest.TestCase):
     def test_held_or_draft_never_concludes_early(self):

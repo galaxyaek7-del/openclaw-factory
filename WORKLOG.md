@@ -572,3 +572,11 @@
 - **فحوص سلامة حية:** 0 روابط/أصول محلية مفقودة في 157 صفحة؛ 133/133 عنوان sitemap حيّ HTTP 200؛ `check_doctrine` 54/54.
 - **إصلاح مولّد sitemap (أداة محلية غير متتبعة عمداً):** `render_sitemap()` كان يحذف أي مدخل خارج `customer_site/` عند `--write-sitemap` (`public_site/market-validation.html`)؛ صار يحتفظ به مع lastmod ما دام ملفه موجوداً (اختبارات 26/26). أُعيد توليد `sitemap.xml`: 133 عنواناً، ERROR=0 WARNING=1 NOTE=45.
 - **لا نشر/إنفاق/مبيعات**؛ `sales_count=0` و`FIRST_SALE_VERIFIED = 0`.
+
+### 2026-12-17 (جولة 54 — إزالة تناقض NO_PUBLICATION عن متجر حي وتدقيق النسخة المحلية)
+
+- **النسخة الاحتياطية المحلية:** أحدث `data/_backups/local-2026-12-17`: 19 ملفاً مستعاداً ومُتحققاً بـSHA-256، `refused_secret=[]`؛ المفقود 3 ملفات kids/YouTube (`kids_upload_approvals.json`، `kids_feedback.jsonl`، `youtube_uploads.jsonl`) لأنها لم تُنشأ بعد ومسار kids غير معتمد (`approval`/`credentials` فاشلان في `kids_youtube_status.json`)؛ السلوك مقصود (يُبلَّغ لا يُفشل) فلا إصلاح.
+- **إصلاح تناقض تشخيص الفجوات:** `affiliate/diagnostics.py` كان يعلن `NO_PUBLICATION` و«nothing published» ويذكر 10 منتجات وMedium QA-passed، بينما 116 listing حي. صار `PRIMARY_BOTTLENECK=NO_TRACKED_AFFILIATE_LANDING` والنصوص توضح أن القمع الأفلييت هو غير المقيس وأن نشر المتجر يُتتبَّع في `product_registry`. و`factory_gap_engine.py` يوسم دليل `G-BOTTLENECK` بـ`affiliate-funnel:`؛ اختبارات محدّثة/جديدة في diagnostics وautonomy وgap_engine.
+- **الاختبارات:** 63 ناجحة (diagnostics/autonomy/lifecycle/orchestrator/gap_engine). أُعيد توليد تقرير الفجوات المحلي غير المتتبع بأثر صحيح (`biggest_bottleneck=NO_TRACKED_AFFILIATE_LANDING`).
+- **بوابة الانحدار:** آخر سجل PASS `2026-12-17T09:23:36Z` (Python 1132/0 + Node 35/35، `failed=0`)؛ `--status` أفاد أنها نُفذت لـ2026-12-17؛ التالي بعد منتصف ليل UTC.
+- **CI:** يُتحقق بعد الدفع. **لا نشر/إنفاق/تواصل**؛ `sales_count=0` و`FIRST_SALE_VERIFIED = 0`؛ المتبقي قرارات المؤسس.
