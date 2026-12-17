@@ -70,6 +70,7 @@ p{margin:0 0 1rem}
 .status.warn{color:var(--warn);border-color:rgba(217,164,65,.4)}
 footer{border-top:1px solid #1a1e2a;padding:2rem 0;text-align:center;color:var(--ink-faint);font-size:.8rem}
 </style>
+<script src="assets/gf-pageview.js" defer></script>
 </head>
 <body>
 <header>
@@ -82,20 +83,6 @@ footer{border-top:1px solid #1a1e2a;padding:2rem 0;text-align:center;color:var(-
 _SITE_TAIL = """</div>
 </main>
 <footer>Galaxy Forge · __YEAR__ · Content generated from our opportunity records; verification status is shown on each page. Affiliate links activate only after founder approval.</footer>
-<script>
-// Privacy-minimal page-view beacon (Autonomous Enterprise Directive gap #2,
-// 2026-08-15): records ONE real page view via the existing public
-// /api/page-view endpoint (click_tracking.record_page_view). Sends only the
-// page id + referrer -- no cookies, no fingerprinting, no third party.
-try {
-  fetch('/api/page-view', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ page_id: '__PAGE_ID__' }),
-    keepalive: true,
-  }).catch(function () {});
-} catch (e) {}
-</script>
 </body>
 </html>
 """

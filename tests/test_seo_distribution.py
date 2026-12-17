@@ -97,6 +97,13 @@ class SeoDistributionTest(unittest.TestCase):
         content = (sd._CUSTOMER_SITE_DIR / "guide-digitalocean-affiliate-program.html").read_text(encoding="utf-8")
         self.assertIn("no commission is collected from this page today", content.lower())
 
+    def test_generated_page_uses_external_beacon_not_dead_inline_fetch(self):
+        self._write_opps([_make_opp()])
+        sd.publish_seo_pages()
+        content = (sd._CUSTOMER_SITE_DIR / "guide-digitalocean-affiliate-program.html").read_text(encoding="utf-8")
+        self.assertEqual(content.count("gf-pageview.js"), 1)
+        self.assertNotIn("/api/page-view", content)
+
     def test_generated_page_wraps_long_values_on_mobile(self):
         self._write_opps([_make_opp()])
         sd.publish_seo_pages()
