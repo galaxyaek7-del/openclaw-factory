@@ -217,6 +217,25 @@ def parse_pytest(out):
     return (int(m_pass.group(1)) if m_pass else 0), failed, failed_ids
 
 
+_SECRET_ASSIGN = re.compile(
+    r"(?i)\b([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD|PASSWD|AUTH)[A-Z0-9_]*)\s*[=:]\s*\S+")
+_LONG_OPAQUE = re.compile(r"\b[A-Fa-f0-9]{32,}\b|\b[A-Za-z0-9+/_-]{40,}={0,2}\b")
+
+
+def redacted_tail(stdout="", stderr="", limit=1200):
+    """A short, secret-free excerpt of a failed test's output.
+
+    Two consecutive midnight gate runs failed on test_agent_chain_e2e.js with
+    no evidence beyond the filename, so the next failure must be diagnosable.
+    Env-style assignments and long opaque runs are removed before storage.
+    """
+    text = "\n".join(part for part in (stdout or "", stderr or "") if part).strip()
+    text = _SECRET_ASSIGN.sub(r"\1=<redacted>", text)
+    text = _LONG_OPAQUE.sub("<redacted>", text)
+    return text[-limit:]
+
+
+
 def run_gate(py=PY_TESTS, js=JS_TESTS, tests_dir=ROOT / "tests", runner=_run):
     files = [str(tests_dir / f"{n}.py") for n in py if (tests_dir / f"{n}.py").exists()]
     skipped = [f"{n}.py" for n in py if not (tests_dir / f"{n}.py").exists()]
@@ -230,6 +249,7 @@ def run_gate(py=PY_TESTS, js=JS_TESTS, tests_dir=ROOT / "tests", runner=_run):
         if p.returncode != 0 and not fa and not ids:
             failed += 1
     js_pass = js_fail = 0
+    node_output = {}
     for n in js:
         f = tests_dir / f"{n}.js"
         if not f.exists():
@@ -242,8 +262,12 @@ def run_gate(py=PY_TESTS, js=JS_TESTS, tests_dir=ROOT / "tests", runner=_run):
         else:
             js_fail += 1
             failures.append(f"{n}.js")
-    return {"python": {"files": len(files), "passed": passed, "failed": failed}, "node": {"files": js_pass + js_fail, "passed_files": js_pass, "failed_files": js_fail},
-            "failed": failed + js_fail, "failures": failures[:30], "skipped_missing": skipped, "seconds": durations}
+            node_output[f"{n}.js"] = redacted_tail(p.stdout, p.stderr)
+    result = {"python": {"files": len(files), "passed": passed, "failed": failed}, "node": {"files": js_pass + js_fail, "passed_files": js_pass, "failed_files": js_fail},
+              "failed": failed + js_fail, "failures": failures[:30], "skipped_missing": skipped, "seconds": durations}
+    if node_output:
+        result["node_output"] = node_output
+    return result
 
 
 def run_once(now=None, force=False, out=OUT, state=STATE, gate=run_gate):

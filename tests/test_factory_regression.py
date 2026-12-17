@@ -51,6 +51,23 @@ def test_a_pytest_crash_without_a_summary_is_still_a_failure(tmp_path):
     assert r["failed"] >= 1
 
 
+def test_a_node_failure_keeps_a_redacted_output_tail(tmp_path):
+    d = make_tests(tmp_path, [], ["j"])
+
+    def runner(cmd, timeout):
+        return SimpleNamespace(
+            stdout="boom GROQ_KEY=super-secret-value\nabcdef0123456789abcdef0123456789abcdef\n",
+            stderr="", returncode=1), 0.1
+
+    r = fr.run_gate(py=[], js=["j"], tests_dir=d, runner=runner)
+    assert r["failed"] == 1 and "j.js" in r["failures"]
+    tail = r["node_output"]["j.js"]
+    assert "boom" in tail
+    assert "super-secret-value" not in tail
+    assert "abcdef0123456789abcdef0123456789abcdef" not in tail
+    assert "<redacted>" in tail
+
+
 def test_once_a_day_and_result_file(tmp_path):
     out, st = tmp_path / "o.json", tmp_path / "s.json"
     gate = lambda: {"python": {"files": 1, "passed": 3, "failed": 0}, "node": {"files": 1, "passed_files": 1, "failed_files": 0}, "failed": 0, "failures": [], "skipped_missing": [], "seconds": {}}  # noqa: E731
