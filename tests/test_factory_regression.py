@@ -68,6 +68,18 @@ def test_a_node_failure_keeps_a_redacted_output_tail(tmp_path):
     assert "<redacted>" in tail
 
 
+def test_gate_env_drops_dotenv_keys(tmp_path, monkeypatch):
+    dotenv = tmp_path / ".env"
+    dotenv.write_text("GROQ_KEY=secret\nFACTORY_LIVE_PUBLISH=true\n", encoding="utf-8")
+    monkeypatch.setenv("GROQ_KEY", "leaked")
+    monkeypatch.setenv("FACTORY_LIVE_PUBLISH", "true")
+    env = fr.child_env(dotenv)
+    assert "GROQ_KEY" not in env
+    assert "FACTORY_LIVE_PUBLISH" not in env
+    assert env["CI"] == "true"
+    assert env["PYTHONIOENCODING"] == "utf-8"
+
+
 def test_once_a_day_and_result_file(tmp_path):
     out, st = tmp_path / "o.json", tmp_path / "s.json"
     gate = lambda: {"python": {"files": 1, "passed": 3, "failed": 0}, "node": {"files": 1, "passed_files": 1, "failed_files": 0}, "failed": 0, "failures": [], "skipped_missing": [], "seconds": {}}  # noqa: E731

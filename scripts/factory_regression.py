@@ -199,10 +199,31 @@ JS_TESTS = ["test_factory_loop_demand_gate", "test_attribution_filter", "test_op
             "test_qa_engine_path_safety"]
 
 
+def child_env(dotenv_path=None):
+    """The environment for gate subprocesses: like CI, never the loop's .env.
+
+    The loop loads .env into its process, so the midnight gate inherited real
+    provider keys and flag values that CI never has. test_agent_chain_e2e.js
+    then took a different code path and failed every midnight while passing in
+    a clean shell and in CI. Strip every key named in .env so the gate tests
+    the same hermetic configuration CI tests.
+    """
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", CI="true")
+    path = Path(dotenv_path) if dotenv_path else ROOT / ".env"
+    try:
+        for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            k, sep, _ = line.strip().partition("=")
+            if sep and k.strip() and not k.strip().startswith("#"):
+                env.pop(k.strip(), None)
+    except OSError:
+        pass
+    return env
+
+
 def _run(cmd, timeout):
     t = time.time()
     p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
-                       env=dict(os.environ, PYTHONIOENCODING="utf-8", CI="true"))
+                       env=child_env())
     return p, round(time.time() - t, 1)
 
 
