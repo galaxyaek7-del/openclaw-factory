@@ -11,10 +11,12 @@ opportunities (data/commission_opportunities.jsonl). Every page:
   * discloses honestly that the affiliate link is not yet live (HUMAN_GATE)
   * registers itself in a publish ledger (data/seo_pages.json) so pages
     are never duplicated and every page's existence is auditable
-  * tracks real page views via the existing record_page_view() ledger
+  * loads assets/gf-pageview.js once on every generated page: hosted
+    GoatCounter visit counts and buy-link click events, plus the same-origin
+    /api/page-view receiver wherever the host actually has one
 
-Read-only for ledgers (append to seo_pages.json registry + page views);
-never contacts a platform, never spends money, never fabricates revenue.
+Read-only for ledgers (append to seo_pages.json registry); never contacts a
+platform, never spends money, never fabricates revenue.
 Idempotent: regenerating for the same opportunity updates the page in
 place and never duplicates the registry entry.
 """
