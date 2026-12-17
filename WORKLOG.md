@@ -565,3 +565,10 @@
 - **بوابة الانحدار (سبب جذري حقيقي):** `test_agent_chain_e2e.js` كان يفشل في تشغيل منتصف الليل لأن الحلقة تحمّل `.env` في بيئتها فترثها البوابة (مفاتيح/أعلام حقيقية تغيّر مسار الاختبار)، بينما ينجح في shell نظيف وCI؛ أُعيد إنتاج الفشل بتحميل `.env` (rc=1). الإصلاح: `child_env()` في `factory_regression.py` يحذف كل مفتاح مذكور في `.env` من بيئة الاختبارات (تحصين كامل) + حفظ مقتطف مخرجات مموّه الأسرار للاختبار الفاشل (7/7 اختبارات)؛ إعادة التشغيل الآن: **Python 1132/0 + Node 35/35**؛ الطبيب: لا مشاكل وكيل إلا C2 (`metricool NEEDS_AUTH`).
 - **CI:** `71fca7b0` PASS 37/37، `175cdaff` PASS 36/36، `6bab413d` PASS 37/37، `33ab1f8e` PASS 36/36، `bfebb4be` PASS 36/36، `5259141c` PASS 36/36، `bd0061e8` PASS 36/36. وتحقّقت البوابة تحت بيئة تحاكي الحلقة (تحميل `.env` ثم تشغيلها): `test_agent_chain_e2e` ناجح.
 - **لا بيع/لا إنفاق**؛ `sales_count=0` و`FIRST_SALE_VERIFIED = 0`؛ المتبقي قرارات مؤسس (Metricool/Pinterest، مفاتيح النشر، Amazon، يوتيوب الأطفال).
+
+### 2026-12-17 (جولة 53 — تدقيق فشل الحلقة وإصلاح فقد مدخلات sitemap عند إعادة التوليد)
+
+- **تدقيق كل فشل في `factory_loop.log`:** لا عطل متكرر غير مُصلَح؛ فشل `sales_poll` (60s) و`pinterest_queue`/`golden_hunter`/Gumroad في 15–16/12 تزامن مع استئناف النظام من السكون (سجلات المشرف: فجوات 3.6–67 دقيقة)، و`research_chain_daily` (UnicodeEncodeError) أُصلح سابقاً في `304dcf0a`، و`factory_regression` أُصلح في `5259141c`.
+- **فحوص سلامة حية:** 0 روابط/أصول محلية مفقودة في 157 صفحة؛ 133/133 عنوان sitemap حيّ HTTP 200؛ `check_doctrine` 54/54.
+- **إصلاح مولّد sitemap (أداة محلية غير متتبعة عمداً):** `render_sitemap()` كان يحذف أي مدخل خارج `customer_site/` عند `--write-sitemap` (`public_site/market-validation.html`)؛ صار يحتفظ به مع lastmod ما دام ملفه موجوداً (اختبارات 26/26). أُعيد توليد `sitemap.xml`: 133 عنواناً، ERROR=0 WARNING=1 NOTE=45.
+- **لا نشر/إنفاق/مبيعات**؛ `sales_count=0` و`FIRST_SALE_VERIFIED = 0`.
