@@ -99,6 +99,36 @@ def test_direct_publisher_status_no_ledger_counts_zero_posted(tmp_path):
     (tmp_path / "data" / "pinterest_queue.json").write_text(json.dumps({"items": [{"status": "READY"}]}), encoding="utf-8")
     assert dr.direct_publisher_status(tmp_path) == {"ready": 1, "published_via_direct": 0}
 
+def test_live_delivery_flags_only_rows_still_live_in_registry(tmp_path):
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "data").mkdir()
+    (tmp_path / "reports" / "GUMROAD_DELIVERY_AUDIT_2026-12-14.json").write_text(json.dumps({
+        "generated_at": "2026-12-14T07:04:44+00:00",
+        "rows": [
+            {"slug": "livebad", "issues": ["THIN_DELIVERABLE"]},
+            {"slug": "unpub", "issues": ["PAYABLE_ZERO"]},
+            {"slug": "liveok", "issues": []},
+        ]}), encoding="utf-8")
+    (tmp_path / "reports" / "GUMROAD_DELIVERY_AUDIT_2026-12-07.json").write_text(json.dumps({
+        "generated_at": "2026-12-07T00:00:00+00:00", "rows": [{"slug": "liveok", "issues": ["PAYABLE_ZERO"]}]}),
+        encoding="utf-8")
+    (tmp_path / "data" / "product_registry.json").write_text(json.dumps({"products": [
+        {"published": True, "primary_state": "PUBLIC_LISTING_VERIFIED", "url": "https://aekraft.gumroad.com/l/livebad"},
+        {"published": True, "primary_state": "PUBLIC_LISTING_VERIFIED", "url": "https://aekraft.gumroad.com/l/liveok"},
+        {"published": False, "primary_state": "UPLOAD_COMPLETED", "url": "https://aekraft.gumroad.com/l/unpub"},
+    ]}), encoding="utf-8")
+    flags = dr.live_delivery_flags(tmp_path)
+    assert [(f["slug"], f["issues"]) for f in flags] == [("livebad", ["THIN_DELIVERABLE"])]
+    assert flags[0]["audit"] == "GUMROAD_DELIVERY_AUDIT_2026-12-14.json"
+
+
+def test_live_delivery_flags_missing_or_corrupt_is_empty(tmp_path):
+    assert dr.live_delivery_flags(tmp_path) == []
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "GUMROAD_DELIVERY_AUDIT_2026-12-14.json").write_text("{broken", encoding="utf-8")
+    assert dr.live_delivery_flags(tmp_path) == []
+
+
 def test_json_output_stays_ascii_when_the_report_contains_arabic(monkeypatch, capsys):
     # 2026-12-15: the cp1252 console codec crashed --json before it could print
     # the Arabic needs_founder entries, so the doctor reported nothing.

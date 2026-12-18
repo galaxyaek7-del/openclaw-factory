@@ -186,6 +186,48 @@ def latest_connector_auth(records):
             "detail": str(pl.get("detail") or "")[:200]}
 
 
+def live_delivery_flags(root=None):
+    """Live registry listings still carrying issues from the newest Gumroad
+    delivery audit. That audit is weekly, and issues on listings later
+    unpublished must not be reported as live. Read-only."""
+    root = Path(root) if root is not None else ROOT
+    try:
+        reports = sorted((root / "reports").glob("GUMROAD_DELIVERY_AUDIT_*.json"))
+    except OSError:
+        return []
+    if not reports:
+        return []
+    try:
+        audit = json.loads(reports[-1].read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    try:
+        registry = json.loads((root / "data" / "product_registry.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    live = set()
+    for product in registry.get("products", []) if isinstance(registry, dict) else []:
+        if not isinstance(product, dict):
+            continue
+        if product.get("published") is not True:
+            continue
+        if product.get("primary_state") != "PUBLIC_LISTING_VERIFIED":
+            continue
+        slug = str(product.get("url") or "").rstrip("/").rsplit("/", 1)[-1]
+        if slug:
+            live.add(slug)
+    flags = []
+    for row in audit.get("rows", []) if isinstance(audit, dict) else []:
+        if not isinstance(row, dict) or row.get("slug") not in live:
+            continue
+        issues = row.get("issues") or []
+        if issues:
+            flags.append({"slug": row.get("slug"), "issues": issues,
+                          "audit": reports[-1].name,
+                          "generated_at": audit.get("generated_at")})
+    return flags
+
+
 def run(now=None):
     now = now or datetime.now(timezone.utc)
     import autonomy_selfcheck
@@ -245,6 +287,16 @@ def run(now=None):
                 problems.append(f"listing {f['slug']}: {f['kind']} ({f['detail']})")
     except (OSError, ValueError):
         pass
+    try:
+        df = live_delivery_flags(ROOT)
+        rep["live_delivery_audit"] = {
+            "audit": df[0]["audit"] if df else None,
+            "flagged": len(df),
+        }
+        for f in df:
+            problems.append(f"live listing {f['slug']}: {', '.join(f['issues'])} (delivery audit {str(f.get('generated_at') or '')[:10]})")
+    except Exception as e:  # noqa: BLE001  the delivery-audit check must never stop the round
+        rep["live_delivery_audit"] = {"error": type(e).__name__}
     try:
         import data_integrity_check as dic
         bj, bl = dic.scan()
