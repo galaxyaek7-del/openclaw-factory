@@ -17,6 +17,7 @@ from datetime import datetime, date
 CONFIG_PATH = "config/reality.json"
 FINANCE_PATH = "finance_data.json"
 LEDGER_PATH = "data/sales_ledger.jsonl"
+REGISTRY_PATH = "data/product_registry.json"
 
 
 def count_books_on_disk(books_dir="books"):
@@ -144,6 +145,39 @@ def count_live_channel_publishes(ledger_path=LEDGER_PATH):
     return counts
 
 
+def count_registry_live_publishes(registry_path=REGISTRY_PATH):
+    """Current live listings per platform from data/product_registry.json.
+
+    The registry is rebuilt from the live storefront; PUBLISHED + PUBLIC_LISTING_VERIFIED
+    means the listing exists now. Only currently live rows are counted, not historical
+    publish attempts."""
+    try:
+        data = _load_json(registry_path)
+    except Exception:
+        return {}
+    products = data.get("products", []) if isinstance(data, dict) else []
+    counts = {}
+    for product in products:
+        if not isinstance(product, dict):
+            continue
+        if product.get("published") is not True:
+            continue
+        if product.get("primary_state") != "PUBLIC_LISTING_VERIFIED":
+            continue
+        platform = None
+        external = product.get("external_ids")
+        if isinstance(external, dict):
+            for key, value in external.items():
+                if value and key != "internal":
+                    platform = str(key)
+                    break
+        if not platform:
+            url = str(product.get("url") or "")
+            platform = "gumroad" if "gumroad.com" in url else "unknown"
+        counts[platform] = counts.get(platform, 0) + 1
+    return counts
+
+
 def days_since_first_publish(config):
     try:
         books = config.get("published_books", []) if config else []
@@ -175,7 +209,11 @@ def scorecard():
 
     books_on_disk = count_books_on_disk()
     published = count_published(config)
-    channel_published = count_live_channel_publishes()
+    registry_published = count_registry_live_publishes()
+    channel_publish_events = count_live_channel_publishes()
+    channel_published = registry_published or channel_publish_events
+    channel_published_source = ("product_registry" if registry_published
+                                else "sales_ledger.publish_attempt")
     channel_published_total = sum(channel_published.values())
     total_published = published + channel_published_total
     units_sold = count_units_sold()
@@ -209,6 +247,8 @@ def scorecard():
         "books_published": published,
         "channel_published": channel_published,
         "channel_published_total": channel_published_total,
+        "channel_published_source": channel_published_source,
+        "channel_publish_events": channel_publish_events,
         "total_published": total_published,
         "units_sold": units_sold,
         "net_revenue_usd": revenue,

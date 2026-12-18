@@ -31,6 +31,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 _FACTORY_ROOT = Path(__file__).resolve().parent.parent
 if str(_FACTORY_ROOT) not in sys.path:
@@ -309,6 +310,71 @@ class TestNoFabricatedRevenue(unittest.TestCase):
             self.assertNotIn("VERIFIED", blob)
         finally:
             os.unlink(path)
+
+
+class TestRealityScorecardLiveListings(unittest.TestCase):
+    def test_registry_counts_only_live_verified_published(self):
+        import reality
+        path = _write(json.dumps({"products": [
+            {"internal_id": "A", "published": True, "primary_state": "PUBLIC_LISTING_VERIFIED",
+             "external_ids": {"gumroad": "x"}, "url": "https://aekraft.gumroad.com/l/a"},
+            {"internal_id": "B", "published": False, "primary_state": "PUBLIC_LISTING_VERIFIED",
+             "external_ids": {"gumroad": "y"}, "url": "https://aekraft.gumroad.com/l/b"},
+            {"internal_id": "C", "published": True, "primary_state": "UPLOAD_COMPLETED",
+             "external_ids": {"gumroad": "z"}, "url": "https://aekraft.gumroad.com/l/c"},
+            {"internal_id": "D", "published": True, "primary_state": "PUBLIC_LISTING_VERIFIED",
+             "url": "https://aekraft.gumroad.com/l/d"},
+            {"internal_id": "E", "published": True, "primary_state": "PUBLIC_LISTING_VERIFIED",
+             "external_ids": {"paddle": "p"}, "url": "https://example.test/e"},
+        ]}))
+        try:
+            self.assertEqual(reality.count_registry_live_publishes(path),
+                             {"gumroad": 2, "paddle": 1})
+        finally:
+            os.unlink(path)
+
+    def test_registry_missing_or_corrupt_is_empty_not_a_crash(self):
+        import reality
+        self.assertEqual(reality.count_registry_live_publishes(
+            os.path.join(tempfile.gettempdir(), "gf-no-such-registry.json")), {})
+        path = _write("{not json")
+        try:
+            self.assertEqual(reality.count_registry_live_publishes(path), {})
+        finally:
+            os.unlink(path)
+
+    def test_scorecard_prefers_live_registry_and_records_event_count(self):
+        import reality
+        with patch.object(reality, "load_reality_config", return_value={"published_books": []}), \
+             patch.object(reality, "count_books_on_disk", return_value=0), \
+             patch.object(reality, "count_units_sold", return_value=0), \
+             patch.object(reality, "net_revenue", return_value=0.0), \
+             patch.object(reality, "count_registry_live_publishes",
+                          return_value={"gumroad": 116}), \
+             patch.object(reality, "count_live_channel_publishes",
+                          return_value={"gumroad": 105, "paddle": 1}):
+            card = reality.scorecard()
+        self.assertEqual(card["channel_published"], {"gumroad": 116})
+        self.assertEqual(card["channel_published_total"], 116)
+        self.assertEqual(card["total_published"], 116)
+        self.assertEqual(card["channel_published_source"], "product_registry")
+        self.assertEqual(card["channel_publish_events"], {"gumroad": 105, "paddle": 1})
+
+    def test_scorecard_falls_back_to_publish_events_without_registry(self):
+        import reality
+        with patch.object(reality, "load_reality_config", return_value={"published_books": []}), \
+             patch.object(reality, "count_books_on_disk", return_value=0), \
+             patch.object(reality, "count_units_sold", return_value=0), \
+             patch.object(reality, "net_revenue", return_value=0.0), \
+             patch.object(reality, "count_registry_live_publishes", return_value={}), \
+             patch.object(reality, "count_live_channel_publishes",
+                          return_value={"gumroad": 3}):
+            card = reality.scorecard()
+        self.assertEqual(card["channel_published"], {"gumroad": 3})
+        self.assertEqual(card["channel_published_total"], 3)
+        self.assertEqual(card["total_published"], 3)
+        self.assertEqual(card["channel_published_source"],
+                         "sales_ledger.publish_attempt")
 
 
 if __name__ == "__main__":
