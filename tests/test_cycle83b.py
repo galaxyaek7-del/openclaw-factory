@@ -420,7 +420,9 @@ class TestRealityScorecardLiveListings(unittest.TestCase):
             card = reality.scorecard()
         self.assertEqual(card["verdict"], "CRITICAL")
         self.assertIn("Published 116 products across channels", card["reason"])
-        self.assertIn("zero sales in 89 days", card["reason"])
+        self.assertIn("zero sales recorded in 89 days", card["reason"])
+        self.assertNotIn("market has rejected", card["reason"])
+        self.assertIn("traffic", card["next_action"])
 
 
 if __name__ == "__main__":

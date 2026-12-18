@@ -238,8 +238,8 @@ def scorecard():
         next_action = "Publish one product on any channel. Nothing else matters."
     elif units_sold == 0 and days is not None and days >= 30:
         verdict = "CRITICAL"
-        reason = f"Published {total_published} products across channels, zero sales in {days} days. The market has rejected the current offering."
-        next_action = "Stop producing. Diagnose listing, keywords, cover, price."
+        reason = f"Published {total_published} products across channels, zero sales recorded in {days} days; traffic and conversion are unverified."
+        next_action = "Stop producing. Diagnose traffic, listings, keywords, cover, and price."
     elif units_sold == 0:
         d = days if days is not None else 0
         verdict = "WARNING"
