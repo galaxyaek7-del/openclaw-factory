@@ -145,25 +145,27 @@ def count_live_channel_publishes(ledger_path=LEDGER_PATH):
     return counts
 
 
+def _live_registry_products(registry_path=REGISTRY_PATH):
+    try:
+        data = _load_json(registry_path)
+    except Exception:
+        return []
+    products = data.get("products", []) if isinstance(data, dict) else []
+    if not isinstance(products, list):
+        return []
+    return [p for p in products if isinstance(p, dict)
+            and p.get("published") is True
+            and p.get("primary_state") == "PUBLIC_LISTING_VERIFIED"]
+
+
 def count_registry_live_publishes(registry_path=REGISTRY_PATH):
     """Current live listings per platform from data/product_registry.json.
 
     The registry is rebuilt from the live storefront; PUBLISHED + PUBLIC_LISTING_VERIFIED
     means the listing exists now. Only currently live rows are counted, not historical
     publish attempts."""
-    try:
-        data = _load_json(registry_path)
-    except Exception:
-        return {}
-    products = data.get("products", []) if isinstance(data, dict) else []
     counts = {}
-    for product in products:
-        if not isinstance(product, dict):
-            continue
-        if product.get("published") is not True:
-            continue
-        if product.get("primary_state") != "PUBLIC_LISTING_VERIFIED":
-            continue
+    for product in _live_registry_products(registry_path):
         platform = None
         external = product.get("external_ids")
         if isinstance(external, dict):
@@ -178,26 +180,34 @@ def count_registry_live_publishes(registry_path=REGISTRY_PATH):
     return counts
 
 
-def days_since_first_publish(config):
+def _parse_publish_day(value):
+    if not isinstance(value, str) or len(value) < 10:
+        return None
+    try:
+        return datetime.strptime(value[:10], "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return None
+
+
+def days_since_first_publish(config, registry_path=REGISTRY_PATH):
+    dates = []
     try:
         books = config.get("published_books", []) if config else []
-        dates = []
-        for b in books:
-            if not b.get("asin"):
+        for book in books:
+            if not book.get("asin"):
                 continue
-            d = b.get("published_date")
-            if not d:
-                continue
-            try:
-                dates.append(datetime.strptime(d, "%Y-%m-%d").date())
-            except (TypeError, ValueError):
-                continue
-        if not dates:
-            return None
-        earliest = min(dates)
-        return (date.today() - earliest).days
+            day = _parse_publish_day(book.get("published_date"))
+            if day is not None:
+                dates.append(day)
     except Exception:
+        pass
+    for product in _live_registry_products(registry_path):
+        day = _parse_publish_day(product.get("first_published_at"))
+        if day is not None:
+            dates.append(day)
+    if not dates:
         return None
+    return (date.today() - min(dates)).days
 
 
 def scorecard():
@@ -218,10 +228,8 @@ def scorecard():
     total_published = published + channel_published_total
     units_sold = count_units_sold()
     revenue = net_revenue()
-    # KDP-only for now (config/reality.json's published_date field) —
-    # sales_ledger.jsonl events aren't folded into this yet, so "days since
-    # first publish" can undercount when a non-KDP channel published first.
-    # A known, honest gap, not a silent assumption.
+    # Config (KDP ASINs) and the live product registry (first_published_at)
+    # both count; whichever channel went live first sets the clock.
     days = days_since_first_publish(config)
 
     if total_published == 0:
@@ -230,7 +238,7 @@ def scorecard():
         next_action = "Publish one product on any channel. Nothing else matters."
     elif units_sold == 0 and days is not None and days >= 30:
         verdict = "CRITICAL"
-        reason = f"Published {published} books, zero sales in {days} days. The market has rejected the current offering."
+        reason = f"Published {total_published} products across channels, zero sales in {days} days. The market has rejected the current offering."
         next_action = "Stop producing. Diagnose listing, keywords, cover, price."
     elif units_sold == 0:
         d = days if days is not None else 0

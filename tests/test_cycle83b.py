@@ -376,6 +376,52 @@ class TestRealityScorecardLiveListings(unittest.TestCase):
         self.assertEqual(card["channel_published_source"],
                          "sales_ledger.publish_attempt")
 
+    def test_days_since_first_publish_uses_live_registry(self):
+        import reality
+        old = datetime.date.today() - datetime.timedelta(days=45)
+        path = _write(json.dumps({"products": [
+            {"published": True, "primary_state": "PUBLIC_LISTING_VERIFIED",
+             "first_published_at": old.isoformat() + "T01:02:03+00:00"},
+            {"published": False, "primary_state": "PUBLIC_LISTING_VERIFIED",
+             "first_published_at": "2020-01-01T00:00:00+00:00"},
+        ]}))
+        try:
+            self.assertEqual(
+                reality.days_since_first_publish({"published_books": []}, path), 45)
+        finally:
+            os.unlink(path)
+
+    def test_days_since_first_publish_takes_earliest_of_kdp_and_registry(self):
+        import reality
+        config_day = datetime.date.today() - datetime.timedelta(days=20)
+        registry_day = datetime.date.today() - datetime.timedelta(days=60)
+        path = _write(json.dumps({"products": [
+            {"published": True, "primary_state": "PUBLIC_LISTING_VERIFIED",
+             "first_published_at": registry_day.isoformat() + "T12:00:00+00:00"},
+        ]}))
+        try:
+            config = {"published_books": [
+                {"asin": "B000TEST", "published_date": config_day.isoformat()},
+            ]}
+            self.assertEqual(reality.days_since_first_publish(config, path), 60)
+        finally:
+            os.unlink(path)
+
+    def test_scorecard_critical_after_30_days_uses_total_published(self):
+        import reality
+        with patch.object(reality, "load_reality_config", return_value={"published_books": []}), \
+             patch.object(reality, "count_books_on_disk", return_value=0), \
+             patch.object(reality, "count_units_sold", return_value=0), \
+             patch.object(reality, "net_revenue", return_value=0.0), \
+             patch.object(reality, "count_registry_live_publishes",
+                          return_value={"gumroad": 116}), \
+             patch.object(reality, "count_live_channel_publishes", return_value={}), \
+             patch.object(reality, "days_since_first_publish", return_value=89):
+            card = reality.scorecard()
+        self.assertEqual(card["verdict"], "CRITICAL")
+        self.assertIn("Published 116 products across channels", card["reason"])
+        self.assertIn("zero sales in 89 days", card["reason"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

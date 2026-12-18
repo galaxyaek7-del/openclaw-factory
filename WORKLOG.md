@@ -587,3 +587,9 @@
 - **الإصلاح:** `count_registry_live_publishes()` في `reality.py` يعدّ الحالة الحية من السجل؛ `scorecard()` يفضّل السجل الحقيقي ويعرض `channel_published_source="product_registry"` و`channel_publish_events` للشفافية، ويرجع إلى أحداث الدفع عند غياب السجل/تلفه.
 - **التحقق:** 69 اختباراً ناجحاً (`test_cycle83b` + `test_executive_score` + `test_product_scorecard`)؛ `python reality.py` و`/health` الحي يعرضان 116 Gumroad/0 بيع و`FIRST_SALE_VERIFIED = 0`. لا نشر/إنفاق/تواصل.
 - **CI والطبيب:** `1567920d` PASS 36/36. جولة الطبيب 06:39Z: 6 بنود مؤسس فقط وC2 (`metricool NEEDS_AUTH`)؛ بوابة الانحدار المحلية `2026-12-18T00:01:36Z` PASS (Python 1132/0 + Node 35/35).
+
+### 2026-12-18 (جولة 56 — عمر النشر الحقيقي بدل «Day 0 of 30» الأبدي)
+
+- **العيب:** `days_since_first_publish()` كان يقرأ `config/reality.json` (كتب KDP فقط) ويتجاهل 116 listing حياً؛ لذلك بقي `/health` يقول «Day 0 of 30» رغم أن أقدم listing حي نشر في 2026-09-20.
+- **الإصلاح:** يقرأ الآن `first_published_at` من السجل الحي (`PUBLISHED` + `PUBLIC_LISTING_VERIFIED`) ويأخذ الأقدم مع تواريخ KDP، ويذكر السبب إجمالي المنتجات المنشورة (116) لا الكتب (0).
+- **النتيجة الحقيقية:** `python reality.py` و`/health` الحي: `CRITICAL` — «Published 116 products across channels, zero sales in 89 days». 72 اختباراً ناجحاً. لا نشر/إنفاق/تواصل.
