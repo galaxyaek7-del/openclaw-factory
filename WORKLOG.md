@@ -586,3 +586,4 @@
 - **التناقض:** `reality.scorecard()` كان يعدّ 106 (105 Gumroad + 1 Paddle) من أحداث `sales_ledger.jsonl` التاريخية، بينما `data/product_registry.json` و`customer_site/catalog.json` يثبتان 116 listing حياً (`PUBLIC_LISTING_VERIFIED`) وصوره وروابطه مكتملة.
 - **الإصلاح:** `count_registry_live_publishes()` في `reality.py` يعدّ الحالة الحية من السجل؛ `scorecard()` يفضّل السجل الحقيقي ويعرض `channel_published_source="product_registry"` و`channel_publish_events` للشفافية، ويرجع إلى أحداث الدفع عند غياب السجل/تلفه.
 - **التحقق:** 69 اختباراً ناجحاً (`test_cycle83b` + `test_executive_score` + `test_product_scorecard`)؛ `python reality.py` و`/health` الحي يعرضان 116 Gumroad/0 بيع و`FIRST_SALE_VERIFIED = 0`. لا نشر/إنفاق/تواصل.
+- **CI والطبيب:** `1567920d` PASS 36/36. جولة الطبيب 06:39Z: 6 بنود مؤسس فقط وC2 (`metricool NEEDS_AUTH`)؛ بوابة الانحدار المحلية `2026-12-18T00:01:36Z` PASS (Python 1132/0 + Node 35/35).
