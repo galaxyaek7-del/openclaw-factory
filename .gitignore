@@ -46,6 +46,9 @@ books/*.pdf
 # keep out. Already-tracked files are unaffected (founder decision).
 books/**/*.pdf
 books/**/*.xlsx
+# 2026-12-18: prepared repair bundles for live THIN_DELIVERABLE products
+# (README_FIRST.txt is also paid pack content; never commit this folder).
+books/repair_2026-12-18/
 
 # Real customer PII (name/email/company/description) and auth secrets --
 # unlike this repo's internal business data (decisions.jsonl, finance_data.json,

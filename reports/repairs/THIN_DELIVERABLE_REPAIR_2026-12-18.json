@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-12-18T10:19:12+00:00",
+  "status": "PREPARED_LOCAL_ONLY_NOT_UPLOADED",
+  "live_changed": false,
+  "total_new_spend": 0,
+  "founder_approval_required": true,
+  "evidence": {
+    "delivery_audit": "reports/GUMROAD_DELIVERY_AUDIT_2026-12-14.json",
+    "delivery_integrity": "data/delivery_integrity.json",
+    "doctor_flags_fn": "scripts/doctor_round.py::live_delivery_flags",
+    "doctor_observed_at": "2026-12-18T09:33:27+00:00"
+  },
+  "items": [
+    {
+      "slug": "blayvb",
+      "action": "replace_file",
+      "reason": "Live delivery audit 2026-12-14 flags THIN_DELIVERABLE (<10000 bytes); live file is 8,922 bytes. New local workbook is 7 sheets with corrected inputs, 10-row client mix, 8-row raise planner, scenarios, playbook and email templates.",
+      "before": {
+        "declared_type": "xlsx",
+        "bytes": 8922,
+        "sha256": "aee8fc0b100345e7abc6e8a41487ddf551b5b7f235c6f4324827d1c6ab8a092d",
+        "file_count": 1
+      },
+      "after": {
+        "path": "books/repair_2026-12-18/blayvb/B12-001_freelancer_rate_raise_calculator_v2.xlsx",
+        "bytes": 15388,
+        "sha256": "0505657e2b6d64d9483c3050d4c38203176b3ed6234d2054bd05fe2b2ab920d7",
+        "file_test": "PASS",
+        "file_test_detail": {
+          "bytes": 15388,
+          "sheets": [
+            "Inputs",
+            "ClientMix",
+            "RaisePlanner",
+            "RateScenarios",
+            "Playbook",
+            "RaiseEmail",
+            "README"
+          ],
+          "sheet_count": 7,
+          "formula_count": 65,
+          "blank_sheets": [],
+          "first_row_headers": 1
+        }
+      },
+      "source_original": {
+        "path": "books/batch12/B12-001_freelancer_rate_raise_calculator.xlsx",
+        "bytes": 8922,
+        "sha256": "aee8fc0b100345e7abc6e8a41487ddf551b5b7f235c6f4324827d1c6ab8a092d",
+        "file_test": "PASS",
+        "file_test_detail": {
+          "bytes": 8922,
+          "sheets": [
+            "Inputs",
+            "ClientMix",
+            "RaisePlanner",
+            "README"
+          ],
+          "sheet_count": 4,
+          "formula_count": 10,
+          "blank_sheets": [],
+          "first_row_headers": 4
+        }
+      },
+      "validation": {
+        "formula_self_references": 0,
+        "checks": [
+          "file_testing_engine PASS with 7 sheets, 65 formulas, no blank sheets",
+          "openpyxl load check: 7 sheets, 65 formulas, no formula referencing its own cell",
+          "workbook calculation set to fullCalcOnLoad",
+          "manual formula audit: Inputs!D10 gross revenue, D11 minimum rate, D12 recommended rate; scenario and planner references agree"
+        ],
+        "limitations": "No desktop Excel/LibreOffice installed on this machine, so formula results were not recalculated by an office engine. Verify in Excel/LibreOffice before upload."
+      },
+      "proposed_description_change": "After approval, review the live description and replace the untested Google Sheets claim with: 'Requires desktop Microsoft Excel or LibreOffice Calc for the live formulas. Google Sheets import was not tested for this version.' Also say 'seven-sheet workbook' if the description enumerates sheets. Do not change title or price.",
+      "approval_and_apply_plan": "Founder must approve the replacement. Then use a valid Gumroad write session/token to upload the v2 XLSX to product W9FpZXpQB-fNiVCteT6Cow==, keeping title, price and URL unchanged. Re-download the live attachment and compare SHA-256 to the after hash above; rerun the delivery audit and confirm blayvb has no THIN_DELIVERABLE and all sheet/formula checks pass.",
+      "rollback": "Upload the original books/batch12/B12-001_freelancer_rate_raise_calculator.xlsx (hash above) back to the product and restore any edited description text. Keep the product published; no deletion needed.",
+      "product": {
+        "id": "W9FpZXpQB-fNiVCteT6Cow==",
+        "internal_id": "GR-41d87224ab",
+        "title": "Freelancer Rate & Raise Calculator",
+        "price_cents": 1499,
+        "url": "https://aekraft.gumroad.com/l/blayvb",
+        "published": true,
+        "primary_state": "PUBLIC_LISTING_VERIFIED"
+      }
+    },
+    {
+      "slug": "edgiq",
+      "action": "replace_file",
+      "reason": "Live delivery audit 2026-12-14 flags THIN_DELIVERABLE (<10000 bytes); live ZIP is 9,198 bytes. New local ZIP contains a revised 8-sheet workbook, a 3-page guide PDF and README_FIRST.txt.",
+      "before": {
+        "declared_type": "zip",
+        "bytes": 9198,
+        "sha256": "b95e79fed7ce66e11f3f1041d04d529f993e698dfb7f4757d6e1c6531afb0048",
+        "file_count": 1
+      },
+      "after": {
+        "path": "books/repair_2026-12-18/edgiq/uk_deposit_recovery_pack_v2.zip",
+        "bytes": 20611,
+        "sha256": "08af61f94ed4cb756caf373758fbdac6fe4d80f71e2702a6740fa81465dd245b",
+        "file_test": "PASS",
+        "file_test_detail": {
+          "bytes": 20611,
+          "members": [
+            "uk_deposit_recovery_action_pack_v2.xlsx",
+            "uk_deposit_recovery_guide_v2.pdf",
+            "README_FIRST.txt"
+          ],
+          "member_count": 3
+        }
+      },
+      "components": {
+        "workbook": {
+          "path": "books/repair_2026-12-18/edgiq/uk_deposit_recovery_action_pack_v2.xlsx",
+          "bytes": 15222,
+          "sha256": "3bbbc17a1c3a6017d6dcd98fccb6564eb81cbee604bc60089753b077fd3a7931",
+          "file_test": "PASS",
+          "file_test_detail": {
+            "bytes": 15222,
+            "sheets": [
+              "README",
+              "Deposit_Tracker",
+              "Evidence_Scorecard",
+              "Evidence_Log",
+              "Deadline_Tracker",
+              "Jurisdictions",
+              "Claim_Calculator",
+              "Dispute_Checklist"
+            ],
+            "sheet_count": 8,
+            "formula_count": 37,
+            "blank_sheets": [],
+            "first_row_headers": 1
+          }
+        },
+        "guide_pdf": {
+          "path": "books/repair_2026-12-18/edgiq/uk_deposit_recovery_guide_v2.pdf",
+          "bytes": 8337,
+          "sha256": "d4d911950cb99e723718059b93e5c046fefc0ce62a118c31d38c014ff5563449",
+          "file_test": "PASS",
+          "file_test_detail": {
+            "bytes": 8337,
+            "pages": 3,
+            "encrypted": false,
+            "title": "UK Deposit Recovery Action Pack - Guide",
+            "in_word_box_glyphs": 0,
+            "text_overlaps": 0,
+            "layout_findings": 0
+          }
+        },
+        "readme": {
+          "path": "books/repair_2026-12-18/edgiq/README_FIRST.txt",
+          "bytes": 440,
+          "sha256": "f8ce9bc72bf690673ec200d89b134466493404f5c3346ebec468d6694fa79da9",
+          "file_test": "UNKNOWN",
+          "file_test_detail": {}
+        }
+      },
+      "source_original": {
+        "path": "books/uk_deposit_recovery_pack.zip",
+        "bytes": 9198,
+        "sha256": "b95e79fed7ce66e11f3f1041d04d529f993e698dfb7f4757d6e1c6531afb0048",
+        "file_test": "PASS",
+        "file_test_detail": {
+          "bytes": 9198,
+          "members": [
+            "uk_deposit_recovery_action_pack.xlsx",
+            "uk_deposit_recovery_guide.pdf"
+          ],
+          "member_count": 2
+        }
+      },
+      "validation": {
+        "formula_self_references": 0,
+        "checks": [
+          "file_testing_engine PASS for ZIP (3 members), XLSX (8 sheets, 37 formulas, no blank sheets), PDF (3 pages, 0 text overlaps, 0 in-word box glyphs)",
+          "openpyxl load check: 37 formulas, no formula referencing its own cell; fullCalcOnLoad enabled",
+          "fixed live workbook defects: Evidence scoring/Deposit_Tracker formula checks and self-reference; replaced arbitrary 79% recovery estimate with transparent editable scenarios",
+          "guide facts checked against GOV.UK, mygov.scot and nidirect pages on 2026-12-18; dates and official links included"
+        ],
+        "limitations": "Information only, not legal advice; Scotland/Northern Ireland and England/Wales rules and scheme deadlines vary. No legal review by a qualified adviser and no office engine recalculation of XLSX formulas on this machine."
+      },
+      "proposed_description_change": "After approval, review live description and make clear the download contains an XLSX tracker + a PDF guide (and README). Keep the promise to a workbook/spreadsheet consistent with the ZIP. Avoid guaranteeing recovery; say the guide covers England and Wales, Scotland and Northern Ireland with official sources to verify deadlines.",
+      "approval_and_apply_plan": "Founder must approve the replacement. Then use a valid Gumroad write session/token to upload the v2 ZIP to product A1LlQxtJJkdWbhrWG8tyww==, keeping title, price and URL unchanged. Re-download the live ZIP, verify SHA-256 equals the after hash, unpack and check the three members, rerun the delivery audit and confirm edgiq has no THIN_DELIVERABLE or ZIP_CONTENTS_UNVERIFIED.",
+      "rollback": "Upload the original books/uk_deposit_recovery_pack.zip (hash above) back to the product and restore any edited description text. Keep the product published; no deletion needed.",
+      "product": {
+        "id": "A1LlQxtJJkdWbhrWG8tyww==",
+        "internal_id": "GR-2dad0445dd",
+        "title": "UK Deposit Recovery Action Pack",
+        "price_cents": 2900,
+        "url": "https://aekraft.gumroad.com/l/edgiq",
+        "published": true,
+        "primary_state": "PUBLIC_LISTING_VERIFIED"
+      }
+    }
+  ]
+}
