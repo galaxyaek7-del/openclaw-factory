@@ -593,3 +593,4 @@
 - **العيب:** `days_since_first_publish()` كان يقرأ `config/reality.json` (كتب KDP فقط) ويتجاهل 116 listing حياً؛ لذلك بقي `/health` يقول «Day 0 of 30» رغم أن أقدم listing حي نشر في 2026-09-20.
 - **الإصلاح:** يقرأ الآن `first_published_at` من السجل الحي (`PUBLISHED` + `PUBLIC_LISTING_VERIFIED`) ويأخذ الأقدم مع تواريخ KDP، ويذكر السبب إجمالي المنتجات المنشورة (116) لا الكتب (0).
 - **النتيجة الحقيقية:** `python reality.py` و`/health` الحي: `CRITICAL` — «Published 116 products across channels, zero sales in 89 days». 72 اختباراً ناجحاً. لا نشر/إنفاق/تواصل.
+- **CI والطبيب:** `f9bfaad9` PASS 36/36؛ جولة الطبيب 07:24Z أبقت 6 بنود مؤسس وC2 فقط دون مشاكل وكلاء جديدة.
