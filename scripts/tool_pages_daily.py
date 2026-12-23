@@ -11,7 +11,7 @@ ten live products had no site page for five days. Nothing regenerated them.
 
 The generator lives in the private product sources (git-ignored); when it is
 absent this step says so instead of failing. A generator run that drops an
-existing `b19-*.html` card is rolled back and retried, never committed.
+existing `b19-*.html` or `b20-*.html` card is rolled back and retried, never committed.
 
     python scripts/tool_pages_daily.py --once
 """
@@ -25,12 +25,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GENERATOR = ROOT / "books" / "_batch15_src" / "site_pages.py"
 STATE = ROOT / "data" / "tool_pages_daily_state.json"
-B19_RE = re.compile(r'href="(b19-[A-Za-z0-9_-]+\.html)"')
+BATCH_CARD_RE = re.compile(r'href="(b(?:19|20)-[A-Za-z0-9_-]+\.html)"')
 
 
-def b19_links(html):
-    """The b19-*.html cards present in a tools.html page (B8 regression guard)."""
-    return set(B19_RE.findall(html))
+def preserved_cards(html):
+    """The b19/b20 batch cards present in a tools.html page (B8 reachability guard)."""
+    return set(BATCH_CARD_RE.findall(html))
 
 
 def _run(timeout_s=300):
@@ -124,18 +124,18 @@ def run_once(today=None, state_path=STATE, generator=GENERATOR, runner=None, com
         return {"action": "none", "detail": "generator not present (private sources not on this machine)"}
     tools = Path(tools_path) if tools_path is not None else ROOT / "customer_site" / "tools.html"
     before_html = tools.read_text(encoding="utf-8", errors="replace") if tools.exists() else ""
-    before = b19_links(before_html)
+    before = preserved_cards(before_html)
     try:
         out = (runner or _run)()
     except Exception as e:
         return {"action": "failed", "detail": f"{type(e).__name__}: {str(e)[:200]}"}
     after_html = tools.read_text(encoding="utf-8", errors="replace") if tools.exists() else ""
-    lost = before - b19_links(after_html)
+    lost = before - preserved_cards(after_html)
     if lost:
         if before_html:
             tools.write_text(before_html, encoding="utf-8")
         return {"action": "failed",
-                "detail": f"generator dropped {len(lost)} B19 card(s) ({', '.join(sorted(lost))}); "
+                "detail": f"generator dropped {len(lost)} batch card(s) ({', '.join(sorted(lost))}); "
                           "tools.html restored, nothing committed, retried next tick"}
     tmp = Path(str(state_path) + ".tmp")
     tmp.write_text(json.dumps({"last_day": today, "result": out}), encoding="utf-8")

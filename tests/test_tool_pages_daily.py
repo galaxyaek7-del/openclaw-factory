@@ -71,6 +71,19 @@ class DailyGate(unittest.TestCase):
         self.assertEqual(out["action"], "updated")
         self.assertTrue(self.state.exists())
 
+    def test_dropping_a_b20_card_restores_the_file_and_does_not_commit(self):
+        self.tools.write_text('<a href="b20-001.html">A</a><a href="b20-002.html">B</a>', encoding="utf-8")
+
+        def runner():
+            self.tools.write_text('<a href="b20-001.html">A</a>', encoding="utf-8")
+            return {"pages": 1, "sitemap_added": 0, "skipped_unpublished": []}
+
+        out = tpd.run_once(today="2026-12-22", state_path=self.state, tools_path=self.tools, runner=runner)
+        self.assertEqual(out["action"], "failed")
+        self.assertIn("b20-002.html", out["detail"])
+        self.assertIn("b20-002.html", self.tools.read_text(encoding="utf-8"))
+        self.assertFalse(self.state.exists())
+
     def test_without_once_flag_it_does_nothing(self):
         self.assertEqual(tpd.main([]), 2)
 
