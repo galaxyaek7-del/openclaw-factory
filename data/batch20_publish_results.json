@@ -1,0 +1,363 @@
+[
+ {
+  "at": "2026-12-21T10:20:55Z",
+  "mode": "LIVE",
+  "approval_source": "C:\\openclaw-dasgboard\\data\\publication_approvals.json",
+  "results": [
+   {
+    "id": "B20-001",
+    "title": "IOLTA Three-Way Trust Reconciliation & Bar Audit Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "qyTL4nKaEGnYqSHugD2DjA==",
+    "approval_id": "GF-B20-001-202612211016",
+    "revision_sha256": "36b79728033b8762b2619de130de1fb9066ba0d7bb98eaca64cfba0b59825d0c",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/gelpvf",
+    "error": "post-publish verification did not fully pass"
+   },
+   {
+    "id": "B20-002",
+    "title": "Clinical Trial Site Budget & Sponsor Payment Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "zKP9wypG47e2Ogmw23rm9w==",
+    "approval_id": "GF-B20-002-202612211016",
+    "revision_sha256": "a25f6e28d60aa0687dc50f77ed6667b214fda812bbbb8b206e1bf0b98e404819",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/slvtcv",
+    "error": "post-publish verification did not fully pass"
+   },
+   {
+    "id": "B20-003",
+    "title": "Data Center Colocation TCO & Power Contract Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "C02gYMrfCm5Kr-MeH3M7jA==",
+    "approval_id": "GF-B20-003-202612211016",
+    "revision_sha256": "805acd47c8e2287f618fabe69359b704fe79e9c0e5a6dc27f8f75b39f3bfe2e4",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/yzyni",
+    "error": "post-publish verification did not fully pass"
+   },
+   {
+    "id": "B20-004",
+    "title": "DCAA Indirect Rate & Government Contract Billing Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "oI-S-kDLSPmQJOr7Gj52Mw==",
+    "approval_id": "GF-B20-004-202612211016",
+    "revision_sha256": "f3a40bc8e2ee26904be5d62848493c553d8fff99bd35c02932c890aac670fc75",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/ukznrw",
+    "error": "post-publish verification did not fully pass"
+   },
+   {
+    "id": "B20-005",
+    "title": "Pharmacy PBM DIR Fee & Contract Margin Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "TDXO30WB4fb5loZ9eQGpQA==",
+    "approval_id": "GF-B20-005-202612211016",
+    "revision_sha256": "3bf74895cd1a127b9724644610559be5544667bca9ed75b2611b3fe7835099fa",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/erjbxm",
+    "error": "post-publish verification did not fully pass"
+   },
+   {
+    "id": "B20-006",
+    "title": "Ship Voyage Charter TCE & Breakeven Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "status_reason": "RuntimeError: Gumroad create_product failed: Product has already been taken",
+    "authorization": {
+     "status": "BLOCKED",
+     "reason": "Gumroad create_product failed: Product has already been taken"
+    },
+    "missing_prerequisites": [
+     "RuntimeError: Gumroad create_product failed: Product has already been taken"
+    ],
+    "checks": {}
+   },
+   {
+    "id": "B20-007",
+    "title": "Part 135 Charter Trip Profitability & Reserve Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "AIuMFM9fnhXTnJM01f7GvA==",
+    "approval_id": "GF-B20-007-202612211016",
+    "revision_sha256": "25606711aea1c4540133c95f6ac900f1f4dea3ee1f50eecdf568ed6f18f7b861",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/ejnlji",
+    "error": "post-publish verification did not fully pass"
+   },
+   {
+    "id": "B20-008",
+    "title": "R&D Tax Credit ASC & Payroll Offset Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "d4-ZPdogzjlDXaNF-0vQTg==",
+    "approval_id": "GF-B20-008-202612211016",
+    "revision_sha256": "83b202eb0be928525770a030f7e83aa29dd77ba4538ec7e5fb107ce22ba00cd5",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/fdfhow",
+    "error": "post-publish verification did not fully pass"
+   },
+   {
+    "id": "B20-009",
+    "title": "ESOP Repurchase Obligation & Liquidity Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "LTAoeKRjTrPLk-q3Fa7nQA==",
+    "approval_id": "GF-B20-009-202612211016",
+    "revision_sha256": "9bf977c47d0186899d109471d083ea8ec52755cdd7be4fcdccd16575de2d0533",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/bnpkuw",
+    "error": "post-publish verification did not fully pass"
+   },
+   {
+    "id": "B20-010",
+    "title": "Customs Duty Drawback & Landed Cost Recovery Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "product_id": "aKjKXfAzaxFMnE8EVKUfKA==",
+    "approval_id": "GF-B20-010-202612211016",
+    "revision_sha256": "8ec7647ae6417cf03e6cf81b79dcf26d5bf7ac58ed7226d34794de483cc16888",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "FAILED: Gumroad add_product_cover failed: Could not process your cover, please try again.",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/prfbht",
+    "error": "post-publish verification did not fully pass"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-21T10:25:58Z",
+  "mode": "LIVE",
+  "approval_source": "C:\\openclaw-dasgboard\\data\\publication_approvals.json",
+  "results": [
+   {
+    "id": "B20-006",
+    "title": "Ship Voyage Charter TCE & Breakeven Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "status_reason": "RuntimeError: Gumroad create_product failed: Product has already been taken",
+    "authorization": {
+     "status": "BLOCKED",
+     "reason": "Gumroad create_product failed: Product has already been taken"
+    },
+    "missing_prerequisites": [
+     "RuntimeError: Gumroad create_product failed: Product has already been taken"
+    ],
+    "checks": {}
+   }
+  ]
+ },
+ {
+  "at": "2026-12-21T10:38:19Z",
+  "mode": "LIVE",
+  "approval_source": "C:\\openclaw-dasgboard\\data\\publication_approvals.json",
+  "results": [
+   {
+    "id": "B20-006",
+    "title": "Ship Voyage Charter TCE & Breakeven Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "status_reason": "RuntimeError: Gumroad create_product failed: Product has already been taken",
+    "authorization": {
+     "status": "BLOCKED",
+     "reason": "Gumroad create_product failed: Product has already been taken"
+    },
+    "missing_prerequisites": [
+     "RuntimeError: Gumroad create_product failed: Product has already been taken"
+    ],
+    "checks": {}
+   }
+  ]
+ },
+ {
+  "at": "2026-12-21T10:45:58Z",
+  "mode": "LIVE",
+  "approval_source": "C:\\openclaw-dasgboard\\data\\publication_approvals.json",
+  "results": [
+   {
+    "id": "B20-006",
+    "title": "Ship Voyage Charter TCE & Breakeven Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "status_reason": "RuntimeError: Gumroad create_product failed: Product has already been taken",
+    "authorization": {
+     "status": "BLOCKED",
+     "reason": "Gumroad create_product failed: Product has already been taken"
+    },
+    "missing_prerequisites": [
+     "RuntimeError: Gumroad create_product failed: Product has already been taken"
+    ],
+    "checks": {}
+   }
+  ]
+ },
+ {
+  "at": "2026-12-21T10:55:58Z",
+  "mode": "LIVE",
+  "approval_source": "C:\\openclaw-dasgboard\\data\\publication_approvals.json",
+  "results": [
+   {
+    "id": "B20-006",
+    "title": "Ship Voyage Charter TCE & Breakeven Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "status_reason": "RuntimeError: Gumroad create_product failed: Product has already been taken",
+    "authorization": {
+     "status": "BLOCKED",
+     "reason": "Gumroad create_product failed: Product has already been taken"
+    },
+    "missing_prerequisites": [
+     "RuntimeError: Gumroad create_product failed: Product has already been taken"
+    ],
+    "checks": {}
+   }
+  ]
+ },
+ {
+  "at": "2026-12-21T11:05:58Z",
+  "mode": "LIVE",
+  "approval_source": "C:\\openclaw-dasgboard\\data\\publication_approvals.json",
+  "results": [
+   {
+    "id": "B20-006",
+    "title": "Ship Voyage Charter TCE & Breakeven Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "status_reason": "RuntimeError: Gumroad create_product failed: Product has already been taken",
+    "authorization": {
+     "status": "BLOCKED",
+     "reason": "Gumroad create_product failed: Product has already been taken"
+    },
+    "missing_prerequisites": [
+     "RuntimeError: Gumroad create_product failed: Product has already been taken"
+    ],
+    "checks": {}
+   }
+  ]
+ },
+ {
+  "at": "2026-12-21T11:15:57Z",
+  "mode": "LIVE",
+  "approval_source": "C:\\openclaw-dasgboard\\data\\publication_approvals.json",
+  "results": [
+   {
+    "id": "B20-006",
+    "title": "Ship Voyage Charter TCE & Breakeven Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "BLOCKED",
+    "status_reason": "RuntimeError: Gumroad create_product failed: Product has already been taken",
+    "authorization": {
+     "status": "BLOCKED",
+     "reason": "Gumroad create_product failed: Product has already been taken"
+    },
+    "missing_prerequisites": [
+     "RuntimeError: Gumroad create_product failed: Product has already been taken"
+    ],
+    "checks": {}
+   }
+  ]
+ },
+ {
+  "at": "2026-12-23T15:56:42Z",
+  "mode": "LIVE",
+  "approval_source": "C:\\openclaw-dasgboard\\data\\publication_approvals.json",
+  "results": [
+   {
+    "id": "B20-006",
+    "title": "Ship Voyage Charter TCE & Breakeven Model",
+    "price_cents": 9900,
+    "currency": "USD",
+    "status": "PASS",
+    "product_id": "nxKM_hSRaUdPjf2cYmicqw==",
+    "approval_id": "GF-B20-006-202612231556",
+    "revision_sha256": "c2a93aab261006e86fe8da7e10d624f7decfbb66f48359417d161132040e7eaa",
+    "steps": {
+     "create": "ok",
+     "published": true,
+     "cover": "ok",
+     "public_page": true,
+     "tags": "ok"
+    },
+    "url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
+    "post_publish_repair": {
+     "at": "2026-12-24T02:23:45Z",
+     "note": "cover uploaded from public customer_site URL after live publish; cover count 0 -> 1 verified; tags/public page/published already true"
+    }
+   }
+  ]
+ }
+]

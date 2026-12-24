@@ -1203,19 +1203,22 @@
   },
   {
    "internal_id": "B20-006",
-   "external_ids": {},
+   "external_ids": {
+    "gumroad": "nxKM_hSRaUdPjf2cYmicqw=="
+   },
    "title": "Ship Voyage Charter TCE & Breakeven Model",
    "price_cents": 9900,
-   "published": false,
-   "url": null,
+   "published": true,
+   "url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
+   "customizable_price": false,
    "sales_count": 0,
    "sales_usd_cents": 0,
-   "first_published_at": null,
+   "first_published_at": "2026-12-23T15:56:42.728634+00:00",
    "manifest": "books/batch20/B20-006/manifest.json",
-   "primary_state": "READY_FOR_AUTHORIZATION",
+   "primary_state": "PUBLIC_LISTING_VERIFIED",
    "flags": {
-    "published_on_platform": false,
-    "in_catalog": false
+    "published_on_platform": true,
+    "in_catalog": true
    }
   },
   {
@@ -2939,16 +2942,14 @@
    }
   }
  ],
- "generated_at": "2026-12-22T07:14:50.577778+00:00",
+ "generated_at": "2026-12-24T02:23:55.537214+00:00",
  "source": "Gumroad GET /v2/products (read-only) + data/catalog.json + batch manifests + publish results",
  "drift": {
   "live_missing_from_catalog": [],
   "catalog_rows_not_live": [],
   "manifest_live_mismatch": [],
   "duplicate_live_titles": [],
-  "qa_passed_not_listed": [
-   "B20-006"
-  ],
+  "qa_passed_not_listed": [],
   "unpublished_on_platform": [
    "GR-04864e2091",
    "GR-05cd19f99c",
@@ -3018,6 +3019,16 @@
    "B18-008",
    "B18-009",
    "B18-010",
+   "B19-001",
+   "B19-002",
+   "B19-003",
+   "B19-004",
+   "B19-005",
+   "B19-006",
+   "B19-007",
+   "B19-008",
+   "B19-009",
+   "B19-010",
    "GR-003d8ce46f",
    "GR-0b1dd2739c",
    "GR-0eb6de052c",
