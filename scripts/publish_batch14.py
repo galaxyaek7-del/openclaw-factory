@@ -49,7 +49,7 @@ BATCHES = {
     d.name: (d, ROOT / "data" / (d.name + "_publish_results.json"))
     for d in sorted((ROOT / "books").glob("batch[0-9]*")) if d.is_dir()
 }
-COVER_URL = "https://raw.githubusercontent.com/galaxyaek7-del/openclaw-factory/main/books/covers/{id}.png"
+COVER_URL = "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/covers/{id}.png"
 DEFAULT_APPROVALS = ROOT / "data" / "publication_approvals.json"
 DEFAULT_SESSION_MAX_AGE_SECONDS = 3600
 DISCLAIMER_PHRASES = (
@@ -318,13 +318,25 @@ def _check_metadata(man):
     over_long = [t for t in tags
                  if isinstance(t, str) and len(t) > GUMROAD_MAX_TAG_LENGTH]
     not_text = [t for t in tags if not isinstance(t, str) or not t.strip()]
-    if over_long or not_text:
+    seen_tags = set()
+    duplicates = []
+    for tag in tags:
+        if not isinstance(tag, str) or not tag.strip():
+            continue
+        key = tag.strip().casefold()
+        if key in seen_tags and key not in duplicates:
+            duplicates.append(key)
+        seen_tags.add(key)
+    if over_long or not_text or duplicates:
         problems = []
         if over_long:
             problems.append("tags longer than %d characters (Gumroad rejects these): %s"
                             % (GUMROAD_MAX_TAG_LENGTH, ", ".join(repr(t) for t in over_long)))
         if not_text:
             problems.append("empty or non-text tags: %r" % (not_text,))
+        if duplicates:
+            problems.append("duplicate tags (Gumroad rejects duplicate product taggings): %s"
+                            % ", ".join(repr(t) for t in duplicates))
         return "HOLD", "; ".join(problems)
 
     return "PASS", "tags, category and currency are present"
@@ -579,14 +591,24 @@ def publish_one(man, token, *, gp, write_scope, ledger, cover_url_fn, approvals,
         operation="upload_file",
         note=f"approval {approval['approval_id']}: {approval['approval_reference']}",
     )
+    tags = []
+    seen_tags = set()
+    for tag in man.get("tags") or []:
+        text = str(tag).strip()
+        if text and text.casefold() not in seen_tags:
+            seen_tags.add(text.casefold())
+            tags.append(text)
     spec = {
         "title": man["title"],
         "price_cents": int(man["price_cents"]),
         "file_path": str(bundle),
         "description": man["qa"]["listing"]["description_html"],
         "expected_sha256": man["files"]["bundle"]["sha256"],
-        "tags": list(man.get("tags") or []),
+        "tags": tags,
     }
+    permalink = str(man.get("slug") or "").strip().lower()
+    if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", permalink):
+        spec["custom_permalink"] = permalink
     product = gp.create_product(
         token, spec, upload_scope_id=scope.scope_id,
         publication_clearance={"kind": "founder_approval", "product": man, "approvals": approvals,
@@ -774,7 +796,7 @@ def run_batch(manifests, *, live, approvals=None, approvals_error=None, root=ROO
     return results
 
 
-def main():
+def _main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true", help="attempt real writes; requires per-product approvals")
     ap.add_argument("--only", nargs="*", help="only these ids, e.g. B15-001")
@@ -904,6 +926,14 @@ def main():
             pass
     print(json.dumps(record, indent=1, ensure_ascii=False))
     return 0 if results and all(r.get("status") == "PASS" for r in results) else 1
+
+
+def main():
+    try:
+        return _main()
+    except Exception as exc:
+        print(json.dumps({"error": f"{type(exc).__name__}: {str(exc)[:300]}"}))
+        return 1
 
 
 if __name__ == "__main__":

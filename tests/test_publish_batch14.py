@@ -132,6 +132,7 @@ class FakeGumroad:
     def __init__(self, readback=None, published=True, create_error=None, fail_first=False,
                  update_error=None):
         self.calls = []
+        self.specs = []
         self.readback = readback
         self.published = published
         self.create_error = create_error
@@ -146,6 +147,7 @@ class FakeGumroad:
         from channels.publication_clearance import require_clearance
         self.clearance = require_clearance(publication_clearance, spec)
         self.calls.append(("create", spec["title"], upload_scope_id))
+        self.specs.append(dict(spec))
         self.create_count += 1
         if self.create_error and (not self.fail_first or self.create_count == 1):
             raise RuntimeError(self.create_error)
@@ -208,6 +210,13 @@ class TestPreflight(unittest.TestCase):
         self.assertEqual(audit["checks"]["metadata"]["status"], "UNKNOWN")
         self.assertEqual(audit["checks"]["listing"]["status"], "HOLD")
         self.assertEqual(audit["checks"]["authorization"]["status"], "HOLD")
+
+    def test_audit_holds_on_duplicate_tags(self):
+        m = manifest(tempfile.mkdtemp(), tags=["tce", "TCE", "shipping"])
+        audit = pb.audit_product(m, registry_entry=registry_ready())
+        self.assertEqual(audit["status"], "HOLD")
+        self.assertEqual(audit["checks"]["metadata"]["status"], "HOLD")
+        self.assertIn("duplicate tags", audit["checks"]["metadata"]["detail"])
 
     def test_audit_passes_complete_product_with_approval(self):
         m = manifest(tempfile.mkdtemp())
@@ -275,6 +284,30 @@ class TestPublishOne(unittest.TestCase):
         self.assertEqual(rec["steps"]["tags"], "ok")
         self.assertIn(("update", ("tags",)), gp.calls)
         self.assertEqual(set(gp.readback["tags"]), set(m["tags"]))
+
+    def test_create_spec_sets_a_custom_permalink(self):
+        gp = FakeGumroad()
+        m = manifest(tempfile.mkdtemp())
+        rec = pb.publish_one(
+            m, "tok", gp=gp, write_scope=Fakes().write_scope, ledger=Fakes().ledger,
+            cover_url_fn=lambda i: f"https://c/{i}.png", approvals=[approval_for(m)],
+            registry_entry=registry_ready(), opener=page(), sleep=lambda _seconds: None,
+        )
+        self.assertEqual(rec["status"], "PASS", rec)
+        self.assertEqual(gp.specs[0]["tags"], m["tags"])
+        self.assertEqual(gp.specs[0]["custom_permalink"], m["slug"])
+
+    def test_duplicate_tags_block_before_any_write(self):
+        gp = FakeGumroad()
+        m = manifest(tempfile.mkdtemp(), tags=["TCE", "tce", "small-business"])
+        with self.assertRaises(pb.PublicationBlocked) as caught:
+            pb.publish_one(
+                m, "tok", gp=gp, write_scope=Fakes().write_scope, ledger=Fakes().ledger,
+                cover_url_fn=lambda i: f"https://c/{i}.png", approvals=[approval_for(m)],
+                registry_entry=registry_ready(), opener=page(), sleep=lambda _seconds: None,
+            )
+        self.assertIn("duplicate tags", str(caught.exception))
+        self.assertEqual(gp.calls, [])
 
     def test_a_failed_tag_write_blocks_the_product(self):
         gp = FakeGumroad(update_error="VERIFICATION_FAILED: tags did not persist")
@@ -464,6 +497,17 @@ class TestRunBatch(unittest.TestCase):
         )
         self.assertEqual(results[0]["status"], "BLOCKED")
         self.assertEqual(gp.calls, [])
+
+class CoverUrlSourceTests(unittest.TestCase):
+    def test_default_cover_url_is_the_public_site_asset_not_the_ignored_books_tree(self):
+        url = pb.COVER_URL.format(id="B20-006")
+        self.assertEqual(
+            url,
+            "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/covers/B20-006.png",
+        )
+        self.assertNotIn("raw.githubusercontent.com", pb.COVER_URL)
+        self.assertNotIn("/books/", pb.COVER_URL)
+
 
 class CreationBudgetTests(unittest.TestCase):
     """Gumroad's real 10-per-day cap, measured live on 2026-10-28.
