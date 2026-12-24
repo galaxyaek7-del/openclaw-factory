@@ -13,7 +13,13 @@
  },
  {
   "id": "X-POST-SYSTEME-AFF-01",
+  "status": "blocked-payment",
+  "text": "Build funnels, email lists and online courses free with Systeme.io (free plan, no card). Full walkthrough + honest review here: {{SYSTEME_URL}}",
+  "block_reason": "HTTP 402: {\"detail\":\"credits depleted\",\"status\":402,\"title\":\"Payment Required\",\"type\":\"https://api.x.com/2/problems/credits-depleted\"}"
+ },
+ {
+  "id": "X-POST-B20-006-01",
   "status": "queued",
-  "text": "Build funnels, email lists and online courses free with Systeme.io (free plan, no card). Full walkthrough + honest review here: {{SYSTEME_URL}}"
+  "text": "New: Ship Voyage Charter TCE & Breakeven Model. Turn a voyage charter offer into TCE $/day and the minimum freight rate that makes the voyage worth fixing. $99 one-time; Excel workbook + PDF guide. https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model"
  }
 ]

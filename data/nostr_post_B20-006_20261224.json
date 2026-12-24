@@ -1,0 +1,21 @@
+{
+ "status": "sent",
+ "event_id": "33e57075578a8c1ecc3d3cc12c9d6273e9a0184ea01a4f1712bce9d5ead2b3cc",
+ "content_hash": "8a83a184527ec195",
+ "acks": {
+  "relay.damus.io": "FAIL:RuntimeError",
+  "relay.primal.net": "[\"OK\",\"33e57075578a8c1ecc3d3cc12c9d6273e9a0184ea01a4f1712bce9d5ead2b3cc\",true,\"\"]",
+  "nos.lol": "[\"AUTH\",\"j9W7mlY1Ko357JRtTBzVjm\"]",
+  "relay.nostr.band": "FAIL:TimeoutError",
+  "nostr-pub.wellorder.net": "FAIL:RuntimeError"
+ },
+ "relays_ok": 1,
+ "product": "Ship Voyage Charter TCE & Breakeven Model",
+ "product_id": "B20-006",
+ "product_slug": "ship-voyage-charter-tce-model",
+ "product_url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model?utm_source=nostr&utm_medium=post&utm_campaign=b20_006_tce",
+ "link_is_clickable_plain_text_url": true,
+ "at": "2026-12-24T07:59:18Z",
+ "sales_at_posting": 0,
+ "authorization": "Founder chat instruction 2026-12-23: complete publishing and reach first customer; all permissions granted."
+}
