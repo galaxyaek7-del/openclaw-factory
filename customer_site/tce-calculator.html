@@ -40,7 +40,8 @@
   <p><label for="portDays">Port days<br><input id="portDays" name="portDays" type="number" min="0" step="any" value="6" style="width:100%;max-width:260px;padding:.4rem"></label></p>
   <p><label for="canal">Canal or transit dues ($)<br><input id="canal" name="canal" type="number" min="0" step="any" value="80000" style="width:100%;max-width:260px;padding:.4rem"></label></p>
   <p><label for="commission">Broker commission (% of gross freight)<br><input id="commission" name="commission" type="number" min="0" max="100" step="any" value="2.5" style="width:100%;max-width:260px;padding:.4rem"></label></p>
-  <p><button id="reset" type="button" style="padding:.45rem .9rem;margin-right:.5rem">Reset defaults</button></p>
+  <p><button id="reset" type="button" style="padding:.45rem .9rem;margin-right:.5rem">Reset defaults</button><button id="down15" type="button" style="padding:.45rem .9rem;margin-right:.5rem">Load -15% downside</button><button id="down30" type="button" style="padding:.45rem .9rem">Load -30% downside</button></p>
+  <p><small>Downside buttons scale freight, port costs, bunker cost and canal dues by 15% or 30%; cargo, days and commission stay unchanged.</small></p>
 </form>
 
 <h2>Calculated result</h2>
@@ -104,11 +105,19 @@
     el('out-margin').textContent = Number.isFinite(margin) ? margin.toFixed(1) + '%' : 'n/a';
     el('warning').textContent = (days > 0 && cargo > 0) ? '' : 'Enter positive cargo tons and total days.';
   }
+  function applyDownside(pct) {
+    ['freight', 'port', 'bunker', 'canal'].forEach(function (k) {
+      el(k).value = Math.round(defaults[k] * (1 - pct) * 1000000) / 1000000;
+    });
+    calc();
+  }
   el('calculator').addEventListener('input', calc);
   el('reset').addEventListener('click', function () {
     Object.keys(defaults).forEach(function (k) { el(k).value = defaults[k]; });
     calc();
   });
+  el('down15').addEventListener('click', function () { applyDownside(0.15); });
+  el('down30').addEventListener('click', function () { applyDownside(0.30); });
   calc();
 })();
 </script>
