@@ -1,0 +1,20 @@
+{
+ "status": "sent",
+ "event_id": "238eaf4e559e39c7f7bb415811b330f4dcddba118bd6f7cbd3e253957ee5f454",
+ "content_hash": "38075afcceafe4ae",
+ "acks": {
+  "relay.damus.io": "FAIL:RuntimeError",
+  "relay.primal.net": "[\"OK\",\"238eaf4e559e39c7f7bb415811b330f4dcddba118bd6f7cbd3e253957ee5f454\",true,\"\"]",
+  "nos.lol": "[\"AUTH\",\"z5C4D7sBGQSD723i4tz6PB\"]",
+  "relay.nostr.band": "FAIL:TimeoutError",
+  "nostr-pub.wellorder.net": "FAIL:RuntimeError"
+ },
+ "relays_ok": 1,
+ "product": "Ship Voyage Charter TCE & Breakeven Model",
+ "product_id": "B20-006",
+ "article_url": "https://telegra.ph/Voyage-Charter-TCE-and-Breakeven-Freight-A-Worked-Example-12-24",
+ "product_url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model/TCE50?utm_source=nostr&utm_medium=post&utm_campaign=b20_006_example",
+ "at": "2026-12-25T15:24:40Z",
+ "sales_at_posting": 0,
+ "authorization": "Founder chat instruction 2026-12-23: complete publishing and reach first customer; all permissions granted."
+}
