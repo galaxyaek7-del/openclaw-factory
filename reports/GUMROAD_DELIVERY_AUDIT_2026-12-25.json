@@ -1,10 +1,9 @@
 {
- "generated_at": "2026-12-25T18:39:29.691378+00:00",
+ "generated_at": "2026-12-25T19:05:35.925005+00:00",
  "method": "GET /v2/products + /v2/products/:id",
  "products": 147,
  "published": 126,
  "issue_counts": {
-  "ZIP_CONTENTS_UNVERIFIED": 10,
   "PROMISES_SPREADSHEET_NOT_ATTACHED": 2,
   "THIN_DELIVERABLE": 16,
   "PREVIEW_FILE_DELIVERED": 1
@@ -26,10 +25,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "prfbht",
@@ -47,10 +44,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "bnpkuw",
@@ -68,10 +63,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "fdfhow",
@@ -89,10 +82,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "ejnlji",
@@ -110,10 +101,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "erjbxm",
@@ -131,10 +120,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "ukznrw",
@@ -152,10 +139,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "yzyni",
@@ -173,10 +158,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "slvtcv",
@@ -194,10 +177,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "gelpvf",
@@ -215,10 +196,8 @@
     "workbook"
    ],
    "you_receive": null,
-   "zip_contents_verified": false,
-   "issues": [
-    "ZIP_CONTENTS_UNVERIFIED"
-   ]
+   "zip_contents_verified": true,
+   "issues": []
   },
   {
    "slug": "dkkkcq",
