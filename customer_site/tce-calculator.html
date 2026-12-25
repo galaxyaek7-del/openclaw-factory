@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyage Charter TCE &amp; Breakeven Calculator (Free) | Galaxy Forge</title>
+<meta name="description" content="Free browser calculator for voyage charter TCE per day, breakeven freight, voyage costs, commission, net voyage result and net margin. Change the inputs and see the arithmetic; nothing is uploaded.">
+<link rel="canonical" href="https://galaxyaek7-del.github.io/openclaw-factory/customer_site/tce-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Galaxy Forge">
+<meta property="og:title" content="Voyage Charter TCE &amp; Breakeven Calculator (Free) | Galaxy Forge">
+<meta property="og:description" content="Free browser calculator for voyage charter TCE per day, breakeven freight, voyage costs, commission, net voyage result and net margin.">
+<meta property="og:url" content="https://galaxyaek7-del.github.io/openclaw-factory/customer_site/tce-calculator.html">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Voyage Charter TCE & Breakeven Calculator",
+  "description": "Free browser calculator for voyage charter TCE per day, breakeven freight and net voyage result.",
+  "url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/tce-calculator.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Galaxy Forge",
+    "url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/"
+  }
+}</script>
+<script src="assets/gf-pageview.js" defer></script>
+</head>
+<body style="font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1f2937">
+<p><a href="tools.html">All spreadsheet tools</a> &middot; <a href="b20-006.html">Ship Voyage Charter TCE &amp; Breakeven Model</a></p>
+<h1>Voyage Charter TCE &amp; Breakeven Calculator</h1>
+<p>Enter a voyage charter offer and the vessel costs. The browser calculates gross freight, voyage costs, broker commission, net voyage result, TCE per day, breakeven freight and net margin. Nothing is uploaded or stored.</p>
+
+<form id="calculator" autocomplete="off">
+  <h2>Voyage inputs</h2>
+  <p><label for="freight">Freight rate ($ per ton)<br><input id="freight" name="freight" type="number" min="0" step="any" value="38" style="width:100%;max-width:260px;padding:.4rem"></label></p>
+  <p><label for="cargo">Cargo quantity (tons)<br><input id="cargo" name="cargo" type="number" min="0" step="any" value="55000" style="width:100%;max-width:260px;padding:.4rem"></label></p>
+  <p><label for="port">Port costs and disbursements ($)<br><input id="port" name="port" type="number" min="0" step="any" value="165000" style="width:100%;max-width:260px;padding:.4rem"></label></p>
+  <p><label for="bunker">Bunker cost ($ per day, all days)<br><input id="bunker" name="bunker" type="number" min="0" step="any" value="18500" style="width:100%;max-width:260px;padding:.4rem"></label></p>
+  <p><label for="sea">Sea days<br><input id="sea" name="sea" type="number" min="0" step="any" value="18" style="width:100%;max-width:260px;padding:.4rem"></label></p>
+  <p><label for="portDays">Port days<br><input id="portDays" name="portDays" type="number" min="0" step="any" value="6" style="width:100%;max-width:260px;padding:.4rem"></label></p>
+  <p><label for="canal">Canal or transit dues ($)<br><input id="canal" name="canal" type="number" min="0" step="any" value="80000" style="width:100%;max-width:260px;padding:.4rem"></label></p>
+  <p><label for="commission">Broker commission (% of gross freight)<br><input id="commission" name="commission" type="number" min="0" max="100" step="any" value="2.5" style="width:100%;max-width:260px;padding:.4rem"></label></p>
+  <p><button id="reset" type="button" style="padding:.45rem .9rem;margin-right:.5rem">Reset defaults</button></p>
+</form>
+
+<h2>Calculated result</h2>
+<table style="border-collapse:collapse;width:100%;max-width:520px" aria-live="polite">
+  <tbody>
+    <tr><th style="text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb">Gross freight</th><td id="out-gross" style="text-align:right;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb"></td></tr>
+    <tr><th style="text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb">Total voyage costs</th><td id="out-costs" style="text-align:right;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb"></td></tr>
+    <tr><th style="text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb">Broker commission</th><td id="out-commission" style="text-align:right;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb"></td></tr>
+    <tr><th style="text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb">Net voyage result</th><td id="out-net" style="text-align:right;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb"></td></tr>
+    <tr><th style="text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb">Total days (sea + port)</th><td id="out-days" style="text-align:right;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb"></td></tr>
+    <tr><th style="text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb">TCE per day</th><td id="out-tce" style="text-align:right;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb"></td></tr>
+    <tr><th style="text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb">Breakeven freight ($ per ton)</th><td id="out-breakeven" style="text-align:right;padding:.35rem .5rem;border-bottom:1px solid #e5e7eb"></td></tr>
+    <tr><th style="text-align:left;padding:.35rem .5rem">Net margin (% of gross)</th><td id="out-margin" style="text-align:right;padding:.35rem .5rem"></td></tr>
+  </tbody>
+</table>
+<p id="warning" role="status" style="color:#b45309"></p>
+
+<h2>Formulas used</h2>
+<ul>
+  <li>Gross freight = freight rate &times; cargo tons</li>
+  <li>Total voyage costs = port costs + (bunker cost per day &times; total days) + canal or transit dues</li>
+  <li>Broker commission = gross freight &times; commission %</li>
+  <li>Net voyage result = gross freight &minus; total voyage costs &minus; broker commission</li>
+  <li>TCE per day = net voyage result &divide; (sea days + port days)</li>
+  <li>Breakeven freight = total voyage costs &divide; [cargo tons &times; (1 &minus; commission %)]</li>
+  <li>Net margin = net voyage result &divide; gross freight</li>
+</ul>
+<p><small>The default inputs reproduce the worked example: $2,090,000 gross freight, $689,000 voyage costs, $52,250 commission, $1,348,750 net voyage result, 24 days, $56,197.92 TCE per day, $12.85 per ton breakeven freight and 64.5% net margin. Figures are illustrative. This calculator approximates bunker consumption as one cost per day; add ballast days if the ship is not positioned at the load port. Confirm whether costs and bunkers are for owner's or charterer's account. It is a calculation tool, not chartering, freight, legal, tax or investment advice.</small></p>
+
+<h2>Want the checked workbook and guide?</h2>
+<p>The <a href="b20-006.html">Ship Voyage Charter TCE &amp; Breakeven Model</a> includes the Excel workbook with 8 named inputs and 8 formula-shown outputs, a 5-page PDF guide, a downside table at -15% and -30%, a sensitivity row per input and a pre-trust checklist. Price: $99, one-time. Launch code <strong>TCE50</strong> takes 50% off for the first 5 uses.</p>
+<p><a href="https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model/TCE50?utm_source=site_calculator&amp;utm_medium=cta&amp;utm_campaign=b20_006" style="display:inline-block;background:#1F3864;color:#fff;padding:.6rem 1.1rem;border-radius:6px;text-decoration:none">Buy on Gumroad with TCE50</a></p>
+<p><a href="https://telegra.ph/Voyage-Charter-TCE-and-Breakeven-Freight-A-Worked-Example-12-24">Free worked example: Voyage Charter TCE and Breakeven Freight</a> (Telegraph).</p>
+
+<script>
+(function () {
+  var defaults = { freight: 38, cargo: 55000, port: 165000, bunker: 18500, sea: 18, portDays: 6, canal: 80000, commission: 2.5 };
+  function el(id) { return document.getElementById(id); }
+  function num(id) { var v = Number(el(id).value); return Number.isFinite(v) ? v : 0; }
+  function money(x) { return '$' + x.toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+  function money2(x) { return '$' + x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function calc() {
+    var freight = num('freight'), cargo = num('cargo'), port = num('port'), bunker = num('bunker');
+    var sea = num('sea'), portDays = num('portDays'), canal = num('canal'), comm = num('commission');
+    var gross = freight * cargo;
+    var days = sea + portDays;
+    var costs = port + bunker * days + canal;
+    var commission = gross * comm / 100;
+    var net = gross - costs - commission;
+    var tce = days > 0 ? net / days : NaN;
+    var denom = cargo * (1 - comm / 100);
+    var breakeven = denom > 0 ? costs / denom : NaN;
+    var margin = gross > 0 ? (net / gross) * 100 : NaN;
+    el('out-gross').textContent = money(gross);
+    el('out-costs').textContent = money(costs);
+    el('out-commission').textContent = money(commission);
+    el('out-net').textContent = money(net);
+    el('out-days').textContent = String(days);
+    el('out-tce').textContent = Number.isFinite(tce) ? money2(tce) : 'n/a';
+    el('out-breakeven').textContent = Number.isFinite(breakeven) ? money2(breakeven) : 'n/a';
+    el('out-margin').textContent = Number.isFinite(margin) ? margin.toFixed(1) + '%' : 'n/a';
+    el('warning').textContent = (days > 0 && cargo > 0) ? '' : 'Enter positive cargo tons and total days.';
+  }
+  el('calculator').addEventListener('input', calc);
+  el('reset').addEventListener('click', function () {
+    Object.keys(defaults).forEach(function (k) { el(k).value = defaults[k]; });
+    calc();
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
