@@ -1,0 +1,47 @@
+{
+ "generated_at": "2026-12-25T18:36:14.857424+00:00",
+ "mode": "LIVE",
+ "authorization": "Founder answered question at 2026-12-25: upload blayvb/edgiq v2 now (PA-06).",
+ "actions": [
+  {
+   "slug": "blayvb",
+   "product_id": "W9FpZXpQB-fNiVCteT6Cow==",
+   "path": "books/repair_2026-12-18/blayvb/B12-001_freelancer_rate_raise_calculator_v2.xlsx",
+   "expected_size": 15388,
+   "note": "2026-12-25 founder-approved PA-06 repair: replace thin 4-sheet workbook with 7-sheet v2",
+   "local_sha256": "0505657e2b6d64d9483c3050d4c38203176b3ed6234d2054bd05fe2b2ab920d7",
+   "live_sizes_before": [
+    8922
+   ],
+   "scope_id": "w0B7vJf_aj_k...",
+   "result": "PASS",
+   "verified_files_after": [
+    {
+     "name": null,
+     "size": 15388,
+     "filetype": "xlsx"
+    }
+   ]
+  },
+  {
+   "slug": "edgiq",
+   "product_id": "A1LlQxtJJkdWbhrWG8tyww==",
+   "path": "books/repair_2026-12-18/edgiq/uk_deposit_recovery_pack_v2.zip",
+   "expected_size": 20611,
+   "note": "2026-12-25 founder-approved PA-06 repair: replace thin 2-member zip with 8-sheet workbook + PDF + README v2",
+   "local_sha256": "08af61f94ed4cb756caf373758fbdac6fe4d80f71e2702a6740fa81465dd245b",
+   "live_sizes_before": [
+    9198
+   ],
+   "scope_id": "WVylmhh8I_17...",
+   "result": "PASS",
+   "verified_files_after": [
+    {
+     "name": null,
+     "size": 20611,
+     "filetype": "zip"
+    }
+   ]
+  }
+ ]
+}
