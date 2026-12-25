@@ -1,28 +1,25 @@
 {
-  "generated_at": "2026-10-17T06:35:32+00:00",
+  "generated_at": "2026-12-25T19:14:17+00:00",
   "source": "Gumroad API list_products (read-only GET)",
-  "products": 79,
-  "published": 76,
+  "products": 147,
+  "published": 126,
   "by_priority": {
-    "HIGH": 4,
-    "MEDIUM": 40,
-    "LOW": 32
+    "HIGH": 0,
+    "MEDIUM": 1,
+    "LOW": 125
   },
-  "average_score_published": 71.2,
+  "average_score_published": 93.4,
   "issue_counts_published": {
-    "No cover image": 75,
-    "Only N tags (need N+)": 38,
-    "Description could be longer (<N chars of text)": 7,
-    "Title too long (>N chars)": 6,
-    "Description too short (<N chars of text)": 1,
-    "Free product - no revenue": 1
+    "Only N tags (need N+)": 50,
+    "Title too long (>N chars)": 15,
+    "Description could be longer (<N chars of text)": 1
   },
   "rows": [
     {
       "product_id": "IW58tjt2zS14fPYrWZOuxg==",
       "name": "[Unavailable] AI Workflow QA & Stress Test - one agent, reviewed before you demo it to a client",
       "url": "https://aekraft.gumroad.com/l/owtmpe",
-      "published": true,
+      "published": false,
       "price_usd": 0.0,
       "tags": [
         "software",
@@ -61,114 +58,6 @@
       "priority": "HIGH"
     },
     {
-      "product_id": "dyZ5uSfqjjN91f_1Ir0t6w==",
-      "name": "CCPA Compliance Action Kit for Small Business",
-      "url": "https://aekraft.gumroad.com/l/kaooj",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "action",
-        "business",
-        "compliance",
-        "ccpa"
-      ],
-      "description_chars": 395,
-      "has_cover": false,
-      "seo_score": 55,
-      "issues": [
-        "Description could be longer (<500 chars of text)",
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "HIGH"
-    },
-    {
-      "product_id": "8gFbi-vE0ceqFacn3i3eMA==",
-      "name": "Gulf Job-Landing ATS CV System",
-      "url": "https://aekraft.gumroad.com/l/fccqk",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "cv",
-        "job search",
-        "ats",
-        "gulf jobs"
-      ],
-      "description_chars": 408,
-      "has_cover": false,
-      "seo_score": 55,
-      "issues": [
-        "Description could be longer (<500 chars of text)",
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "HIGH"
-    },
-    {
-      "product_id": "A1LlQxtJJkdWbhrWG8tyww==",
-      "name": "UK Deposit Recovery Action Pack",
-      "url": "https://aekraft.gumroad.com/l/edgiq",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "landlord",
-        "tenants",
-        "deposit protection",
-        "uk deposit"
-      ],
-      "description_chars": 353,
-      "has_cover": false,
-      "seo_score": 55,
-      "issues": [
-        "Description could be longer (<500 chars of text)",
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "HIGH"
-    },
-    {
-      "product_id": "MzZhoK8Uu-GEYHChAXcvdA==",
-      "name": "DTC Returns Abuse Playbook: Fair Tiered Policy with Graduated Responses",
-      "url": "https://aekraft.gumroad.com/l/mrecoe",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "ecommerce",
-        "policy",
-        "returns"
-      ],
-      "description_chars": 2740,
-      "has_cover": false,
-      "seo_score": 60,
-      "issues": [
-        "Title too long (>60 chars)",
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "hQgyFvb26l7vadCGhTHF9Q==",
-      "name": "Landlord Rent Ledger: Court-Ready Records for Self-Managing Owners",
-      "url": "https://aekraft.gumroad.com/l/odqlk",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "landlord",
-        "rent",
-        "record-keeping"
-      ],
-      "description_chars": 1845,
-      "has_cover": false,
-      "seo_score": 60,
-      "issues": [
-        "Title too long (>60 chars)",
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
       "product_id": "VIKayqYEWqBV23ZMvKsdIg==",
       "name": "Automated Contract Review System for Legal Departments",
       "url": "https://aekraft.gumroad.com/l/lrmgml",
@@ -185,1492 +74,63 @@
       "priority": "MEDIUM"
     },
     {
-      "product_id": "K5oIlu_UgDH0k1NXKP4fHw==",
-      "name": "Clinic No-Show Reduction Kit",
-      "url": "https://aekraft.gumroad.com/l/eiztlg",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "clinic",
-        "healthcare",
-        "scheduling"
-      ],
-      "description_chars": 2560,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "to7fbH3OvYu68ggvK9bGGg==",
-      "name": "Cottage Food Compliance Kit",
-      "url": "https://aekraft.gumroad.com/l/ursxh",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "cottage food",
-        "compliance",
-        "labeling"
-      ],
-      "description_chars": 2117,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "68zZcBRo9nevkZGYP5lTDg==",
-      "name": "DSAR Response Kit ($59)",
-      "url": "https://aekraft.gumroad.com/l/uqmqnu",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "privacy",
-        "gdpr",
-        "dsar"
-      ],
-      "description_chars": 2690,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "iJOXxUlufzNyZFndUreFHA==",
-      "name": "Dental Insurance Verification Kit",
-      "url": "https://aekraft.gumroad.com/l/diboaf",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "insurance",
-        "dental",
-        "verification"
-      ],
-      "description_chars": 1903,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "f3MRQnVlf3F2w_7n5LfBhw==",
-      "name": "Digital-Product Refund Policy Pack",
-      "url": "https://aekraft.gumroad.com/l/yhnyn",
+      "product_id": "dyZ5uSfqjjN91f_1Ir0t6w==",
+      "name": "CCPA Compliance Action Kit for Small Business",
+      "url": "https://aekraft.gumroad.com/l/kaooj",
       "published": true,
       "price_usd": 29.0,
       "tags": [
-        "trust",
-        "digital products",
-        "conversion",
-        "refunds"
+        "action",
+        "business",
+        "compliance",
+        "ccpa"
       ],
-      "description_chars": 880,
-      "has_cover": false,
-      "seo_score": 65,
+      "description_chars": 395,
+      "has_cover": true,
+      "seo_score": 75,
       "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
+        "Description could be longer (<500 chars of text)",
+        "Only 4 tags (need 5+)"
       ],
       "priority": "MEDIUM"
     },
     {
-      "product_id": "f542PZ92SUPOjV9F5GJh-Q==",
-      "name": "Diminished Value Claim Kit",
-      "url": "https://aekraft.gumroad.com/l/dyjavs",
+      "product_id": "MzZhoK8Uu-GEYHChAXcvdA==",
+      "name": "DTC Returns Abuse Playbook: Fair Tiered Policy with Graduated Responses",
+      "url": "https://aekraft.gumroad.com/l/mrecoe",
       "published": true,
       "price_usd": 59.0,
       "tags": [
-        "auto",
-        "insurance claim",
-        "car accident",
-        "diminished value"
+        "ecommerce",
+        "policy",
+        "returns"
       ],
-      "description_chars": 1627,
-      "has_cover": false,
-      "seo_score": 65,
+      "description_chars": 2740,
+      "has_cover": true,
+      "seo_score": 80,
       "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
+        "Title too long (>60 chars)",
+        "Only 3 tags (need 5+)"
       ],
-      "priority": "MEDIUM"
+      "priority": "LOW"
     },
     {
-      "product_id": "GVqbXZ0k0Vfn7fhm2AEQXA==",
-      "name": "EU Cosmetics Responsible Person Guide",
-      "url": "https://aekraft.gumroad.com/l/bfdgx",
-      "published": true,
-      "price_usd": 69.0,
-      "tags": [
-        "cosmetics",
-        "skincare",
-        "eu compliance",
-        "responsible person"
-      ],
-      "description_chars": 912,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "C4xKqsgTA37Zd-rysSqmeQ==",
-      "name": "EU Green Claims Review Kit",
-      "url": "https://aekraft.gumroad.com/l/uyzuu",
-      "published": true,
-      "price_usd": 69.0,
-      "tags": [
-        "eu",
-        "compliance",
-        "green claims"
-      ],
-      "description_chars": 1375,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "qxjGLQkyK0CQ3WVuLc-7Kg==",
-      "name": "EUDR Due Diligence Starter",
-      "url": "https://aekraft.gumroad.com/l/brwrta",
-      "published": true,
-      "price_usd": 69.0,
-      "tags": [
-        "compliance",
-        "due diligence",
-        "eudr"
-      ],
-      "description_chars": 1824,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "Opfzi3JcKHx-hiwJT3tHrA==",
-      "name": "Fleet Maintenance and Damage Documentation Bundle",
-      "url": "https://aekraft.gumroad.com/l/oerot",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "maintenance",
-        "documentation",
-        "fleet"
-      ],
-      "description_chars": 3245,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "bBfEKkiaOp-HZcfQaGdIIw==",
-      "name": "Food Truck Permit Navigator",
-      "url": "https://aekraft.gumroad.com/l/cdfdcy",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "food truck",
-        "licensing",
-        "permits"
-      ],
-      "description_chars": 2184,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "tHvtBhoJC0KJMPhQippBBA==",
-      "name": "Food-Contact Materials Starter",
-      "url": "https://aekraft.gumroad.com/l/ldrdm",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "kitchen",
-        "ceramics",
-        "eu compliance",
-        "food contact"
-      ],
-      "description_chars": 877,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "NHlV8fguLAZLwpkRi5KyIA==",
-      "name": "Freelancer Scope Control Kit",
-      "url": "https://aekraft.gumroad.com/l/ziiur",
-      "published": true,
-      "price_usd": 19.0,
-      "tags": [
-        "freelancer",
-        "contracts",
-        "scope control"
-      ],
-      "description_chars": 2827,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "T8OiOrVH1ficDv1bN3ksfg==",
-      "name": "Freelancer Scope-Creep Contract Kit",
-      "url": "https://aekraft.gumroad.com/l/zjwpx",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "consulting",
-        "freelancer",
-        "contracts",
-        "scope"
-      ],
-      "description_chars": 881,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "3B99PVyD77qKqh0cAPcsDA==",
-      "name": "Handbook Acknowledgment Tracker",
-      "url": "https://aekraft.gumroad.com/l/fydjid",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "handbook",
-        "hr",
-        "compliance"
-      ],
-      "description_chars": 1834,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "N9TrQZXO5NMMk8otX5g7Zg==",
-      "name": "Home-Service Quoting & Deposit Protection System",
-      "url": "https://aekraft.gumroad.com/l/behmhy",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "protection",
-        "deposit",
-        "quoting",
-        "home-service"
-      ],
-      "description_chars": 2880,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "uUo9QfyfAyqf8-nZb9G7Og==",
-      "name": "Homebuyer Inspection Action Kit",
-      "url": "https://aekraft.gumroad.com/l/volqjv",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "real estate",
-        "inspection",
-        "homebuyer"
-      ],
-      "description_chars": 2015,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "Mk8k3QvpcL5Hf6ll_8CcAg==",
-      "name": "Landlord Move-In Inspection Pack",
-      "url": "https://aekraft.gumroad.com/l/gzbdaz",
+      "product_id": "hQgyFvb26l7vadCGhTHF9Q==",
+      "name": "Landlord Rent Ledger: Court-Ready Records for Self-Managing Owners",
+      "url": "https://aekraft.gumroad.com/l/odqlk",
       "published": true,
       "price_usd": 49.0,
       "tags": [
         "landlord",
-        "inspection",
-        "move-in"
+        "rent",
+        "record-keeping"
       ],
-      "description_chars": 1497,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "mx6XSGrElB5b-NLSHfEryg==",
-      "name": "Mechanics Lien Filing Kit for Contractors",
-      "url": "https://aekraft.gumroad.com/l/jibnyt",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "mechanics",
-        "contractors",
-        "lien",
-        "filing"
-      ],
-      "description_chars": 1113,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "_H7FbvlTPITBmT0V6lyPeg==",
-      "name": "Mindfulness Journal for Stress Relief",
-      "url": "https://aekraft.gumroad.com/l/jvuelq",
-      "published": true,
-      "price_usd": 7.0,
-      "tags": [
-        "mindfulness",
-        "stress relief",
-        "journal",
-        "journaling"
-      ],
-      "description_chars": 1540,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "F0aW62vvcQcU8CzRDhiFIQ==",
-      "name": "PCI SAQ Readiness Kit for Small Merchants",
-      "url": "https://aekraft.gumroad.com/l/qezxe",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "small business",
-        "compliance",
-        "pci"
-      ],
-      "description_chars": 1922,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "2NIVAf0Nu4SE2DgAL9buYw==",
-      "name": "Real Estate Transaction Deadline Kit",
-      "url": "https://aekraft.gumroad.com/l/vwlmeo",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "real estate",
-        "transaction",
-        "deadlines"
-      ],
-      "description_chars": 2875,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "M55I0tATHuFRNHia1tiiAg==",
-      "name": "Restaurant Food Cost Control Kit",
-      "url": "https://aekraft.gumroad.com/l/swkgd",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "restaurant",
-        "inventory",
-        "food cost"
-      ],
-      "description_chars": 2306,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "lac1TzWQPrNs1vdysJA0dA==",
-      "name": "SaaS Churn Email Pack",
-      "url": "https://aekraft.gumroad.com/l/roxdbe",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "email",
-        "saas",
-        "retention",
-        "churn"
-      ],
-      "description_chars": 883,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "h9G-1Ec29FPRtsDc-k04XA==",
-      "name": "Sales Tax Nexus Tracker",
-      "url": "https://aekraft.gumroad.com/l/uucxer",
-      "published": true,
-      "price_usd": 79.0,
-      "tags": [
-        "sales tax",
-        "nexus",
-        "compliance"
-      ],
-      "description_chars": 1505,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "2HC2OvtsS7gdfVF1lQQSTQ==",
-      "name": "Salon Commission Pay Kit",
-      "url": "https://aekraft.gumroad.com/l/xwacbo",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "commission",
-        "payroll",
-        "salon"
-      ],
-      "description_chars": 1409,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "FbwR2Vq8XY2ZjbZ-JmQHrg==",
-      "name": "Section 8 Notice Validity System (England)",
-      "url": "https://aekraft.gumroad.com/l/nmasnb",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "section 8",
-        "housing association",
-        "notice validity",
-        "uk landlords"
-      ],
-      "description_chars": 541,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "0uieIt-Pn09q9Xz-Hp1DEQ==",
-      "name": "Security Deposit Demand Kit for Tenants",
-      "url": "https://aekraft.gumroad.com/l/yiqba",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "security",
-        "deposit",
-        "tenants",
-        "demand"
-      ],
-      "description_chars": 1121,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "D4JC45lly7EjsY-CO5FKyQ==",
-      "name": "Severance Agreement Review Checklist",
-      "url": "https://aekraft.gumroad.com/l/vunrqm",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "checklist",
-        "review",
-        "agreement",
-        "severance"
-      ],
-      "description_chars": 1102,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "F3Q5fUqOCxy3n7k6eVTWqw==",
-      "name": "Stripe Chargeback Defense Kit for Digital Sellers",
-      "url": "https://aekraft.gumroad.com/l/ceiwk",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "stripe",
-        "digital sellers",
-        "chargeback",
-        "representment"
-      ],
-      "description_chars": 557,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "2ZvRp79aLQiOBEVCYwnZMQ==",
-      "name": "Subscription Renewal Compliance Kit",
-      "url": "https://aekraft.gumroad.com/l/xouyjy",
-      "published": true,
-      "price_usd": 69.0,
-      "tags": [
-        "subscription",
-        "renewal",
-        "compliance"
-      ],
-      "description_chars": 1878,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 3 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "9Zq9SGkALI0tjd7A97Pc_A==",
-      "name": "The 5-Minute Context Reset Playbook",
-      "url": "https://aekraft.gumroad.com/l/vhofn",
-      "published": true,
-      "price_usd": 15.0,
-      "tags": [
-        "productivity",
-        "focus",
-        "remote work",
-        "context reset"
-      ],
-      "description_chars": 839,
-      "has_cover": false,
-      "seo_score": 65,
-      "issues": [
-        "Only 4 tags (need 5+)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "tGGL1mqB2bp7uZ6k2THgwA==",
-      "name": "EU AI Act Compliance Quickstart Checklist",
-      "url": "https://aekraft.gumroad.com/l/engiwk",
-      "published": true,
-      "price_usd": 19.0,
-      "tags": [
-        "checklist",
-        "quickstart",
-        "sme",
-        "eu ai act",
-        "ai compliance"
-      ],
-      "description_chars": 376,
-      "has_cover": false,
-      "seo_score": 70,
-      "issues": [
-        "Description could be longer (<500 chars of text)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "AnZqjZBFNvMdpV0bto7jDw==",
-      "name": "EU AI Act Transparency & AI Literacy Quickstart Checklist",
-      "url": "https://aekraft.gumroad.com/l/tmhlb",
-      "published": true,
-      "price_usd": 9.0,
-      "tags": [
-        "checklist",
-        "quickstart",
-        "transparency",
-        "ai literacy",
-        "eu ai act"
-      ],
-      "description_chars": 340,
-      "has_cover": false,
-      "seo_score": 70,
-      "issues": [
-        "Description could be longer (<500 chars of text)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "YW18CUcSrghFoNioG8hFGA==",
-      "name": "Freelancer Payment Protection & Scope-Control Toolkit",
-      "url": "https://aekraft.gumroad.com/l/fwrjot",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "freelance",
-        "freelancer",
-        "solo",
-        "templates",
-        "invoice",
-        "contract template",
-        "client",
-        "change order",
-        "scope creep",
-        "late fee"
-      ],
-      "description_chars": 406,
-      "has_cover": false,
-      "seo_score": 70,
-      "issues": [
-        "Description could be longer (<500 chars of text)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "jIkPBKpLVF7Hk7_DCgMxcA==",
-      "name": "Toy Safety File Starter (EN 71 Lens)",
-      "url": "https://aekraft.gumroad.com/l/vyitxf",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "safety",
-        "toys",
-        "children",
-        "eu compliance",
-        "en71"
-      ],
-      "description_chars": 289,
-      "has_cover": false,
-      "seo_score": 70,
-      "issues": [
-        "Description could be longer (<500 chars of text)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "LzOV85deBGdLgNZmvpvYGw==",
-      "name": "Etsy Suspension: Triage + Appeal Bundle (Both Steps, 25+ Pages)",
-      "url": "https://aekraft.gumroad.com/l/bfhpzl",
-      "published": true,
-      "price_usd": 79.0,
-      "tags": [
-        "ecommerce",
-        "etsy",
-        "small business",
-        "etsy seller",
-        "appeal letter",
-        "etsy policy",
-        "etsy appeal",
-        "etsy suspension",
-        "shop suspension",
-        "seller handbook"
-      ],
-      "description_chars": 3270,
-      "has_cover": false,
-      "seo_score": 75,
+      "description_chars": 1845,
+      "has_cover": true,
+      "seo_score": 80,
       "issues": [
         "Title too long (>60 chars)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "vQEIyRYO5PLkFV1RpzE6wA==",
-      "name": "Vendor Onboarding & 1099-Readiness Pack for US Small Business",
-      "url": "https://aekraft.gumroad.com/l/ykwdfc",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "vendor onboarding",
-        "1099 filing",
-        "w-9 collection",
-        "nec vs misc",
-        "information returns",
-        "iris e-file",
-        "1099 deadline",
-        "backup withholding",
-        "vendor master",
-        "cpa package"
-      ],
-      "description_chars": 1788,
-      "has_cover": false,
-      "seo_score": 75,
-      "issues": [
-        "Title too long (>60 chars)",
-        "No cover image"
-      ],
-      "priority": "MEDIUM"
-    },
-    {
-      "product_id": "nLl2DJc7VcPu0aeD_CnHAA==",
-      "name": "ADA Demand-Letter Response & Triage Kit",
-      "url": "https://aekraft.gumroad.com/l/palmdr",
-      "published": true,
-      "price_usd": 69.0,
-      "tags": [
-        "ecommerce",
-        "small business",
-        "accessibility",
-        "compliance",
-        "ada"
-      ],
-      "description_chars": 1304,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "Ag3pKi2eN5fiGQDmJ-fLxA==",
-      "name": "AI Agent Blueprint for Small SaaS CloudOps Automation",
-      "url": "https://aekraft.gumroad.com/l/esnpki",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "automation",
-        "blueprint",
-        "agent",
-        "ai",
-        "saas",
-        "cloudops"
-      ],
-      "description_chars": 583,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "ylqF8rzW698iKeOuKFWQkw==",
-      "name": "Amazon FBA Reconciliation Workbook",
-      "url": "https://aekraft.gumroad.com/l/wteork",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "amazon fba",
-        "ecommerce",
-        "reconciliation",
-        "reimbursement",
-        "fees"
-      ],
-      "description_chars": 926,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "8uWrIqx8uhc8LMIkLEeKkA==",
-      "name": "B2B Late-Payment Collections Operating System",
-      "url": "https://aekraft.gumroad.com/l/wsbqr",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "accounts receivable",
-        "overdue invoices",
-        "b2b collections",
-        "ar aging tracker",
-        "dunning emails",
-        "promise to pay log",
-        "agency handoff",
-        "contingency fees"
-      ],
-      "description_chars": 1712,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "LInf08ypx6myskvOgd8ryQ==",
-      "name": "Battery & WEEE Mini-Guide for Sellers",
-      "url": "https://aekraft.gumroad.com/l/eiebdt",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "electronics",
-        "battery",
-        "eu compliance",
-        "epr",
-        "weee"
-      ],
-      "description_chars": 872,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "iTLlmVaVTM5rbXDn7vPyjg==",
-      "name": "Commercial Lease CAM & Operating-Expense Audit Kit",
-      "url": "https://aekraft.gumroad.com/l/xmbxpz",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "audit",
-        "commercial",
-        "lease",
-        "cam",
-        "operating-expense"
-      ],
-      "description_chars": 3046,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "x5Cf-OfCwDvtC-nNlFe6BQ==",
-      "name": "Creator Brand-Deal Management System",
-      "url": "https://aekraft.gumroad.com/l/vzmswo",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "late payment",
-        "usage rights",
-        "brand deal contract",
-        "influencer rate card",
-        "creator sponsorship",
-        "ftc disclosure",
-        "exclusivity clause",
-        "revision cap",
-        "ai likeness clause",
-        "sponsorship pipeline"
-      ],
-      "description_chars": 2555,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "WP6Vb-qltKfYXQ1KAb0Tog==",
-      "name": "EU AI Act Audit Logging Kit",
-      "url": "https://aekraft.gumroad.com/l/fwxmms",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "audit",
-        "ai",
-        "eu",
-        "logging",
-        "act"
-      ],
-      "description_chars": 1094,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "8Vlc3zY6AkxU4DCe7IRVDA==",
-      "name": "EU Late Payment Recovery Kit",
-      "url": "https://aekraft.gumroad.com/l/ciowwm",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "freelancer",
-        "invoicing",
-        "eu",
-        "cashflow",
-        "late payment"
-      ],
-      "description_chars": 907,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "8JM3qFgUuQznesYdiQFNXw==",
-      "name": "EU Packaging EPR Action Kit",
-      "url": "https://aekraft.gumroad.com/l/gfsvu",
-      "published": true,
-      "price_usd": 69.0,
-      "tags": [
-        "amazon fba",
-        "packaging",
-        "lucid",
-        "eu compliance",
-        "epr"
-      ],
-      "description_chars": 1379,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "nwqwR1RJ8rJlZqZE-vj4pw==",
-      "name": "Employee Offboarding & Access-Revocation System",
-      "url": "https://aekraft.gumroad.com/l/tjbly",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "employee offboarding",
-        "access revocation",
-        "asset recovery",
-        "access audit",
-        "it offboarding",
-        "saas license reclaim",
-        "exit process",
-        "hr offboarding"
-      ],
-      "description_chars": 2689,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "ZFXJttaaGoJvEE10JOXbWg==",
-      "name": "Etsy Ads ROI Playbook + Calculator",
-      "url": "https://aekraft.gumroad.com/l/hasjmp",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "marketing",
-        "ecommerce",
-        "etsy",
-        "ads",
-        "roi"
-      ],
-      "description_chars": 893,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "P5k2ptcnUohhKUir5Aq5hg==",
-      "name": "Etsy Policy Triage: Find Your Exact Violation in 15 Minutes",
-      "url": "https://aekraft.gumroad.com/l/sjrjxq",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "ecommerce",
-        "etsy",
-        "small business",
-        "etsy seller",
-        "etsy policy",
-        "etsy suspension",
-        "shop suspension",
-        "seller handbook"
-      ],
-      "description_chars": 1300,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "mvuoJTNLfsWsm0NF-CrZHw==",
-      "name": "Etsy Suspension Appeal Kit",
-      "url": "https://aekraft.gumroad.com/l/fgruzn",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "ecommerce",
-        "etsy",
-        "small business",
-        "etsy seller",
-        "appeal letter",
-        "etsy appeal",
-        "etsy suspension",
-        "shop suspension",
-        "seller handbook"
-      ],
-      "description_chars": 1703,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "OiBdFFTaLaZdDX52HxwezQ==",
-      "name": "FTC Consumer Review Rule Compliance Kit",
-      "url": "https://aekraft.gumroad.com/l/ekhza",
-      "published": true,
-      "price_usd": 69.0,
-      "tags": [
-        "ecommerce",
-        "small business",
-        "reviews",
-        "compliance",
-        "ftc"
-      ],
-      "description_chars": 1250,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "_wJUrEKIuR0Y6cOj9Zqyqg==",
-      "name": "GCC Contractor Payment Command System",
-      "url": "https://aekraft.gumroad.com/l/uwyfje",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "construction",
-        "payment",
-        "payroll",
-        "contractor",
-        "gcc"
-      ],
-      "description_chars": 726,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "yrSExa-YQe4fjWuIKV4vmQ==",
-      "name": "GCC Contractor Payment Command System (V2 Bundle)",
-      "url": "https://aekraft.gumroad.com/l/jlxmez",
-      "published": true,
-      "price_usd": 399.0,
-      "tags": [
-        "construction",
-        "payment",
-        "payroll",
-        "contractor",
-        "gcc"
-      ],
-      "description_chars": 1056,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "VPYaNkAdv7Yocko-lIJsZQ==",
-      "name": "GPSR EU Seller Action Kit",
-      "url": "https://aekraft.gumroad.com/l/fetmu",
-      "published": true,
-      "price_usd": 79.0,
-      "tags": [
-        "amazon fba",
-        "product safety",
-        "etsy seller",
-        "gpsr",
-        "eu compliance"
-      ],
-      "description_chars": 1704,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "y4nX4cwydsCtWdxBA6uXJw==",
-      "name": "Legal Case Research Automation for Solo Attorneys",
-      "url": "https://aekraft.gumroad.com/l/uldlwa",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "automation",
-        "solo",
-        "legal",
-        "case",
-        "research",
-        "attorneys",
-        "ai for lawyers"
-      ],
-      "description_chars": 1147,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "KzZbStETfJeJsc-O3cQjsA==",
-      "name": "Newsletter Deliverability & Inbox Placement System",
-      "url": "https://aekraft.gumroad.com/l/iwbcmi",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "email authentication",
-        "spf dkim dmarc",
-        "inbox placement",
-        "spam folder fix",
-        "list hygiene",
-        "re-engagement emails",
-        "email sunset flow",
-        "email warming",
-        "sender reputation"
-      ],
-      "description_chars": 3144,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "T41QMtEfZcuDKa7tGtnvgw==",
-      "name": "Restaurant Health Inspection Readiness Kit",
-      "url": "https://aekraft.gumroad.com/l/dvfvm",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "small business",
-        "checklist",
-        "food safety",
-        "restaurant",
-        "health inspection"
-      ],
-      "description_chars": 1179,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "M5AZWbcXPFKzvgnzcrDqCg==",
-      "name": "SOC 2 Compliance Automation Guide for Startups",
-      "url": "https://aekraft.gumroad.com/l/sjmbrp",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "guide",
-        "automation",
-        "startups",
-        "compliance",
-        "soc"
-      ],
-      "description_chars": 615,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "iPqoAaWMnZCWf8AvYusjxw==",
-      "name": "STR Direct Booking Revenue Kit",
-      "url": "https://aekraft.gumroad.com/l/ppsluq",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "real estate",
-        "airbnb",
-        "hospitality",
-        "short term rental",
-        "direct booking"
-      ],
-      "description_chars": 1285,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "sjnnlSPbFj44VCYoJpXxPw==",
-      "name": "SaaS Spend & Renewal Audit System for Small Teams",
-      "url": "https://aekraft.gumroad.com/l/pahxdv",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "cost control",
-        "recurring spend",
-        "renewal calendar",
-        "saas spend audit",
-        "shadow it",
-        "seat utilization",
-        "software waste score",
-        "renegotiation brief",
-        "cancellation email",
-        "app approval process"
-      ],
-      "description_chars": 1625,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "iL2bwAwHI8OAmxKsFeZnQw==",
-      "name": "Short-Term Rental Damage Claim Evidence Kit (Airbnb & VRBO)",
-      "url": "https://aekraft.gumroad.com/l/xwbbb",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "airbnb",
-        "damage",
-        "evidence",
-        "rental",
-        "claim",
-        "short-term"
-      ],
-      "description_chars": 3054,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "66fo53TSmA6Lu5cycxuHxQ==",
-      "name": "Suspended Seller First-Appeal POA System",
-      "url": "https://aekraft.gumroad.com/l/zfnagp",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "ecommerce",
-        "appeal letter",
-        "amazon suspension",
-        "seller suspension",
-        "account appeal",
-        "reinstatement",
-        "etsy suspension",
-        "first appeal",
-        "platform appeal",
-        "suspended account",
-        "seller poa",
-        "seller appeal"
-      ],
-      "description_chars": 596,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "q63gLiL5xvdOAPIbNhxIcw==",
-      "name": "Tech Job Offer Evaluation & Negotiation System",
-      "url": "https://aekraft.gumroad.com/l/qpuagh",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "tech",
-        "job",
-        "evaluation",
-        "negotiation",
-        "offer"
-      ],
-      "description_chars": 3104,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "rMOopS7Q7LHxwaPTY462uw==",
-      "name": "The 5-Minute Context Reset Playbook",
-      "url": "https://aekraft.gumroad.com/l/akxaae",
-      "published": true,
-      "price_usd": 15.0,
-      "tags": [
-        "productivity",
-        "freelancer",
-        "focus",
-        "developer",
-        "remote work"
-      ],
-      "description_chars": 854,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "KMNGNgO5gS85H_JppnygIg==",
-      "name": "Trademark DIY Filing Action Kit",
-      "url": "https://aekraft.gumroad.com/l/vkqogv",
-      "published": true,
-      "price_usd": 69.0,
-      "tags": [
-        "startup",
-        "trademark",
-        "branding",
-        "legal templates",
-        "uspto"
-      ],
-      "description_chars": 1327,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "srd6CIjZc381be9FhiyHeA==",
-      "name": "Turo Guest Dispute Toolkit",
-      "url": "https://aekraft.gumroad.com/l/adyvd",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "travel",
-        "dispute",
-        "turo",
-        "car rental",
-        "damage claim"
-      ],
-      "description_chars": 1006,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "J6ir7vCGTHsS-J4E_a_Lqg==",
-      "name": "Vendor Questionnaire Response Kit",
-      "url": "https://aekraft.gumroad.com/l/pyzqa",
-      "published": true,
-      "price_usd": 89.0,
-      "tags": [
-        "b2b",
-        "cybersecurity",
-        "procurement",
-        "compliance",
-        "vendor risk"
-      ],
-      "description_chars": 1370,
-      "has_cover": false,
-      "seo_score": 80,
-      "issues": [
-        "No cover image"
+        "Only 3 tags (need 5+)"
       ],
       "priority": "LOW"
     },
@@ -1696,11 +156,1229 @@
       "priority": "LOW"
     },
     {
+      "product_id": "1t5RKMmSW9x7m0p2rsepnQ==",
+      "name": "13-Week Cash Flow Forecast for Small Business",
+      "url": "https://aekraft.gumroad.com/l/dliccs",
+      "published": true,
+      "price_usd": 19.0,
+      "tags": [
+        "finance",
+        "small business",
+        "forecast",
+        "cash flow"
+      ],
+      "description_chars": 1528,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "-3jJcVkCfNPUKv8h7uQyDg==",
+      "name": "Business Mileage Log & Deduction Tracker (US)",
+      "url": "https://aekraft.gumroad.com/l/rlgdc",
+      "published": true,
+      "price_usd": 9.0,
+      "tags": [
+        "small business",
+        "self employed",
+        "mileage log",
+        "tax deduction"
+      ],
+      "description_chars": 1671,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "CL0s234DG4r2udkxHr7kLA==",
+      "name": "Car Buy vs Lease Calculator: Total Cost Over the Same Period",
+      "url": "https://aekraft.gumroad.com/l/bqnvfq",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "calculator",
+        "car buying",
+        "car loan",
+        "auto lease"
+      ],
+      "description_chars": 1549,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "dvU4mMSDmnRL7TmKL_Sedg==",
+      "name": "Client Pipeline & Proposal Tracker",
+      "url": "https://aekraft.gumroad.com/l/qevzns",
+      "published": true,
+      "price_usd": 14.0,
+      "tags": [
+        "freelancer",
+        "crm",
+        "proposals",
+        "sales pipeline"
+      ],
+      "description_chars": 1306,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "K5oIlu_UgDH0k1NXKP4fHw==",
+      "name": "Clinic No-Show Reduction Kit",
+      "url": "https://aekraft.gumroad.com/l/eiztlg",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "clinic",
+        "healthcare",
+        "scheduling"
+      ],
+      "description_chars": 2560,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "to7fbH3OvYu68ggvK9bGGg==",
+      "name": "Cottage Food Compliance Kit",
+      "url": "https://aekraft.gumroad.com/l/ursxh",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "cottage food",
+        "compliance",
+        "labeling"
+      ],
+      "description_chars": 2117,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "GHzrD5U78JUlmKFXMeQmfg==",
+      "name": "Customer Lifetime Value & CAC Payback Calculator",
+      "url": "https://aekraft.gumroad.com/l/xmbbls",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "saas metrics",
+        "cac",
+        "ltv",
+        "marketing roi"
+      ],
+      "description_chars": 1375,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "68zZcBRo9nevkZGYP5lTDg==",
+      "name": "DSAR Response Kit ($59)",
+      "url": "https://aekraft.gumroad.com/l/uqmqnu",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "privacy",
+        "gdpr",
+        "dsar"
+      ],
+      "description_chars": 2690,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "lcJ2lwjpD3HR5am_3bfptA==",
+      "name": "Debt Payoff Planner (Avalanche or Snowball)",
+      "url": "https://aekraft.gumroad.com/l/ebuszz",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "personal finance",
+        "debt snowball",
+        "debt payoff",
+        "debt avalanche"
+      ],
+      "description_chars": 1640,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "iJOXxUlufzNyZFndUreFHA==",
+      "name": "Dental Insurance Verification Kit",
+      "url": "https://aekraft.gumroad.com/l/diboaf",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "insurance",
+        "dental",
+        "verification"
+      ],
+      "description_chars": 1903,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "f3MRQnVlf3F2w_7n5LfBhw==",
+      "name": "Digital-Product Refund Policy Pack",
+      "url": "https://aekraft.gumroad.com/l/yhnyn",
+      "published": false,
+      "price_usd": 29.0,
+      "tags": [
+        "trust",
+        "digital products",
+        "conversion",
+        "refunds"
+      ],
+      "description_chars": 1053,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "f542PZ92SUPOjV9F5GJh-Q==",
+      "name": "Diminished Value Claim Kit",
+      "url": "https://aekraft.gumroad.com/l/dyjavs",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "auto",
+        "insurance claim",
+        "car accident",
+        "diminished value"
+      ],
+      "description_chars": 1665,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "GVqbXZ0k0Vfn7fhm2AEQXA==",
+      "name": "EU Cosmetics Responsible Person Guide",
+      "url": "https://aekraft.gumroad.com/l/bfdgx",
+      "published": false,
+      "price_usd": 69.0,
+      "tags": [
+        "cosmetics",
+        "skincare",
+        "eu compliance",
+        "responsible person"
+      ],
+      "description_chars": 1085,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "C4xKqsgTA37Zd-rysSqmeQ==",
+      "name": "EU Green Claims Review Kit",
+      "url": "https://aekraft.gumroad.com/l/uyzuu",
+      "published": true,
+      "price_usd": 69.0,
+      "tags": [
+        "eu",
+        "compliance",
+        "green claims"
+      ],
+      "description_chars": 1375,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "qxjGLQkyK0CQ3WVuLc-7Kg==",
+      "name": "EUDR Due Diligence Starter",
+      "url": "https://aekraft.gumroad.com/l/brwrta",
+      "published": true,
+      "price_usd": 69.0,
+      "tags": [
+        "compliance",
+        "due diligence",
+        "eudr"
+      ],
+      "description_chars": 1824,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "-wmI77eNf-3TzDfGBe1Jgg==",
+      "name": "Employee True Cost Calculator (US Small Business)",
+      "url": "https://aekraft.gumroad.com/l/fdjqyp",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "small business",
+        "calculator",
+        "payroll",
+        "employee cost"
+      ],
+      "description_chars": 1623,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "sJSccVv73KZuXMHiI9yobA==",
+      "name": "Etsy & Shopify Product Profit Calculator",
+      "url": "https://aekraft.gumroad.com/l/ntbvq",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "ecommerce",
+        "etsy",
+        "shopify",
+        "profit margin"
+      ],
+      "description_chars": 1763,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "Opfzi3JcKHx-hiwJT3tHrA==",
+      "name": "Fleet Maintenance and Damage Documentation Bundle",
+      "url": "https://aekraft.gumroad.com/l/oerot",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "maintenance",
+        "documentation",
+        "fleet"
+      ],
+      "description_chars": 3245,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "bBfEKkiaOp-HZcfQaGdIIw==",
+      "name": "Food Truck Permit Navigator",
+      "url": "https://aekraft.gumroad.com/l/cdfdcy",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "food truck",
+        "licensing",
+        "permits"
+      ],
+      "description_chars": 2184,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "tHvtBhoJC0KJMPhQippBBA==",
+      "name": "Food-Contact Materials Starter",
+      "url": "https://aekraft.gumroad.com/l/ldrdm",
+      "published": false,
+      "price_usd": 39.0,
+      "tags": [
+        "kitchen",
+        "ceramics",
+        "eu compliance",
+        "food contact"
+      ],
+      "description_chars": 1050,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "NHlV8fguLAZLwpkRi5KyIA==",
+      "name": "Freelancer Scope Control Kit",
+      "url": "https://aekraft.gumroad.com/l/ziiur",
+      "published": true,
+      "price_usd": 19.0,
+      "tags": [
+        "freelancer",
+        "contracts",
+        "scope control"
+      ],
+      "description_chars": 2827,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "T8OiOrVH1ficDv1bN3ksfg==",
+      "name": "Freelancer Scope-Creep Contract Kit",
+      "url": "https://aekraft.gumroad.com/l/zjwpx",
+      "published": false,
+      "price_usd": 29.0,
+      "tags": [
+        "consulting",
+        "freelancer",
+        "contracts",
+        "scope"
+      ],
+      "description_chars": 1054,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "8gFbi-vE0ceqFacn3i3eMA==",
+      "name": "Gulf Job-Landing ATS CV System",
+      "url": "https://aekraft.gumroad.com/l/fccqk",
+      "published": false,
+      "price_usd": 29.0,
+      "tags": [
+        "cv",
+        "job search",
+        "ats",
+        "gulf jobs"
+      ],
+      "description_chars": 581,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "3B99PVyD77qKqh0cAPcsDA==",
+      "name": "Handbook Acknowledgment Tracker",
+      "url": "https://aekraft.gumroad.com/l/fydjid",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "handbook",
+        "hr",
+        "compliance"
+      ],
+      "description_chars": 1834,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "S0eTeiZhhVFonDvm2mFb_g==",
+      "name": "Home Renovation Budget & Contractor Quote Comparison",
+      "url": "https://aekraft.gumroad.com/l/ghszog",
+      "published": true,
+      "price_usd": 14.0,
+      "tags": [
+        "budget planner",
+        "renovation",
+        "home improvement",
+        "contractor"
+      ],
+      "description_chars": 1475,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "N9TrQZXO5NMMk8otX5g7Zg==",
+      "name": "Home-Service Quoting & Deposit Protection System",
+      "url": "https://aekraft.gumroad.com/l/behmhy",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "protection",
+        "deposit",
+        "quoting",
+        "home-service"
+      ],
+      "description_chars": 2874,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "uUo9QfyfAyqf8-nZb9G7Og==",
+      "name": "Homebuyer Inspection Action Kit",
+      "url": "https://aekraft.gumroad.com/l/volqjv",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "real estate",
+        "inspection",
+        "homebuyer"
+      ],
+      "description_chars": 2015,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "fJ-hUH0SGHvrCtR_H5XLAA==",
+      "name": "Inventory Reorder Point & Stock Tracker",
+      "url": "https://aekraft.gumroad.com/l/jydqg",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "ecommerce",
+        "inventory",
+        "stock tracker",
+        "reorder point"
+      ],
+      "description_chars": 1514,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "Mk8k3QvpcL5Hf6ll_8CcAg==",
+      "name": "Landlord Move-In Inspection Pack",
+      "url": "https://aekraft.gumroad.com/l/gzbdaz",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "landlord",
+        "inspection",
+        "move-in"
+      ],
+      "description_chars": 1497,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "mx6XSGrElB5b-NLSHfEryg==",
+      "name": "Mechanics Lien Filing Kit for Contractors",
+      "url": "https://aekraft.gumroad.com/l/jibnyt",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "mechanics",
+        "contractors",
+        "lien",
+        "filing"
+      ],
+      "description_chars": 1113,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "_H7FbvlTPITBmT0V6lyPeg==",
+      "name": "Mindfulness Journal for Stress Relief",
+      "url": "https://aekraft.gumroad.com/l/jvuelq",
+      "published": true,
+      "price_usd": 7.0,
+      "tags": [
+        "mindfulness",
+        "stress relief",
+        "journal",
+        "journaling"
+      ],
+      "description_chars": 1540,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "F0aW62vvcQcU8CzRDhiFIQ==",
+      "name": "PCI SAQ Readiness Kit for Small Merchants",
+      "url": "https://aekraft.gumroad.com/l/qezxe",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "small business",
+        "compliance",
+        "pci"
+      ],
+      "description_chars": 1922,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "yc_cbXmlKOtJfNndSsezYA==",
+      "name": "Price Increase Impact Calculator",
+      "url": "https://aekraft.gumroad.com/l/sfcpyb",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "small business",
+        "pricing",
+        "revenue",
+        "price increase"
+      ],
+      "description_chars": 1429,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "2NIVAf0Nu4SE2DgAL9buYw==",
+      "name": "Real Estate Transaction Deadline Kit",
+      "url": "https://aekraft.gumroad.com/l/vwlmeo",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "real estate",
+        "transaction",
+        "deadlines"
+      ],
+      "description_chars": 2875,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "2ghb4qzdl5JhAKGeXF0akg==",
+      "name": "Refinance Break-Even & Loan Comparison Calculator",
+      "url": "https://aekraft.gumroad.com/l/ckwqjc",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "break even",
+        "mortgage",
+        "refinance",
+        "loan comparison"
+      ],
+      "description_chars": 1602,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "JyKW6Ok1C3Ha1fjAjc8G9w==",
+      "name": "Rental Property Deal Analyzer",
+      "url": "https://aekraft.gumroad.com/l/mfpqin",
+      "published": true,
+      "price_usd": 24.0,
+      "tags": [
+        "real estate",
+        "investment",
+        "cash flow",
+        "rental property"
+      ],
+      "description_chars": 1560,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "M55I0tATHuFRNHia1tiiAg==",
+      "name": "Restaurant Food Cost Control Kit",
+      "url": "https://aekraft.gumroad.com/l/swkgd",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "restaurant",
+        "inventory",
+        "food cost"
+      ],
+      "description_chars": 2306,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "lac1TzWQPrNs1vdysJA0dA==",
+      "name": "SaaS Churn Email Pack",
+      "url": "https://aekraft.gumroad.com/l/roxdbe",
+      "published": false,
+      "price_usd": 39.0,
+      "tags": [
+        "email",
+        "saas",
+        "retention",
+        "churn"
+      ],
+      "description_chars": 1056,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "h9G-1Ec29FPRtsDc-k04XA==",
+      "name": "Sales Tax Nexus Tracker",
+      "url": "https://aekraft.gumroad.com/l/uucxer",
+      "published": true,
+      "price_usd": 79.0,
+      "tags": [
+        "sales tax",
+        "nexus",
+        "compliance"
+      ],
+      "description_chars": 1505,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "2HC2OvtsS7gdfVF1lQQSTQ==",
+      "name": "Salon Commission Pay Kit",
+      "url": "https://aekraft.gumroad.com/l/xwacbo",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "commission",
+        "payroll",
+        "salon"
+      ],
+      "description_chars": 1409,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "FbwR2Vq8XY2ZjbZ-JmQHrg==",
+      "name": "Section 8 Notice Validity System (England)",
+      "url": "https://aekraft.gumroad.com/l/nmasnb",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "section 8",
+        "housing association",
+        "notice validity",
+        "uk landlords"
+      ],
+      "description_chars": 541,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "0uieIt-Pn09q9Xz-Hp1DEQ==",
+      "name": "Security Deposit Demand Kit for Tenants",
+      "url": "https://aekraft.gumroad.com/l/yiqba",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "security",
+        "deposit",
+        "tenants",
+        "demand"
+      ],
+      "description_chars": 1121,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "_-vV2F76nlPPhIhCXeIyog==",
+      "name": "Self-Employed Quarterly Tax Set-Aside Planner (US, 2026)",
+      "url": "https://aekraft.gumroad.com/l/ydgbnh",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "self employed",
+        "tax planning",
+        "quarterly taxes",
+        "us taxes"
+      ],
+      "description_chars": 1674,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "Hb8TH-s7cxGstm4QEEgVQQ==",
+      "name": "Service Business Pricing & Break-Even Calculator",
+      "url": "https://aekraft.gumroad.com/l/czhxhu",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "pricing",
+        "break even",
+        "calculator",
+        "service business"
+      ],
+      "description_chars": 1535,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "D4JC45lly7EjsY-CO5FKyQ==",
+      "name": "Severance Agreement Review Checklist",
+      "url": "https://aekraft.gumroad.com/l/vunrqm",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "checklist",
+        "review",
+        "agreement",
+        "severance"
+      ],
+      "description_chars": 1102,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "Pe6E3FUlWedlcUMhec-2jg==",
+      "name": "Shift Schedule & Labor Cost Planner",
+      "url": "https://aekraft.gumroad.com/l/ucgjwf",
+      "published": true,
+      "price_usd": 14.0,
+      "tags": [
+        "restaurant",
+        "staffing",
+        "labor cost",
+        "shift schedule"
+      ],
+      "description_chars": 1433,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "UDcPST0OQGjcOK87hFo5kg==",
+      "name": "Sinking Funds & Emergency Fund Planner",
+      "url": "https://aekraft.gumroad.com/l/krrtdf",
+      "published": true,
+      "price_usd": 9.0,
+      "tags": [
+        "personal finance",
+        "budget planner",
+        "emergency fund",
+        "sinking funds"
+      ],
+      "description_chars": 1433,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "49bs32IwUFlq4jv-tIei1w==",
+      "name": "Startup Runway & Burn Planner",
+      "url": "https://aekraft.gumroad.com/l/mcwusn",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "startup",
+        "cash flow",
+        "runway",
+        "burn rate"
+      ],
+      "description_chars": 1586,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "F3Q5fUqOCxy3n7k6eVTWqw==",
+      "name": "Stripe Chargeback Defense Kit for Digital Sellers",
+      "url": "https://aekraft.gumroad.com/l/ceiwk",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "stripe",
+        "digital sellers",
+        "chargeback",
+        "representment"
+      ],
+      "description_chars": 557,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "2ZvRp79aLQiOBEVCYwnZMQ==",
+      "name": "Subscription Renewal Compliance Kit",
+      "url": "https://aekraft.gumroad.com/l/xouyjy",
+      "published": true,
+      "price_usd": 69.0,
+      "tags": [
+        "subscription",
+        "renewal",
+        "compliance"
+      ],
+      "description_chars": 1878,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 3 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "9Zq9SGkALI0tjd7A97Pc_A==",
+      "name": "The 5-Minute Context Reset Playbook",
+      "url": "https://aekraft.gumroad.com/l/vhofn",
+      "published": false,
+      "price_usd": 15.0,
+      "tags": [
+        "productivity",
+        "focus",
+        "remote work",
+        "context reset"
+      ],
+      "description_chars": 839,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "A1LlQxtJJkdWbhrWG8tyww==",
+      "name": "UK Deposit Recovery Action Pack",
+      "url": "https://aekraft.gumroad.com/l/edgiq",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "landlord",
+        "tenants",
+        "deposit protection",
+        "uk deposit"
+      ],
+      "description_chars": 568,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "gt5WvCt8cwo9khRvVDINBg==",
+      "name": "Wedding Budget & Vendor Payment Planner",
+      "url": "https://aekraft.gumroad.com/l/kidohv",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "budget",
+        "planner",
+        "wedding budget",
+        "vendor payments"
+      ],
+      "description_chars": 1539,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "P43t_52yRtWP4_s4D_Ed0g==",
+      "name": "Zero-Based Monthly Budget Planner",
+      "url": "https://aekraft.gumroad.com/l/uubnbi",
+      "published": true,
+      "price_usd": 9.0,
+      "tags": [
+        "monthly budget",
+        "personal finance",
+        "budget planner",
+        "zero based budget"
+      ],
+      "description_chars": 1374,
+      "has_cover": true,
+      "seo_score": 85,
+      "issues": [
+        "Only 4 tags (need 5+)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "ylqF8rzW698iKeOuKFWQkw==",
+      "name": "Amazon FBA Reconciliation Workbook",
+      "url": "https://aekraft.gumroad.com/l/wteork",
+      "published": false,
+      "price_usd": 0.0,
+      "tags": [
+        "amazon fba",
+        "ecommerce",
+        "reconciliation",
+        "reimbursement",
+        "fees"
+      ],
+      "description_chars": 423,
+      "has_cover": true,
+      "seo_score": 90,
+      "issues": [
+        "Description could be longer (<500 chars of text)",
+        "Free product - no revenue"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "AnZqjZBFNvMdpV0bto7jDw==",
+      "name": "EU AI Act Transparency & AI Literacy Quickstart Checklist",
+      "url": "https://aekraft.gumroad.com/l/tmhlb",
+      "published": false,
+      "price_usd": 9.0,
+      "tags": [
+        "checklist",
+        "quickstart",
+        "transparency",
+        "ai literacy",
+        "eu ai act"
+      ],
+      "description_chars": 340,
+      "has_cover": true,
+      "seo_score": 90,
+      "issues": [
+        "Description could be longer (<500 chars of text)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "jIkPBKpLVF7Hk7_DCgMxcA==",
+      "name": "Toy Safety File Starter (EN 71 Lens)",
+      "url": "https://aekraft.gumroad.com/l/vyitxf",
+      "published": false,
+      "price_usd": 29.0,
+      "tags": [
+        "safety",
+        "toys",
+        "children",
+        "eu compliance",
+        "en71"
+      ],
+      "description_chars": 289,
+      "has_cover": true,
+      "seo_score": 90,
+      "issues": [
+        "Description could be longer (<500 chars of text)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "mHmzqPL-dpRO1DeOKX2Usg==",
+      "name": "Agency Utilization & Capacity Planner (Billable Hours, Bench Cost, Hiring Trigger)",
+      "url": "https://aekraft.gumroad.com/l/atynt",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "agency",
+        "hiring",
+        "excel template",
+        "capacity planning",
+        "utilization",
+        "billable hours"
+      ],
+      "description_chars": 1744,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "k4fC9pxwdFbLDFVBNbHwWA==",
+      "name": "Brick-and-Mortar Store Opening Feasibility & Break-Even Model",
+      "url": "https://aekraft.gumroad.com/l/ogypx",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "retail",
+        "break even",
+        "excel template",
+        "startup costs",
+        "feasibility",
+        "store opening"
+      ],
+      "description_chars": 1840,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "5lnW5eWFdRK64-K-I8SNAw==",
+      "name": "Caregiver Command Kit: Emergency, Medication, and Appointment Organizer",
+      "url": "https://aekraft.gumroad.com/l/swscqu",
+      "published": true,
+      "price_usd": 16.99,
+      "tags": [
+        "medical binder",
+        "caregiver tracker",
+        "medication tracker",
+        "caregiver planner",
+        "emergency binder",
+        "family care",
+        "caregiver binder",
+        "aging parent",
+        "caregiver gift",
+        "elder care organizer"
+      ],
+      "description_chars": 4005,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "v3k2GBK351pOpEKfuJ_qSw==",
+      "name": "Digital Course Launch Break-Even Model (Pessimistic, Base, Optimistic)",
+      "url": "https://aekraft.gumroad.com/l/joytjk",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "break even",
+        "course launch",
+        "digital product",
+        "excel template",
+        "roas",
+        "launch plan"
+      ],
+      "description_chars": 1926,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
       "product_id": "pzTmMb4v8cih3nbWTj5TeA==",
       "name": "EU AI Act Compliance Toolkit — Practical Templates & Implementation Guide for SMEs",
       "url": "https://aekraft.gumroad.com/l/iaiyt",
-      "published": true,
-      "price_usd": 155.0,
+      "published": false,
+      "price_usd": 0.0,
       "tags": [
         "gdpr",
         "dpo",
@@ -1722,12 +1400,1604 @@
         "transparency rules",
         "ai act smes"
       ],
-      "description_chars": 4071,
+      "description_chars": 693,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)",
+        "Free product - no revenue"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "a73yg1D_lYvLTbLnNfqPMA==",
+      "name": "Equipment Lease vs Buy Model with MACRS Depreciation & Tax Shield (US)",
+      "url": "https://aekraft.gumroad.com/l/pgoxt",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "equipment",
+        "excel template",
+        "depreciation",
+        "lease vs buy",
+        "macrs",
+        "tax shield"
+      ],
+      "description_chars": 2142,
       "has_cover": true,
       "seo_score": 95,
       "issues": [
         "Title too long (>60 chars)"
       ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "LzOV85deBGdLgNZmvpvYGw==",
+      "name": "Etsy Suspension: Triage + Appeal Bundle (Both Steps, 25+ Pages)",
+      "url": "https://aekraft.gumroad.com/l/bfhpzl",
+      "published": true,
+      "price_usd": 79.0,
+      "tags": [
+        "ecommerce",
+        "etsy",
+        "small business",
+        "etsy seller",
+        "appeal letter",
+        "etsy policy",
+        "etsy appeal",
+        "etsy suspension",
+        "shop suspension",
+        "seller handbook"
+      ],
+      "description_chars": 3270,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "N7eHUPjcqOwN2O3UcL80cw==",
+      "name": "European Accessibility Act Penalty Exposure Checker (11 EU Countries)",
+      "url": "https://aekraft.gumroad.com/l/mmpoh",
+      "published": true,
+      "price_usd": 19.0,
+      "tags": [
+        "accessibility",
+        "excel template",
+        "risk assessment",
+        "compliance",
+        "eaa",
+        "eu law"
+      ],
+      "description_chars": 1758,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "lcQ9eEXpJLX09C_3n76ZBQ==",
+      "name": "Freelance Project Profitability & Effective Hourly Rate Tracker",
+      "url": "https://aekraft.gumroad.com/l/xiimbr",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "freelance",
+        "freelancer",
+        "profitability",
+        "excel template",
+        "project tracker",
+        "hourly rate"
+      ],
+      "description_chars": 1398,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "Hv3bUT3g3eIlpN3gaZs1DA==",
+      "name": "Restaurant Menu Engineering Worksheet (Stars, Plowhorses, Puzzles, Dogs)",
+      "url": "https://aekraft.gumroad.com/l/kftdyp",
+      "published": true,
+      "price_usd": 19.0,
+      "tags": [
+        "restaurant",
+        "excel template",
+        "food cost",
+        "menu pricing",
+        "menu engineering",
+        "cafe owner"
+      ],
+      "description_chars": 1467,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "C10Z6GX6T227HNi19EiF9A==",
+      "name": "Retirement Drawdown Stress Test: Sequence-of-Returns Scenarios",
+      "url": "https://aekraft.gumroad.com/l/rwrcw",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "retirement",
+        "excel template",
+        "stress test",
+        "drawdown",
+        "sequence risk",
+        "withdrawal rate"
+      ],
+      "description_chars": 2019,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "Gd1kA2f2SHxSJTMfoFTEMw==",
+      "name": "Roommate & Shared House Bill Splitter (Equal, Income or Room Size)",
+      "url": "https://aekraft.gumroad.com/l/zhgrkk",
+      "published": true,
+      "price_usd": 7.0,
+      "tags": [
+        "budget",
+        "roommate",
+        "excel template",
+        "bill splitter",
+        "shared expenses",
+        "house share"
+      ],
+      "description_chars": 1388,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "EY005HMHYVRKNTNobJE6nA==",
+      "name": "Small Business Valuation & Offer Price Model (SDE, DCF, Assets)",
+      "url": "https://aekraft.gumroad.com/l/duzghq",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "buy a business",
+        "excel template",
+        "dcf",
+        "business valuation",
+        "offer price",
+        "sde multiple"
+      ],
+      "description_chars": 1960,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "vQEIyRYO5PLkFV1RpzE6wA==",
+      "name": "Vendor Onboarding & 1099-Readiness Pack for US Small Business",
+      "url": "https://aekraft.gumroad.com/l/ykwdfc",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "vendor onboarding",
+        "1099 filing",
+        "w-9 collection",
+        "nec vs misc",
+        "information returns",
+        "iris e-file",
+        "1099 deadline",
+        "backup withholding",
+        "vendor master",
+        "cpa package"
+      ],
+      "description_chars": 1782,
+      "has_cover": true,
+      "seo_score": 95,
+      "issues": [
+        "Title too long (>60 chars)"
+      ],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "nLl2DJc7VcPu0aeD_CnHAA==",
+      "name": "ADA Demand-Letter Response & Triage Kit",
+      "url": "https://aekraft.gumroad.com/l/palmdr",
+      "published": false,
+      "price_usd": 69.0,
+      "tags": [
+        "ecommerce",
+        "small business",
+        "accessibility",
+        "compliance",
+        "ada"
+      ],
+      "description_chars": 1479,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "Ag3pKi2eN5fiGQDmJ-fLxA==",
+      "name": "AI Agent Blueprint for Small SaaS CloudOps Automation",
+      "url": "https://aekraft.gumroad.com/l/esnpki",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "automation",
+        "blueprint",
+        "agent",
+        "ai",
+        "saas",
+        "cloudops"
+      ],
+      "description_chars": 583,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "8uWrIqx8uhc8LMIkLEeKkA==",
+      "name": "B2B Late-Payment Collections Operating System",
+      "url": "https://aekraft.gumroad.com/l/wsbqr",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "accounts receivable",
+        "overdue invoices",
+        "b2b collections",
+        "ar aging tracker",
+        "dunning emails",
+        "promise to pay log",
+        "agency handoff",
+        "contingency fees"
+      ],
+      "description_chars": 1706,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "LInf08ypx6myskvOgd8ryQ==",
+      "name": "Battery & WEEE Mini-Guide for Sellers",
+      "url": "https://aekraft.gumroad.com/l/eiebdt",
+      "published": false,
+      "price_usd": 29.0,
+      "tags": [
+        "electronics",
+        "battery",
+        "eu compliance",
+        "epr",
+        "weee"
+      ],
+      "description_chars": 1045,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "7DcEs3WYHEZhgvZmSu82zg==",
+      "name": "Change Order Profit Recovery Ledger",
+      "url": "https://aekraft.gumroad.com/l/yvvxcg",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "construction",
+        "claims",
+        "change order",
+        "job costing",
+        "profit recovery"
+      ],
+      "description_chars": 1945,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "zKP9wypG47e2Ogmw23rm9w==",
+      "name": "Clinical Trial Site Budget & Sponsor Payment Model",
+      "url": "https://aekraft.gumroad.com/l/slvtcv",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "cash flow",
+        "clinical research",
+        "clinical trial",
+        "site budget",
+        "sponsor payments"
+      ],
+      "description_chars": 1974,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "iTLlmVaVTM5rbXDn7vPyjg==",
+      "name": "Commercial Lease CAM & Operating-Expense Audit Kit",
+      "url": "https://aekraft.gumroad.com/l/xmbxpz",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "audit",
+        "commercial",
+        "lease",
+        "cam",
+        "operating-expense"
+      ],
+      "description_chars": 3032,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "rGawgyq6wdy3gVyJtYIt0A==",
+      "name": "Contractor Job Costing & WIP Schedule (Over/Under Billing)",
+      "url": "https://aekraft.gumroad.com/l/ytaqjk",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "construction",
+        "excel template",
+        "contractor",
+        "job costing",
+        "wip schedule",
+        "over under billing"
+      ],
+      "description_chars": 1998,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "x5Cf-OfCwDvtC-nNlFe6BQ==",
+      "name": "Creator Brand-Deal Management System",
+      "url": "https://aekraft.gumroad.com/l/vzmswo",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "late payment",
+        "usage rights",
+        "brand deal contract",
+        "influencer rate card",
+        "creator sponsorship",
+        "ftc disclosure",
+        "exclusivity clause",
+        "revision cap",
+        "ai likeness clause",
+        "sponsorship pipeline"
+      ],
+      "description_chars": 2555,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "aKjKXfAzaxFMnE8EVKUfKA==",
+      "name": "Customs Duty Drawback & Landed Cost Recovery Model",
+      "url": "https://aekraft.gumroad.com/l/prfbht",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "customs",
+        "import",
+        "trade compliance",
+        "landed cost",
+        "duty drawback"
+      ],
+      "description_chars": 1948,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "oI-S-kDLSPmQJOr7Gj52Mw==",
+      "name": "DCAA Indirect Rate & Government Contract Billing Model",
+      "url": "https://aekraft.gumroad.com/l/ukznrw",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "billing",
+        "govcon",
+        "dcaa",
+        "indirect rates",
+        "cost plus"
+      ],
+      "description_chars": 1917,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "C02gYMrfCm5Kr-MeH3M7jA==",
+      "name": "Data Center Colocation TCO & Power Contract Model",
+      "url": "https://aekraft.gumroad.com/l/yzyni",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "colocation",
+        "data center",
+        "pue",
+        "infrastructure tco",
+        "power contract"
+      ],
+      "description_chars": 1936,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "LTAoeKRjTrPLk-q3Fa7nQA==",
+      "name": "ESOP Repurchase Obligation & Liquidity Model",
+      "url": "https://aekraft.gumroad.com/l/bnpkuw",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "esop",
+        "valuation",
+        "liquidity",
+        "employee ownership",
+        "esop liquidity"
+      ],
+      "description_chars": 1977,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "WP6Vb-qltKfYXQ1KAb0Tog==",
+      "name": "EU AI Act Audit Logging Kit",
+      "url": "https://aekraft.gumroad.com/l/fwxmms",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "audit",
+        "ai",
+        "eu",
+        "logging",
+        "act"
+      ],
+      "description_chars": 1094,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "tGGL1mqB2bp7uZ6k2THgwA==",
+      "name": "EU AI Act Compliance Quickstart Checklist",
+      "url": "https://aekraft.gumroad.com/l/engiwk",
+      "published": false,
+      "price_usd": 19.0,
+      "tags": [
+        "checklist",
+        "quickstart",
+        "sme",
+        "eu ai act",
+        "ai compliance"
+      ],
+      "description_chars": 549,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "8Vlc3zY6AkxU4DCe7IRVDA==",
+      "name": "EU Late Payment Recovery Kit",
+      "url": "https://aekraft.gumroad.com/l/ciowwm",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "freelancer",
+        "invoicing",
+        "eu",
+        "cashflow",
+        "late payment"
+      ],
+      "description_chars": 942,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "8JM3qFgUuQznesYdiQFNXw==",
+      "name": "EU Packaging EPR Action Kit",
+      "url": "https://aekraft.gumroad.com/l/gfsvu",
+      "published": true,
+      "price_usd": 69.0,
+      "tags": [
+        "amazon fba",
+        "packaging",
+        "lucid",
+        "eu compliance",
+        "epr"
+      ],
+      "description_chars": 1379,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "nwqwR1RJ8rJlZqZE-vj4pw==",
+      "name": "Employee Offboarding & Access-Revocation System",
+      "url": "https://aekraft.gumroad.com/l/tjbly",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "employee offboarding",
+        "access revocation",
+        "asset recovery",
+        "access audit",
+        "it offboarding",
+        "saas license reclaim",
+        "exit process",
+        "hr offboarding"
+      ],
+      "description_chars": 2675,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "_8SDjm7RsdYva36DXyibpw==",
+      "name": "Equipment Rent vs Buy & Residual Value Model",
+      "url": "https://aekraft.gumroad.com/l/ynwlgf",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "cash flow",
+        "capex",
+        "residual value",
+        "lease vs buy",
+        "equipment finance"
+      ],
+      "description_chars": 1883,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "ZFXJttaaGoJvEE10JOXbWg==",
+      "name": "Etsy Ads ROI Playbook + Calculator",
+      "url": "https://aekraft.gumroad.com/l/hasjmp",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "marketing",
+        "ecommerce",
+        "etsy",
+        "ads",
+        "roi"
+      ],
+      "description_chars": 931,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "P5k2ptcnUohhKUir5Aq5hg==",
+      "name": "Etsy Policy Triage: Find Your Exact Violation in 15 Minutes",
+      "url": "https://aekraft.gumroad.com/l/sjrjxq",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "ecommerce",
+        "etsy",
+        "small business",
+        "etsy seller",
+        "etsy policy",
+        "etsy suspension",
+        "shop suspension",
+        "seller handbook"
+      ],
+      "description_chars": 1300,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "mvuoJTNLfsWsm0NF-CrZHw==",
+      "name": "Etsy Suspension Appeal Kit",
+      "url": "https://aekraft.gumroad.com/l/fgruzn",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "ecommerce",
+        "etsy",
+        "small business",
+        "etsy seller",
+        "appeal letter",
+        "etsy appeal",
+        "etsy suspension",
+        "shop suspension",
+        "seller handbook"
+      ],
+      "description_chars": 1703,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "cLKKwcQ6QCCKWcdYXBA65Q==",
+      "name": "Event Budget & Ticket Break-Even Planner",
+      "url": "https://aekraft.gumroad.com/l/jorsyy",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "event planning",
+        "break even",
+        "excel template",
+        "event planner",
+        "event budget",
+        "ticket pricing"
+      ],
+      "description_chars": 1595,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "OiBdFFTaLaZdDX52HxwezQ==",
+      "name": "FTC Consumer Review Rule Compliance Kit",
+      "url": "https://aekraft.gumroad.com/l/ekhza",
+      "published": true,
+      "price_usd": 69.0,
+      "tags": [
+        "ecommerce",
+        "small business",
+        "reviews",
+        "compliance",
+        "ftc"
+      ],
+      "description_chars": 1250,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "TFeaaWXO3zySimrs2Jbjbw==",
+      "name": "Founder Access Continuity Organizer",
+      "url": "https://aekraft.gumroad.com/l/svlky",
+      "published": true,
+      "price_usd": 8.0,
+      "tags": [
+        "template",
+        "checklist",
+        "emergency",
+        "access",
+        "business continuity",
+        "spreadsheet",
+        "succession",
+        "solo founder"
+      ],
+      "description_chars": 2136,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "sKlMUhBQMh85z904QLn9sQ==",
+      "name": "Franchise Unit Economics & Break-Even Model",
+      "url": "https://aekraft.gumroad.com/l/dkkkcq",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "franchise",
+        "royalty",
+        "break-even",
+        "unit economics",
+        "franchise fee"
+      ],
+      "description_chars": 1954,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "YW18CUcSrghFoNioG8hFGA==",
+      "name": "Freelancer Payment Protection & Scope-Control Toolkit",
+      "url": "https://aekraft.gumroad.com/l/fwrjot",
+      "published": false,
+      "price_usd": 49.0,
+      "tags": [
+        "freelance",
+        "freelancer",
+        "solo",
+        "templates",
+        "invoice",
+        "contract template",
+        "client",
+        "change order",
+        "scope creep",
+        "late fee"
+      ],
+      "description_chars": 579,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "W9FpZXpQB-fNiVCteT6Cow==",
+      "name": "Freelancer Rate & Raise Calculator",
+      "url": "https://aekraft.gumroad.com/l/blayvb",
+      "published": true,
+      "price_usd": 14.99,
+      "tags": [
+        "consultant",
+        "freelancing",
+        "pricing",
+        "raise",
+        "excel template",
+        "spreadsheet",
+        "rate calculator",
+        "solo consultant"
+      ],
+      "description_chars": 1843,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "8AjbOQR3MXGFuc506PpRRQ==",
+      "name": "Freight Broker Margin & Detention Recovery Tracker",
+      "url": "https://aekraft.gumroad.com/l/dmgddj",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "logistics",
+        "margin",
+        "freight broker",
+        "detention",
+        "accessorial"
+      ],
+      "description_chars": 1869,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "_wJUrEKIuR0Y6cOj9Zqyqg==",
+      "name": "GCC Contractor Payment Command System",
+      "url": "https://aekraft.gumroad.com/l/uwyfje",
+      "published": false,
+      "price_usd": 49.0,
+      "tags": [
+        "construction",
+        "payment",
+        "payroll",
+        "contractor",
+        "gcc"
+      ],
+      "description_chars": 726,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "yrSExa-YQe4fjWuIKV4vmQ==",
+      "name": "GCC Contractor Payment Command System (V2 Bundle)",
+      "url": "https://aekraft.gumroad.com/l/jlxmez",
+      "published": true,
+      "price_usd": 399.0,
+      "tags": [
+        "construction",
+        "payment",
+        "payroll",
+        "contractor",
+        "gcc"
+      ],
+      "description_chars": 1056,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "VPYaNkAdv7Yocko-lIJsZQ==",
+      "name": "GPSR EU Seller Action Kit",
+      "url": "https://aekraft.gumroad.com/l/fetmu",
+      "published": true,
+      "price_usd": 79.0,
+      "tags": [
+        "amazon fba",
+        "product safety",
+        "etsy seller",
+        "gpsr",
+        "eu compliance"
+      ],
+      "description_chars": 1714,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "HnQnD3q-tg3Otr-qOhGm3A==",
+      "name": "Grant Endgame: No-Cost Extension & Unspent Funds Kit",
+      "url": "https://aekraft.gumroad.com/l/plvoxx",
+      "published": true,
+      "price_usd": 19.0,
+      "tags": [
+        "excel template",
+        "nonprofit finance",
+        "grant tracker",
+        "grant management",
+        "grant budget",
+        "grant closeout",
+        "no cost extension",
+        "unspent funds"
+      ],
+      "description_chars": 3071,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "qyTL4nKaEGnYqSHugD2DjA==",
+      "name": "IOLTA Three-Way Trust Reconciliation & Bar Audit Model",
+      "url": "https://aekraft.gumroad.com/l/gelpvf",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "law firm",
+        "iolta",
+        "trust accounting",
+        "trust reconciliation",
+        "bar audit"
+      ],
+      "description_chars": 2009,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "y4nX4cwydsCtWdxBA6uXJw==",
+      "name": "Legal Case Research Automation for Solo Attorneys",
+      "url": "https://aekraft.gumroad.com/l/uldlwa",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "automation",
+        "solo",
+        "legal",
+        "case",
+        "research",
+        "attorneys",
+        "ai for lawyers"
+      ],
+      "description_chars": 1147,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "s1BXTxDoqDgDLVBLd4YBdA==",
+      "name": "Loan Covenant Headroom Dashboard (12 Months)",
+      "url": "https://aekraft.gumroad.com/l/ygpjjr",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "covenant",
+        "leverage",
+        "dscr",
+        "loan compliance",
+        "bank reporting"
+      ],
+      "description_chars": 1940,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "aJhbuzYYgDTcyFrDrFuXZA==",
+      "name": "Medical Practice Payer Mix & Denial Leakage Model",
+      "url": "https://aekraft.gumroad.com/l/jifzsa",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "medical practice",
+        "revenue cycle",
+        "denial management",
+        "healthcare finance",
+        "payer mix"
+      ],
+      "description_chars": 1892,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "-cbRBfZyJMTKpl-Xk8Oz3Q==",
+      "name": "Meeting Cost & ROI Calculator",
+      "url": "https://aekraft.gumroad.com/l/ieashv",
+      "published": true,
+      "price_usd": 11.99,
+      "tags": [
+        "productivity",
+        "management",
+        "meetings",
+        "calculator",
+        "cost",
+        "spreadsheet",
+        "team",
+        "roi"
+      ],
+      "description_chars": 1466,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "54huoJb9O_0cNw082vIZpg==",
+      "name": "Membership & Subscription MRR and Churn Forecaster",
+      "url": "https://aekraft.gumroad.com/l/qhmtd",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "membership",
+        "subscription",
+        "mrr",
+        "saas metrics",
+        "churn",
+        "revenue forecast"
+      ],
+      "description_chars": 1491,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "8C8CRX-cKATJm4gijmgyAQ==",
+      "name": "Multi-State Payroll Tax Registration Readiness Pack",
+      "url": "https://aekraft.gumroad.com/l/arquvu",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "registration",
+        "compliance",
+        "payroll tax",
+        "remote employees",
+        "multi-state"
+      ],
+      "description_chars": 1986,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "KzZbStETfJeJsc-O3cQjsA==",
+      "name": "Newsletter Deliverability & Inbox Placement System",
+      "url": "https://aekraft.gumroad.com/l/iwbcmi",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "email authentication",
+        "spf dkim dmarc",
+        "inbox placement",
+        "spam folder fix",
+        "list hygiene",
+        "re-engagement emails",
+        "email sunset flow",
+        "email warming",
+        "sender reputation"
+      ],
+      "description_chars": 3126,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "SB6uFVyyMlDxQ48J0VjElQ==",
+      "name": "Owner-Operator Cost per Mile & Load Profitability Model",
+      "url": "https://aekraft.gumroad.com/l/ryzoro",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "trucking",
+        "freight",
+        "excel template",
+        "owner operator",
+        "cost per mile",
+        "load profit"
+      ],
+      "description_chars": 1692,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "8XdiDpEEqLAH9Ga2tySC7g==",
+      "name": "PTO Accrual & Leave Balance Tracker for Small Teams",
+      "url": "https://aekraft.gumroad.com/l/dhtppr",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "excel template",
+        "leave tracker",
+        "pto tracker",
+        "employee leave",
+        "small business hr",
+        "pto accrual"
+      ],
+      "description_chars": 1574,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "AIuMFM9fnhXTnJM01f7GvA==",
+      "name": "Part 135 Charter Trip Profitability & Reserve Model",
+      "url": "https://aekraft.gumroad.com/l/ejnlji",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "aviation",
+        "maintenance reserve",
+        "trip margin",
+        "air charter",
+        "part 135"
+      ],
+      "description_chars": 1962,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "TDXO30WB4fb5loZ9eQGpQA==",
+      "name": "Pharmacy PBM DIR Fee & Contract Margin Model",
+      "url": "https://aekraft.gumroad.com/l/erjbxm",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "reimbursement",
+        "pharmacy",
+        "pbm",
+        "pharmacy margin",
+        "dir fee"
+      ],
+      "description_chars": 1904,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "d4-ZPdogzjlDXaNF-0vQTg==",
+      "name": "R&D Tax Credit ASC & Payroll Offset Model",
+      "url": "https://aekraft.gumroad.com/l/fdfhow",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "startup",
+        "payroll offset",
+        "qre",
+        "r&d tax credit",
+        "section 41"
+      ],
+      "description_chars": 2002,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "caoIucb1iZO4tTSFrTv0gA==",
+      "name": "Renovation Allowance & Change-Order Control",
+      "url": "https://aekraft.gumroad.com/l/wsfwvz",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "excel template",
+        "home renovation",
+        "contractor",
+        "construction budget",
+        "allowance tracker",
+        "change order",
+        "renovation budget",
+        "budget vs actual"
+      ],
+      "description_chars": 2503,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "eJhjR5fM5Br17ppT_fYw5Q==",
+      "name": "Rent vs Buy Home Calculator: Net Worth Year by Year",
+      "url": "https://aekraft.gumroad.com/l/gwwpri",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "home buying",
+        "personal finance",
+        "excel template",
+        "mortgage calculator",
+        "rent vs buy",
+        "first time buyer"
+      ],
+      "description_chars": 1680,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "T41QMtEfZcuDKa7tGtnvgw==",
+      "name": "Restaurant Health Inspection Readiness Kit",
+      "url": "https://aekraft.gumroad.com/l/dvfvm",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "small business",
+        "checklist",
+        "food safety",
+        "restaurant",
+        "health inspection"
+      ],
+      "description_chars": 1179,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "WwJC9C0KS5l9cNWNqobu1A==",
+      "name": "Restaurant Prime Cost & Menu Profit Audit",
+      "url": "https://aekraft.gumroad.com/l/vcwgnv",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "restaurant",
+        "food cost",
+        "menu engineering",
+        "contribution margin",
+        "prime cost"
+      ],
+      "description_chars": 1937,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "38WirAIvIlaJbaiYsQ9FAA==",
+      "name": "SAFE Conversion & Dilution Calculator (Post-Money SAFEs)",
+      "url": "https://aekraft.gumroad.com/l/ffsehk",
+      "published": true,
+      "price_usd": 19.0,
+      "tags": [
+        "fundraising",
+        "excel template",
+        "cap table",
+        "seed round",
+        "founder equity",
+        "safe calculator",
+        "startup dilution"
+      ],
+      "description_chars": 1596,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "M5AZWbcXPFKzvgnzcrDqCg==",
+      "name": "SOC 2 Compliance Automation Guide for Startups",
+      "url": "https://aekraft.gumroad.com/l/sjmbrp",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "guide",
+        "automation",
+        "startups",
+        "compliance",
+        "soc"
+      ],
+      "description_chars": 615,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "iPqoAaWMnZCWf8AvYusjxw==",
+      "name": "STR Direct Booking Revenue Kit",
+      "url": "https://aekraft.gumroad.com/l/ppsluq",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "real estate",
+        "airbnb",
+        "hospitality",
+        "short term rental",
+        "direct booking"
+      ],
+      "description_chars": 1285,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "NTJ6ikCi-Kt8uxo_LPm8NA==",
+      "name": "SaaS Renewal Risk & NRR Model",
+      "url": "https://aekraft.gumroad.com/l/trhrw",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "saas",
+        "renewal",
+        "churn",
+        "revenue retention",
+        "nrr"
+      ],
+      "description_chars": 1830,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "sjnnlSPbFj44VCYoJpXxPw==",
+      "name": "SaaS Spend & Renewal Audit System for Small Teams",
+      "url": "https://aekraft.gumroad.com/l/pahxdv",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "cost control",
+        "recurring spend",
+        "renewal calendar",
+        "saas spend audit",
+        "shadow it",
+        "seat utilization",
+        "software waste score",
+        "renegotiation brief",
+        "cancellation email",
+        "app approval process"
+      ],
+      "description_chars": 1622,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "nxKM_hSRaUdPjf2cYmicqw==",
+      "name": "Ship Voyage Charter TCE & Breakeven Model",
+      "url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
+      "published": true,
+      "price_usd": 99.0,
+      "tags": [
+        "maritime",
+        "shipping",
+        "freight",
+        "breakeven",
+        "tce",
+        "voyage charter",
+        "ship charter",
+        "voyage calculator"
+      ],
+      "description_chars": 1918,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "iL2bwAwHI8OAmxKsFeZnQw==",
+      "name": "Short-Term Rental Damage Claim Evidence Kit (Airbnb & VRBO)",
+      "url": "https://aekraft.gumroad.com/l/xwbbb",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "airbnb",
+        "damage",
+        "evidence",
+        "rental",
+        "claim",
+        "short-term"
+      ],
+      "description_chars": 3042,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "VTSGPxu8ih-e8XYrPyl97Q==",
+      "name": "Small Farm Crop Enterprise Budget & Break-Even Planner",
+      "url": "https://aekraft.gumroad.com/l/zzudjn",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "break even",
+        "agriculture",
+        "excel template",
+        "farm budget",
+        "market garden",
+        "crop budget"
+      ],
+      "description_chars": 1938,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "sRyzz1NDSQMGNuszNIsDsw==",
+      "name": "Solar Panel Payback & 25-Year Savings Calculator",
+      "url": "https://aekraft.gumroad.com/l/zbvxmr",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "excel template",
+        "homeowner tools",
+        "solar calculator",
+        "home energy",
+        "solar payback",
+        "solar roi"
+      ],
+      "description_chars": 1532,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "mFGnPpMAblLNJFPsICBfxA==",
+      "name": "Surety Bonding Capacity & Submission Pack",
+      "url": "https://aekraft.gumroad.com/l/gunwie",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "contractor",
+        "working capital",
+        "underwriting",
+        "surety bond",
+        "bonding capacity"
+      ],
+      "description_chars": 1990,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "66fo53TSmA6Lu5cycxuHxQ==",
+      "name": "Suspended Seller First-Appeal POA System",
+      "url": "https://aekraft.gumroad.com/l/zfnagp",
+      "published": false,
+      "price_usd": 39.0,
+      "tags": [
+        "ecommerce",
+        "appeal letter",
+        "amazon suspension",
+        "seller suspension",
+        "account appeal",
+        "reinstatement",
+        "etsy suspension",
+        "first appeal",
+        "platform appeal",
+        "suspended account",
+        "seller poa",
+        "seller appeal"
+      ],
+      "description_chars": 596,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "q63gLiL5xvdOAPIbNhxIcw==",
+      "name": "Tech Job Offer Evaluation & Negotiation System",
+      "url": "https://aekraft.gumroad.com/l/qpuagh",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "tech",
+        "job",
+        "evaluation",
+        "negotiation",
+        "offer"
+      ],
+      "description_chars": 3090,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "rMOopS7Q7LHxwaPTY462uw==",
+      "name": "The 5-Minute Context Reset Playbook",
+      "url": "https://aekraft.gumroad.com/l/akxaae",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "productivity",
+        "freelancer",
+        "focus",
+        "developer",
+        "remote work"
+      ],
+      "description_chars": 854,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "a_83LYQwi12HMW7O8uiisg==",
+      "name": "Tiered Sales Commission Calculator for Small Sales Teams",
+      "url": "https://aekraft.gumroad.com/l/khqbui",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "payroll",
+        "excel template",
+        "sales team",
+        "quota",
+        "commission plan",
+        "sales commission"
+      ],
+      "description_chars": 1558,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "KMNGNgO5gS85H_JppnygIg==",
+      "name": "Trademark DIY Filing Action Kit",
+      "url": "https://aekraft.gumroad.com/l/vkqogv",
+      "published": true,
+      "price_usd": 69.0,
+      "tags": [
+        "startup",
+        "trademark",
+        "branding",
+        "legal templates",
+        "uspto"
+      ],
+      "description_chars": 1407,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "srd6CIjZc381be9FhiyHeA==",
+      "name": "Turo Guest Dispute Toolkit",
+      "url": "https://aekraft.gumroad.com/l/adyvd",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "travel",
+        "dispute",
+        "turo",
+        "car rental",
+        "damage claim"
+      ],
+      "description_chars": 1006,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "kSjV_XOWrQ5Sybl1NQEf7A==",
+      "name": "US Trademark Ten-Year Cost Calculator (USPTO Fees per Class)",
+      "url": "https://aekraft.gumroad.com/l/hpnrjs",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "trademark",
+        "excel template",
+        "brand protection",
+        "cost calculator",
+        "uspto",
+        "trademark fees"
+      ],
+      "description_chars": 1793,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "J6ir7vCGTHsS-J4E_a_Lqg==",
+      "name": "Vendor Questionnaire Response Kit",
+      "url": "https://aekraft.gumroad.com/l/pyzqa",
+      "published": true,
+      "price_usd": 89.0,
+      "tags": [
+        "b2b",
+        "cybersecurity",
+        "procurement",
+        "compliance",
+        "vendor risk"
+      ],
+      "description_chars": 1370,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "DzFb6-McvT_0vyUgwApD8A==",
+      "name": "Wholesale Price Waterfall & Channel Margin Stack Calculator",
+      "url": "https://aekraft.gumroad.com/l/yzmmz",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "excel template",
+        "distributor",
+        "wholesale pricing",
+        "retail pricing",
+        "margin stack",
+        "msrp"
+      ],
+      "description_chars": 2011,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
       "priority": "LOW"
     }
   ]
