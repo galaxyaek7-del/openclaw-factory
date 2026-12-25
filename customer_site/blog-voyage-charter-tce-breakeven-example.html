@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyage Charter TCE and Breakeven Freight: A Worked Example | Galaxy Forge</title>
+<meta name="description" content="A worked voyage charter example: gross freight, voyage costs, broker commission, net voyage result, TCE per day and breakeven freight, with the formulas shown and assumptions to check.">
+<link rel="canonical" href="https://galaxyaek7-del.github.io/openclaw-factory/customer_site/blog-voyage-charter-tce-breakeven-example.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Galaxy Forge">
+<meta property="og:title" content="Voyage Charter TCE and Breakeven Freight: A Worked Example">
+<meta property="og:description" content="Gross freight, voyage costs, commission, net voyage result, TCE per day and breakeven freight, with the formulas shown.">
+<meta property="og:url" content="https://galaxyaek7-del.github.io/openclaw-factory/customer_site/blog-voyage-charter-tce-breakeven-example.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is TCE per day in a voyage charter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In this model, TCE per day is the net voyage result divided by the revenue-earning days of the round voyage (sea days plus port days). It converts a voyage result into a daily earnings figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is breakeven freight calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Breakeven freight is total voyage costs divided by cargo tons multiplied by one minus the commission rate. It ignores commission on zero freight and finds the freight rate at which the net voyage result is zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does bunker consumption need sea and port rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This example uses one bunker cost per day across all days. If sea and port consumption differ materially, split them in a copy of the model."
+      }
+    }
+  ]
+}</script>
+<script src="assets/gf-pageview.js" defer></script>
+</head>
+<body style="font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.65;color:#1f2937">
+<p><a href="tools.html">All spreadsheet tools</a> &middot; <a href="b20-006.html">Ship Voyage Charter TCE &amp; Breakeven Model</a> &middot; <a href="tce-calculator.html">Free calculator</a></p>
+<h1>Voyage Charter TCE and Breakeven Freight: A Worked Example</h1>
+<p>A voyage charter offer gives you a freight rate, a cargo quantity and a set of voyage costs. The two numbers that make offers comparable are the <strong>time-charter equivalent (TCE) per day</strong> and the <strong>breakeven freight rate</strong>. This is one worked example using illustrative inputs, with every step shown so the arithmetic can be checked.</p>
+<p>This is a calculation example, not chartering, freight, legal, tax or investment advice.</p>
+
+<h2>The method in four steps</h2>
+<ol>
+  <li><strong>Gross freight</strong> = freight rate per ton &times; cargo tons.</li>
+  <li><strong>Voyage costs</strong> = port costs and disbursements + (bunker cost per day &times; total days) + canal or transit dues. Total days = sea days + port days in this model.</li>
+  <li><strong>Broker commission</strong> = gross freight &times; commission percentage.</li>
+  <li><strong>Net voyage result</strong> = gross freight &minus; voyage costs &minus; broker commission. Then TCE per day = net voyage result &divide; total days, and breakeven freight = voyage costs &divide; [cargo tons &times; (1 &minus; commission percentage)].</li>
+</ol>
+
+<h2>Worked example (illustrative inputs)</h2>
+<ul>
+  <li>Freight rate: $38 per ton</li>
+  <li>Cargo: 55,000 tons</li>
+  <li>Port costs and disbursements: $165,000</li>
+  <li>Bunker cost: $18,500 per day, applied to all days</li>
+  <li>Sea days: 18; port days: 6</li>
+  <li>Canal or transit dues: $80,000</li>
+  <li>Broker commission: 2.5% of gross freight</li>
+</ul>
+<ol>
+  <li>Gross freight = $38 &times; 55,000 = <strong>$2,090,000</strong>.</li>
+  <li>Total days = 18 + 6 = <strong>24 days</strong>.</li>
+  <li>Voyage costs = $165,000 + ($18,500 &times; 24) + $80,000 = $165,000 + $444,000 + $80,000 = <strong>$689,000</strong>.</li>
+  <li>Broker commission = $2,090,000 &times; 2.5% = <strong>$52,250</strong>.</li>
+  <li>Net voyage result = $2,090,000 &minus; $689,000 &minus; $52,250 = <strong>$1,348,750</strong>.</li>
+  <li>TCE per day = $1,348,750 &divide; 24 = <strong>$56,197.92</strong>.</li>
+  <li>Breakeven freight = $689,000 &divide; [55,000 &times; (1 &minus; 0.025)] = $689,000 &divide; 53,625 = <strong>$12.85 per ton</strong>.</li>
+  <li>Net margin = $1,348,750 &divide; $2,090,000 = <strong>64.5%</strong>.</li>
+</ol>
+<p>At the default inputs the voyage clears its costs at about $12.85 per ton and produces a TCE of about $56,197.92 per day. The inputs are illustrative; substitute the actual offer and the actual vessel costs before relying on the result.</p>
+
+<h2>Assumptions to check before relying on the number</h2>
+<ul>
+  <li><strong>Owner's or charterer's account:</strong> confirm whether port costs, bunkers and canal dues are for the owner's or charterer's account. Do not count a cost twice or omit a cost the offer puts on you.</li>
+  <li><strong>Commission basis:</strong> check whether the commission is on gross freight and whether address commission or other deductions are additional.</li>
+  <li><strong>Positioning and ballast:</strong> the example divides by sea plus port days only. Add ballast days if the vessel is not already positioned at the load port.</li>
+  <li><strong>Bunker consumption:</strong> the example uses one cost per day for all days. If sea and port consumption differ materially, split them in a copy of the model.</li>
+  <li><strong>Currency and timing:</strong> use one currency and check whether costs are quoted at fixed amounts or depend on a port tariff or bunker price at a future date.</li>
+</ul>
+
+<h2>Try the arithmetic with your own inputs</h2>
+<p>The <a href="tce-calculator.html">free Voyage Charter TCE &amp; Breakeven Calculator</a> runs in this browser, sends nothing, and includes -15% and -30% downside buttons. It reproduces the example above at the default inputs.</p>
+<p>The <a href="b20-006.html">Ship Voyage Charter TCE &amp; Breakeven Model</a> is the Excel workbook and 5-page PDF guide version: 8 named inputs, 8 formula-shown outputs, a worked example, a downside table at -15% and -30% on every money input, a one-input-at-a-time sensitivity row and a pre-trust checklist. Price: $99 one-time. Launch code <strong>TCE50</strong> takes 50% off for the first 5 uses.</p>
+<p><a href="https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model/TCE50?utm_source=site_article&amp;utm_medium=cta&amp;utm_campaign=b20_006_article" style="display:inline-block;background:#1F3864;color:#fff;padding:.6rem 1.1rem;border-radius:6px;text-decoration:none">Buy on Gumroad with TCE50</a></p>
+<p><a href="https://telegra.ph/Voyage-Charter-TCE-and-Breakeven-Freight-A-Worked-Example-12-24">Same worked example on Telegraph</a>.</p>
+
+<p><small>Disclosure: this page contains a commercial link and I earn from sales. There are no sales or reviews recorded for this new product yet. Figures are illustrative and are not a benchmark. This is a calculation tool and practical guide, not chartering, freight, legal, tax or investment advice; confirm the treatment that applies to your business with your own chartering or finance adviser.</small></p>
+</body>
+</html>
