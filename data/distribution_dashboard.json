@@ -1,48 +1,43 @@
 {
- "generated_at": "2026-10-31T12:27:28+00:00",
+ "generated_at": "2026-12-29T07:44:30+00:00",
  "operational": {
   "offers": {
-   "total": 214,
+   "total": 274,
    "by_arm": {
-    "digital_products": 155,
+    "digital_products": 201,
     "affiliate": 19,
-    "education_content": 35,
-    "services": 3,
+    "education_content": 48,
+    "services": 4,
     "video": 2
    },
    "by_type": {
-    "digital_product": 116,
-    "content_asset": 76,
-    "service": 3,
+    "digital_product": 147,
+    "content_asset": 104,
+    "service": 4,
     "affiliate_offer": 17,
     "media_asset": 2
    },
    "by_eligibility": {
-    "ELIGIBLE": 176,
-    "NOT_ELIGIBLE": 33,
-    "NEEDS_REVIEW": 5
+    "ELIGIBLE": 223,
+    "NOT_ELIGIBLE": 47,
+    "NEEDS_REVIEW": 4
    },
    "eligible_by_arm": {
-    "digital_products": 139,
+    "digital_products": 173,
     "affiliate": 2,
-    "education_content": 35
+    "education_content": 48
    }
   },
   "offer_blockers": {
+   "listing state is UPLOAD_COMPLETED, not PUBLIC_LISTING_VERIFIED": 21,
    "program approval is NOT_APPLIED; no approved affiliate link": 17,
    "product page for a product that is not on sale (page says (proposed))": 5,
-   "page is not on origin/main, so it is not public": 4,
-   "listing state is UPLOAD_COMPLETED, not PUBLIC_LISTING_VERIFIED": 3,
-   "service: delivery capacity and terms need founder confirmation before promotion": 3,
-   "duplicate live title shared with ['GR-0fa92aeb1a', 'GR-ab323215ab']": 2,
-   "delivery audit (GUMROAD_DELIVERY_AUDIT_2026-10-31.json): PROMISES_SPREADSHEET_NOT_ATTACHED; repair before promoting": 2,
+   "service: delivery capacity and terms need founder confirmation before promotion": 4,
+   "delivery audit (GUMROAD_DELIVERY_AUDIT_2026-12-25.json): PROMISES_SPREADSHEET_NOT_ATTACHED; repair before promoting": 2,
    "rights UNRESOLVED": 2,
-   "listing state is READY_FOR_AUTHORIZATION, not PUBLIC_LISTING_VERIFIED": 1,
-   "no listing description available to draw facts from": 1,
    "on HOLD (hold_policy.py): internal quality audit recorded 11 critical content-accuracy findings, including Annex III categories that do not appear in the Act and an incorrect prohibition on high-risk GPAI models. Recorded as an internal finding, not a legal ruling.": 1,
-   "delivery audit (GUMROAD_DELIVERY_AUDIT_2026-10-31.json): PREVIEW_FILE_DELIVERED; repair before promoting": 1,
+   "delivery audit (GUMROAD_DELIVERY_AUDIT_2026-12-25.json): PREVIEW_FILE_DELIVERED; repair before promoting": 1,
    "on HOLD (hold_policy.py): listed as a workbook; the delivered file is a one-page, 331-word PDF with empty tables and outcome claims the content does not support.": 1,
-   "delivery audit (GUMROAD_DELIVERY_AUDIT_2026-10-31.json): PUBLISHED_WITHOUT_DELIVERABLE; repair before promoting": 1,
    "product page for a product that is not on sale (page says (approved, not yet listed))": 1,
    "product page for a product that is not on sale (page says (proposed, not yet listed))": 1
   },
@@ -64,7 +59,7 @@
     "account": "aekgalaxy8",
     "brand_id": 6965613,
     "publish_mode": "MANUAL_HANDOFF",
-    "why": "connected through Metricool; BLOCKED_NEEDS_BOARD: permission is now an ask rule (founder, 2026-10-23); two review-flow attempts on 2026-10-24 were rejected by validation before creating anything"
+    "why": "connected through Metricool; BLOCKED_TOKEN_401: Metricool REST token returned HTTP 401 on a read-only re-probe (2026-12-05); the board 'Small Business Finance Tools' (1106619008379856440) now exists; submission still needs a Metricool connector session (none in this environment). The 2026-10-23 board-missing reason is superseded."
    },
    "instagram": {
     "name": "Instagram",
@@ -83,7 +78,7 @@
     "account": "galaxyaek7",
     "brand_id": 6965613,
     "publish_mode": "MANUAL_HANDOFF",
-    "why": "connected through Metricool; BLOCKED_NEEDS_BOARD: permission is now an ask rule (founder, 2026-10-23); two review-flow attempts on 2026-10-24 were rejected by validation before creating anything"
+    "why": "connected through Metricool; BLOCKED_TOKEN_401: Metricool REST token returned HTTP 401 on a read-only re-probe (2026-12-05); the board 'Small Business Finance Tools' (1106619008379856440) now exists; submission still needs a Metricool connector session (none in this environment). The 2026-10-23 board-missing reason is superseded."
    },
    "x": {
     "name": "X",
@@ -95,23 +90,23 @@
   },
   "jobs_by_state": {
    "STALE": 2,
-   "QA_FAILED": 16,
-   "QA_PASSED": 22
+   "QA_FAILED": 18,
+   "QA_PASSED": 24
   },
   "jobs_by_platform": {
-   "linkedin": 12,
-   "x": 12,
-   "instagram": 8,
-   "tiktok": 8
+   "linkedin": 13,
+   "x": 13,
+   "instagram": 9,
+   "tiktok": 9
   },
   "jobs_by_arm": {
-   "digital_products": 32,
+   "digital_products": 36,
    "affiliate": 4,
    "education_content": 4
   },
   "qa_failure_reasons": {
-   "Instagram needs rendered JPEG images; only slide text exists": 8,
-   "TikTok needs a rendered video; none exists for this offer": 6,
+   "Instagram needs rendered JPEG images; only slide text exists": 9,
+   "TikTok needs a rendered video; none exists for this offer": 7,
    "video rights UNRESOLVED": 2
   },
   "awaiting_approval": [
@@ -136,7 +131,9 @@
    "SJ-cbc17e785c3c",
    "SJ-264fe2c31b5b",
    "SJ-ca3bdf9ca832",
-   "SJ-244f2ffa99b3"
+   "SJ-244f2ffa99b3",
+   "SJ-4d52dfef2670",
+   "SJ-806754f7e149"
   ],
   "stuck_or_retrying": [],
   "published_verified": [],
@@ -148,12 +145,12 @@
   "note": "Traffic to the public site is unmeasured (GitHub Pages has no beacon receiver). Gumroad sales carry their own referrer; no social-attributed sale exists."
  },
  "next_actions": [
-  "Founder: review 22 QA-passed drafts and approve the ones to post (manual hand-off).",
+  "Founder: review 24 QA-passed drafts and approve the ones to post (manual hand-off).",
   "LinkedIn: no app or credentials on this machine.",
-  "TikTok: connected through Metricool; BLOCKED_NEEDS_BOARD: permission is now an ask rule (founder, 2026-10-23); two review-flow attempts on 2026-10-24 were rejected by validation before creating anything.",
+  "TikTok: connected through Metricool; BLOCKED_TOKEN_401: Metricool REST token returned HTTP 401 on a read-only re-probe (2026-12-05); the board 'Small Business Finance Tools' (1106619008379856440) now exists; submission still needs a Metricool connector session (none in this environment). The 2026-10-23 board-missing reason is superseded..",
   "Instagram: no app or credentials on this machine.",
-  "Pinterest: connected through Metricool; BLOCKED_NEEDS_BOARD: permission is now an ask rule (founder, 2026-10-23); two review-flow attempts on 2026-10-24 were rejected by validation before creating anything.",
+  "Pinterest: connected through Metricool; BLOCKED_TOKEN_401: Metricool REST token returned HTTP 401 on a read-only re-probe (2026-12-05); the board 'Small Business Finance Tools' (1106619008379856440) now exists; submission still needs a Metricool connector session (none in this environment). The 2026-10-23 board-missing reason is superseded..",
   "X: posting needs paid API credits; TOTAL_NEW_SPEND=$0.",
-  "Largest offer blocker (17): program approval is NOT_APPLIED; no approved affiliate link."
+  "Largest offer blocker (21): listing state is UPLOAD_COMPLETED, not PUBLIC_LISTING_VERIFIED."
  ]
 }
