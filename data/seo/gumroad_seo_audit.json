@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:13:31+00:00",
+  "generated_at": "2026-12-29T08:20:01+00:00",
   "source": "Gumroad API list_products (read-only GET)",
   "products": 147,
   "published": 126,
@@ -8,9 +8,9 @@
     "MEDIUM": 1,
     "LOW": 125
   },
-  "average_score_published": 93.4,
+  "average_score_published": 94.6,
   "issue_counts_published": {
-    "Only N tags (need N+)": 50,
+    "Only N tags (need N+)": 40,
     "Title too long (>N chars)": 15,
     "Description could be longer (<N chars of text)": 1
   },
@@ -176,46 +176,6 @@
       "priority": "LOW"
     },
     {
-      "product_id": "-3jJcVkCfNPUKv8h7uQyDg==",
-      "name": "Business Mileage Log & Deduction Tracker (US)",
-      "url": "https://aekraft.gumroad.com/l/rlgdc",
-      "published": true,
-      "price_usd": 9.0,
-      "tags": [
-        "small business",
-        "self employed",
-        "mileage log",
-        "tax deduction"
-      ],
-      "description_chars": 1671,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "CL0s234DG4r2udkxHr7kLA==",
-      "name": "Car Buy vs Lease Calculator: Total Cost Over the Same Period",
-      "url": "https://aekraft.gumroad.com/l/bqnvfq",
-      "published": true,
-      "price_usd": 12.0,
-      "tags": [
-        "calculator",
-        "car buying",
-        "car loan",
-        "auto lease"
-      ],
-      "description_chars": 1549,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
       "product_id": "dvU4mMSDmnRL7TmKL_Sedg==",
       "name": "Client Pipeline & Proposal Tracker",
       "url": "https://aekraft.gumroad.com/l/qevzns",
@@ -270,26 +230,6 @@
       "seo_score": 85,
       "issues": [
         "Only 3 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "GHzrD5U78JUlmKFXMeQmfg==",
-      "name": "Customer Lifetime Value & CAC Payback Calculator",
-      "url": "https://aekraft.gumroad.com/l/xmbbls",
-      "published": true,
-      "price_usd": 15.0,
-      "tags": [
-        "saas metrics",
-        "cac",
-        "ltv",
-        "marketing roi"
-      ],
-      "description_chars": 1375,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
       ],
       "priority": "LOW"
     },
@@ -450,26 +390,6 @@
       "priority": "LOW"
     },
     {
-      "product_id": "-wmI77eNf-3TzDfGBe1Jgg==",
-      "name": "Employee True Cost Calculator (US Small Business)",
-      "url": "https://aekraft.gumroad.com/l/fdjqyp",
-      "published": true,
-      "price_usd": 15.0,
-      "tags": [
-        "small business",
-        "calculator",
-        "payroll",
-        "employee cost"
-      ],
-      "description_chars": 1623,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
       "product_id": "sJSccVv73KZuXMHiI9yobA==",
       "name": "Etsy & Shopify Product Profit Calculator",
       "url": "https://aekraft.gumroad.com/l/ntbvq",
@@ -626,26 +546,6 @@
       "priority": "LOW"
     },
     {
-      "product_id": "S0eTeiZhhVFonDvm2mFb_g==",
-      "name": "Home Renovation Budget & Contractor Quote Comparison",
-      "url": "https://aekraft.gumroad.com/l/ghszog",
-      "published": true,
-      "price_usd": 14.0,
-      "tags": [
-        "budget planner",
-        "renovation",
-        "home improvement",
-        "contractor"
-      ],
-      "description_chars": 1475,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
       "product_id": "N9TrQZXO5NMMk8otX5g7Zg==",
       "name": "Home-Service Quoting & Deposit Protection System",
       "url": "https://aekraft.gumroad.com/l/behmhy",
@@ -783,26 +683,6 @@
       "priority": "LOW"
     },
     {
-      "product_id": "yc_cbXmlKOtJfNndSsezYA==",
-      "name": "Price Increase Impact Calculator",
-      "url": "https://aekraft.gumroad.com/l/sfcpyb",
-      "published": true,
-      "price_usd": 12.0,
-      "tags": [
-        "small business",
-        "pricing",
-        "revenue",
-        "price increase"
-      ],
-      "description_chars": 1429,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
       "product_id": "2NIVAf0Nu4SE2DgAL9buYw==",
       "name": "Real Estate Transaction Deadline Kit",
       "url": "https://aekraft.gumroad.com/l/vwlmeo",
@@ -818,26 +698,6 @@
       "seo_score": 85,
       "issues": [
         "Only 3 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "2ghb4qzdl5JhAKGeXF0akg==",
-      "name": "Refinance Break-Even & Loan Comparison Calculator",
-      "url": "https://aekraft.gumroad.com/l/ckwqjc",
-      "published": true,
-      "price_usd": 15.0,
-      "tags": [
-        "break even",
-        "mortgage",
-        "refinance",
-        "loan comparison"
-      ],
-      "description_chars": 1602,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
       ],
       "priority": "LOW"
     },
@@ -1039,46 +899,6 @@
       "priority": "LOW"
     },
     {
-      "product_id": "Pe6E3FUlWedlcUMhec-2jg==",
-      "name": "Shift Schedule & Labor Cost Planner",
-      "url": "https://aekraft.gumroad.com/l/ucgjwf",
-      "published": true,
-      "price_usd": 14.0,
-      "tags": [
-        "restaurant",
-        "staffing",
-        "labor cost",
-        "shift schedule"
-      ],
-      "description_chars": 1433,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "UDcPST0OQGjcOK87hFo5kg==",
-      "name": "Sinking Funds & Emergency Fund Planner",
-      "url": "https://aekraft.gumroad.com/l/krrtdf",
-      "published": true,
-      "price_usd": 9.0,
-      "tags": [
-        "personal finance",
-        "budget planner",
-        "emergency fund",
-        "sinking funds"
-      ],
-      "description_chars": 1433,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
       "product_id": "49bs32IwUFlq4jv-tIei1w==",
       "name": "Startup Runway & Burn Planner",
       "url": "https://aekraft.gumroad.com/l/mcwusn",
@@ -1170,26 +990,6 @@
         "uk deposit"
       ],
       "description_chars": 568,
-      "has_cover": true,
-      "seo_score": 85,
-      "issues": [
-        "Only 4 tags (need 5+)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "gt5WvCt8cwo9khRvVDINBg==",
-      "name": "Wedding Budget & Vendor Payment Planner",
-      "url": "https://aekraft.gumroad.com/l/kidohv",
-      "published": true,
-      "price_usd": 12.0,
-      "tags": [
-        "budget",
-        "planner",
-        "wedding budget",
-        "vendor payments"
-      ],
-      "description_chars": 1539,
       "has_cover": true,
       "seo_score": 85,
       "issues": [
@@ -1696,6 +1496,50 @@
       "priority": "LOW"
     },
     {
+      "product_id": "-3jJcVkCfNPUKv8h7uQyDg==",
+      "name": "Business Mileage Log & Deduction Tracker (US)",
+      "url": "https://aekraft.gumroad.com/l/rlgdc",
+      "published": true,
+      "price_usd": 9.0,
+      "tags": [
+        "small business",
+        "self employed",
+        "digital download",
+        "excel template",
+        "mileage log",
+        "tax deduction",
+        "irs mileage",
+        "us tax"
+      ],
+      "description_chars": 1671,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "CL0s234DG4r2udkxHr7kLA==",
+      "name": "Car Buy vs Lease Calculator: Total Cost Over the Same Period",
+      "url": "https://aekraft.gumroad.com/l/bqnvfq",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "digital download",
+        "calculator",
+        "car buying",
+        "personal finance",
+        "excel template",
+        "car loan",
+        "auto lease",
+        "car buy vs lease"
+      ],
+      "description_chars": 1549,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "7DcEs3WYHEZhgvZmSu82zg==",
       "name": "Change Order Profit Recovery Ledger",
       "url": "https://aekraft.gumroad.com/l/yvvxcg",
@@ -1791,6 +1635,28 @@
         "sponsorship pipeline"
       ],
       "description_chars": 2555,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "GHzrD5U78JUlmKFXMeQmfg==",
+      "name": "Customer Lifetime Value & CAC Payback Calculator",
+      "url": "https://aekraft.gumroad.com/l/xmbbls",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "digital download",
+        "excel template",
+        "saas metrics",
+        "cac",
+        "ltv",
+        "marketing roi",
+        "cac payback",
+        "clv calculator"
+      ],
+      "description_chars": 1375,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -1965,6 +1831,28 @@
         "hr offboarding"
       ],
       "description_chars": 2675,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "-wmI77eNf-3TzDfGBe1Jgg==",
+      "name": "Employee True Cost Calculator (US Small Business)",
+      "url": "https://aekraft.gumroad.com/l/fdjqyp",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "small business",
+        "calculator",
+        "payroll",
+        "excel template",
+        "labor cost",
+        "hr spreadsheet",
+        "employee cost",
+        "us small business"
+      ],
+      "description_chars": 1623,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -2278,6 +2166,28 @@
       "priority": "LOW"
     },
     {
+      "product_id": "S0eTeiZhhVFonDvm2mFb_g==",
+      "name": "Home Renovation Budget & Contractor Quote Comparison",
+      "url": "https://aekraft.gumroad.com/l/ghszog",
+      "published": true,
+      "price_usd": 14.0,
+      "tags": [
+        "digital download",
+        "budget planner",
+        "renovation",
+        "home improvement",
+        "excel template",
+        "contractor",
+        "budget tracker",
+        "renovation planner"
+      ],
+      "description_chars": 1475,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "qyTL4nKaEGnYqSHugD2DjA==",
       "name": "IOLTA Three-Way Trust Reconciliation & Bar Audit Model",
       "url": "https://aekraft.gumroad.com/l/gelpvf",
@@ -2518,6 +2428,29 @@
       "priority": "LOW"
     },
     {
+      "product_id": "yc_cbXmlKOtJfNndSsezYA==",
+      "name": "Price Increase Impact Calculator",
+      "url": "https://aekraft.gumroad.com/l/sfcpyb",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "small business",
+        "pricing",
+        "digital download",
+        "revenue",
+        "financial model",
+        "excel template",
+        "price increase",
+        "pricing strategy",
+        "profit impact"
+      ],
+      "description_chars": 1429,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "d4-ZPdogzjlDXaNF-0vQTg==",
       "name": "R&D Tax Credit ASC & Payroll Offset Model",
       "url": "https://aekraft.gumroad.com/l/fdfhow",
@@ -2531,6 +2464,27 @@
         "section 41"
       ],
       "description_chars": 2002,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "2ghb4qzdl5JhAKGeXF0akg==",
+      "name": "Refinance Break-Even & Loan Comparison Calculator",
+      "url": "https://aekraft.gumroad.com/l/ckwqjc",
+      "published": true,
+      "price_usd": 15.0,
+      "tags": [
+        "digital download",
+        "personal finance",
+        "excel template",
+        "mortgage spreadsheet",
+        "break-even analysis",
+        "loan comparison",
+        "refinance calculator"
+      ],
+      "description_chars": 1602,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -2719,6 +2673,29 @@
       "priority": "LOW"
     },
     {
+      "product_id": "Pe6E3FUlWedlcUMhec-2jg==",
+      "name": "Shift Schedule & Labor Cost Planner",
+      "url": "https://aekraft.gumroad.com/l/ucgjwf",
+      "published": true,
+      "price_usd": 14.0,
+      "tags": [
+        "digital download",
+        "restaurant",
+        "excel template",
+        "staffing",
+        "workforce planning",
+        "labor cost",
+        "employee scheduling",
+        "shift schedule",
+        "labor cost planner"
+      ],
+      "description_chars": 1433,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "nxKM_hSRaUdPjf2cYmicqw==",
       "name": "Ship Voyage Charter TCE & Breakeven Model",
       "url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
@@ -2755,6 +2732,28 @@
         "short-term"
       ],
       "description_chars": 3042,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "UDcPST0OQGjcOK87hFo5kg==",
+      "name": "Sinking Funds & Emergency Fund Planner",
+      "url": "https://aekraft.gumroad.com/l/krrtdf",
+      "published": true,
+      "price_usd": 9.0,
+      "tags": [
+        "digital download",
+        "personal finance",
+        "budget planner",
+        "budget spreadsheet",
+        "excel template",
+        "savings tracker",
+        "emergency fund",
+        "sinking funds"
+      ],
+      "description_chars": 1433,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -2975,6 +2974,27 @@
         "vendor risk"
       ],
       "description_chars": 1370,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "gt5WvCt8cwo9khRvVDINBg==",
+      "name": "Wedding Budget & Vendor Payment Planner",
+      "url": "https://aekraft.gumroad.com/l/kidohv",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "digital download",
+        "excel template",
+        "wedding planner",
+        "budget tracker",
+        "wedding budget",
+        "wedding spreadsheet",
+        "vendor payments"
+      ],
+      "description_chars": 1539,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],

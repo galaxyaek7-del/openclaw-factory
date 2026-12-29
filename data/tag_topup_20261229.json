@@ -1,0 +1,235 @@
+{
+ "generated_at": "2026-12-29T08:18:56.406120+00:00",
+ "source": "own manifest tags from data/product_registry.json",
+ "actions": [
+  {
+   "slug": "fdjqyp",
+   "product_id": "-wmI77eNf-3TzDfGBe1Jgg==",
+   "name": "Employee True Cost Calculator (US Small Business)",
+   "tags_before": [
+    "small business",
+    "calculator",
+    "payroll",
+    "employee cost"
+   ],
+   "result": "PASS",
+   "tags_after": [
+    "small business",
+    "calculator",
+    "payroll",
+    "excel template",
+    "labor cost",
+    "hr spreadsheet",
+    "employee cost",
+    "us small business"
+   ],
+   "retry": "filtered tags <=20 chars and merged with existing"
+  },
+  {
+   "slug": "krrtdf",
+   "product_id": "UDcPST0OQGjcOK87hFo5kg==",
+   "name": "Sinking Funds & Emergency Fund Planner",
+   "tags_before": [
+    "personal finance",
+    "budget planner",
+    "emergency fund",
+    "sinking funds"
+   ],
+   "result": "PASS",
+   "tags_after": [
+    "digital download",
+    "personal finance",
+    "budget planner",
+    "budget spreadsheet",
+    "excel template",
+    "savings tracker",
+    "emergency fund",
+    "sinking funds"
+   ],
+   "retry": "filtered tags <=20 chars and merged with existing"
+  },
+  {
+   "slug": "rlgdc",
+   "product_id": "-3jJcVkCfNPUKv8h7uQyDg==",
+   "name": "Business Mileage Log & Deduction Tracker (US)",
+   "tags_before": [
+    "small business",
+    "self employed",
+    "mileage log",
+    "tax deduction"
+   ],
+   "result": "PASS",
+   "tags_after": [
+    "small business",
+    "self employed",
+    "digital download",
+    "excel template",
+    "mileage log",
+    "tax deduction",
+    "irs mileage",
+    "us tax"
+   ],
+   "retry": "filtered tags <=20 chars and merged with existing"
+  },
+  {
+   "slug": "ucgjwf",
+   "product_id": "Pe6E3FUlWedlcUMhec-2jg==",
+   "name": "Shift Schedule & Labor Cost Planner",
+   "tags_before": [
+    "restaurant",
+    "staffing",
+    "labor cost",
+    "shift schedule"
+   ],
+   "result": "PASS",
+   "tags_after": [
+    "digital download",
+    "restaurant",
+    "excel template",
+    "staffing",
+    "workforce planning",
+    "labor cost",
+    "employee scheduling",
+    "shift schedule",
+    "labor cost planner"
+   ],
+   "retry": "filtered tags <=20 chars and merged with existing"
+  },
+  {
+   "slug": "xmbbls",
+   "product_id": "GHzrD5U78JUlmKFXMeQmfg==",
+   "name": "Customer Lifetime Value & CAC Payback Calculator",
+   "tags_before": [
+    "saas metrics",
+    "cac",
+    "ltv",
+    "marketing roi"
+   ],
+   "result": "PASS",
+   "tags_after": [
+    "digital download",
+    "excel template",
+    "saas metrics",
+    "cac",
+    "ltv",
+    "marketing roi",
+    "cac payback",
+    "clv calculator"
+   ],
+   "retry": "filtered tags <=20 chars and merged with existing"
+  },
+  {
+   "slug": "sfcpyb",
+   "product_id": "yc_cbXmlKOtJfNndSsezYA==",
+   "name": "Price Increase Impact Calculator",
+   "tags_before": [
+    "small business",
+    "pricing",
+    "revenue",
+    "price increase"
+   ],
+   "result": "PASS",
+   "tags_after": [
+    "small business",
+    "pricing",
+    "digital download",
+    "revenue",
+    "financial model",
+    "excel template",
+    "price increase",
+    "pricing strategy",
+    "profit impact"
+   ],
+   "retry": "filtered tags <=20 chars and merged with existing"
+  },
+  {
+   "slug": "ghszog",
+   "product_id": "S0eTeiZhhVFonDvm2mFb_g==",
+   "name": "Home Renovation Budget & Contractor Quote Comparison",
+   "tags_before": [
+    "budget planner",
+    "renovation",
+    "home improvement",
+    "contractor"
+   ],
+   "result": "PASS",
+   "tags_after": [
+    "digital download",
+    "budget planner",
+    "renovation",
+    "home improvement",
+    "excel template",
+    "contractor",
+    "budget tracker",
+    "renovation planner"
+   ],
+   "retry": "filtered tags <=20 chars and merged with existing"
+  },
+  {
+   "slug": "kidohv",
+   "product_id": "gt5WvCt8cwo9khRvVDINBg==",
+   "name": "Wedding Budget & Vendor Payment Planner",
+   "tags_before": [
+    "budget",
+    "planner",
+    "wedding budget",
+    "vendor payments"
+   ],
+   "tags_after": [
+    "digital download",
+    "excel template",
+    "wedding planner",
+    "budget tracker",
+    "wedding budget",
+    "wedding spreadsheet",
+    "vendor payments"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "bqnvfq",
+   "product_id": "CL0s234DG4r2udkxHr7kLA==",
+   "name": "Car Buy vs Lease Calculator: Total Cost Over the Same Period",
+   "tags_before": [
+    "calculator",
+    "car buying",
+    "car loan",
+    "auto lease"
+   ],
+   "result": "PASS",
+   "tags_after": [
+    "digital download",
+    "calculator",
+    "car buying",
+    "personal finance",
+    "excel template",
+    "car loan",
+    "auto lease",
+    "car buy vs lease"
+   ],
+   "retry": "filtered tags <=20 chars and merged with existing"
+  },
+  {
+   "slug": "ckwqjc",
+   "product_id": "2ghb4qzdl5JhAKGeXF0akg==",
+   "name": "Refinance Break-Even & Loan Comparison Calculator",
+   "tags_before": [
+    "break even",
+    "mortgage",
+    "refinance",
+    "loan comparison"
+   ],
+   "tags_after": [
+    "digital download",
+    "personal finance",
+    "excel template",
+    "mortgage spreadsheet",
+    "break-even analysis",
+    "loan comparison",
+    "refinance calculator"
+   ],
+   "result": "PASS"
+  }
+ ],
+ "completed_at": "2026-12-29T08:19:40.145713+00:00"
+}
