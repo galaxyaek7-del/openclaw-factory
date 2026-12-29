@@ -43,7 +43,7 @@ RULES = [
     # only data-protection and security topics belong there.
     ("Security & Compliance", r"\b(gdpr|dsar|pci|cyber|security|privacy|data protection|ai act|ai literacy)\b"),
     ("Real Estate", r"\b(rent|rental|landlord|tenant|mortgage|home buy|homebuyer|property|real estate|deposit|renovation|refinance|section 8|eviction)\b"),
-    ("Accounting", r"\b(tax|invoice|bookkeeping|cash flow|cashflow|accounting|vat|reconciliation|profit|budget|break-even|breakeven|payment)\b"),
+    ("Accounting", r"\b(tax|invoice|bookkeeping|cash flow|cashflow|accounting|vat|reconciliation|profit|budget|break-even|breakeven|payment|job costing|wip schedule|over/under billing)\b"),
     ("Networking, Careers & Jobs", r"\b(cv|resume|job|career|interview|ats)\b"),
     ("Management & Leadership", r"\b(pto|leave|employee|staff|shift|labor|hiring|team|hr|meeting)\b"),
     ("Email", r"\b(email|newsletter)\b"),
