@@ -1,0 +1,48 @@
+{
+ "generated_at": "2026-12-29T08:13:04.222990+00:00",
+ "product_id": "nxKM_hSRaUdPjf2cYmicqw==",
+ "slug": "ship-voyage-charter-tce-model",
+ "updates": {
+  "taxonomy_id": {
+   "sent": 162,
+   "result": "PASS",
+   "got": "Accounting"
+  },
+  "custom_summary": {
+   "result": "PASS",
+   "got": "Turn a voyage charter offer into TCE per day and the breakeven freight rate, with a checkable Excel model and step-by-step PDF guide."
+  }
+ },
+ "before": {
+  "category": "other",
+  "category_label": "Other",
+  "taxonomy_id": 266,
+  "custom_summary": null,
+  "tags": [
+   "maritime",
+   "shipping",
+   "freight",
+   "breakeven",
+   "tce",
+   "voyage charter",
+   "ship charter",
+   "voyage calculator"
+  ]
+ },
+ "after": {
+  "category": "business-and-money/accounting",
+  "category_label": "Accounting",
+  "taxonomy_id": 162,
+  "custom_summary": "Turn a voyage charter offer into TCE per day and the breakeven freight rate, with a checkable Excel model and step-by-step PDF guide.",
+  "tags": [
+   "maritime",
+   "shipping",
+   "freight",
+   "breakeven",
+   "tce",
+   "voyage charter",
+   "ship charter",
+   "voyage calculator"
+  ]
+ }
+}
