@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:05:59+00:00",
+  "generated_at": "2026-12-30T12:14:03+00:00",
   "source": "Gumroad API list_products (read-only GET)",
   "products": 147,
   "published": 126,
@@ -8,11 +8,8 @@
     "MEDIUM": 0,
     "LOW": 126
   },
-  "average_score_published": 99.3,
-  "issue_counts_published": {
-    "Title too long (>N chars)": 15,
-    "Description could be longer (<N chars of text)": 1
-  },
+  "average_score_published": 100.0,
+  "issue_counts_published": {},
   "rows": [
     {
       "product_id": "IW58tjt2zS14fPYrWZOuxg==",
@@ -256,27 +253,6 @@
       "priority": "LOW"
     },
     {
-      "product_id": "dyZ5uSfqjjN91f_1Ir0t6w==",
-      "name": "CCPA Compliance Action Kit for Small Business",
-      "url": "https://aekraft.gumroad.com/l/kaooj",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "action",
-        "business",
-        "guide",
-        "compliance",
-        "ccpa"
-      ],
-      "description_chars": 395,
-      "has_cover": true,
-      "seo_score": 90,
-      "issues": [
-        "Description could be longer (<500 chars of text)"
-      ],
-      "priority": "LOW"
-    },
-    {
       "product_id": "AnZqjZBFNvMdpV0bto7jDw==",
       "name": "EU AI Act Transparency & AI Literacy Quickstart Checklist",
       "url": "https://aekraft.gumroad.com/l/tmhlb",
@@ -319,119 +295,6 @@
       "priority": "LOW"
     },
     {
-      "product_id": "mHmzqPL-dpRO1DeOKX2Usg==",
-      "name": "Agency Utilization & Capacity Planner (Billable Hours, Bench Cost, Hiring Trigger)",
-      "url": "https://aekraft.gumroad.com/l/atynt",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "agency",
-        "hiring",
-        "excel template",
-        "capacity planning",
-        "utilization",
-        "billable hours"
-      ],
-      "description_chars": 1744,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "k4fC9pxwdFbLDFVBNbHwWA==",
-      "name": "Brick-and-Mortar Store Opening Feasibility & Break-Even Model",
-      "url": "https://aekraft.gumroad.com/l/ogypx",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "retail",
-        "break even",
-        "excel template",
-        "startup costs",
-        "feasibility",
-        "store opening"
-      ],
-      "description_chars": 1840,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "5lnW5eWFdRK64-K-I8SNAw==",
-      "name": "Caregiver Command Kit: Emergency, Medication, and Appointment Organizer",
-      "url": "https://aekraft.gumroad.com/l/swscqu",
-      "published": true,
-      "price_usd": 16.99,
-      "tags": [
-        "medical binder",
-        "caregiver tracker",
-        "medication tracker",
-        "caregiver planner",
-        "emergency binder",
-        "family care",
-        "caregiver binder",
-        "aging parent",
-        "caregiver gift",
-        "elder care organizer"
-      ],
-      "description_chars": 4005,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "MzZhoK8Uu-GEYHChAXcvdA==",
-      "name": "DTC Returns Abuse Playbook: Fair Tiered Policy with Graduated Responses",
-      "url": "https://aekraft.gumroad.com/l/mrecoe",
-      "published": true,
-      "price_usd": 59.0,
-      "tags": [
-        "template",
-        "ecommerce",
-        "checklist",
-        "policy",
-        "returns"
-      ],
-      "description_chars": 2740,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "v3k2GBK351pOpEKfuJ_qSw==",
-      "name": "Digital Course Launch Break-Even Model (Pessimistic, Base, Optimistic)",
-      "url": "https://aekraft.gumroad.com/l/joytjk",
-      "published": true,
-      "price_usd": 29.0,
-      "tags": [
-        "break even",
-        "course launch",
-        "digital product",
-        "excel template",
-        "roas",
-        "launch plan"
-      ],
-      "description_chars": 1926,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
       "product_id": "pzTmMb4v8cih3nbWTj5TeA==",
       "name": "EU AI Act Compliance Toolkit — Practical Templates & Implementation Guide for SMEs",
       "url": "https://aekraft.gumroad.com/l/iaiyt",
@@ -464,233 +327,6 @@
       "issues": [
         "Title too long (>60 chars)",
         "Free product - no revenue"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "a73yg1D_lYvLTbLnNfqPMA==",
-      "name": "Equipment Lease vs Buy Model with MACRS Depreciation & Tax Shield (US)",
-      "url": "https://aekraft.gumroad.com/l/pgoxt",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "equipment",
-        "excel template",
-        "depreciation",
-        "lease vs buy",
-        "macrs",
-        "tax shield"
-      ],
-      "description_chars": 2142,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "LzOV85deBGdLgNZmvpvYGw==",
-      "name": "Etsy Suspension: Triage + Appeal Bundle (Both Steps, 25+ Pages)",
-      "url": "https://aekraft.gumroad.com/l/bfhpzl",
-      "published": true,
-      "price_usd": 79.0,
-      "tags": [
-        "ecommerce",
-        "etsy",
-        "small business",
-        "etsy seller",
-        "appeal letter",
-        "etsy policy",
-        "etsy appeal",
-        "etsy suspension",
-        "shop suspension",
-        "seller handbook"
-      ],
-      "description_chars": 3270,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "N7eHUPjcqOwN2O3UcL80cw==",
-      "name": "European Accessibility Act Penalty Exposure Checker (11 EU Countries)",
-      "url": "https://aekraft.gumroad.com/l/mmpoh",
-      "published": true,
-      "price_usd": 19.0,
-      "tags": [
-        "accessibility",
-        "excel template",
-        "risk assessment",
-        "compliance",
-        "eaa",
-        "eu law"
-      ],
-      "description_chars": 1758,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "lcQ9eEXpJLX09C_3n76ZBQ==",
-      "name": "Freelance Project Profitability & Effective Hourly Rate Tracker",
-      "url": "https://aekraft.gumroad.com/l/xiimbr",
-      "published": true,
-      "price_usd": 12.0,
-      "tags": [
-        "freelance",
-        "freelancer",
-        "profitability",
-        "excel template",
-        "project tracker",
-        "hourly rate"
-      ],
-      "description_chars": 1398,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "hQgyFvb26l7vadCGhTHF9Q==",
-      "name": "Landlord Rent Ledger: Court-Ready Records for Self-Managing Owners",
-      "url": "https://aekraft.gumroad.com/l/odqlk",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "checklist",
-        "landlord",
-        "tracker",
-        "rent",
-        "record-keeping"
-      ],
-      "description_chars": 1845,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "Hv3bUT3g3eIlpN3gaZs1DA==",
-      "name": "Restaurant Menu Engineering Worksheet (Stars, Plowhorses, Puzzles, Dogs)",
-      "url": "https://aekraft.gumroad.com/l/kftdyp",
-      "published": true,
-      "price_usd": 19.0,
-      "tags": [
-        "restaurant",
-        "excel template",
-        "food cost",
-        "menu pricing",
-        "menu engineering",
-        "cafe owner"
-      ],
-      "description_chars": 1467,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "C10Z6GX6T227HNi19EiF9A==",
-      "name": "Retirement Drawdown Stress Test: Sequence-of-Returns Scenarios",
-      "url": "https://aekraft.gumroad.com/l/rwrcw",
-      "published": true,
-      "price_usd": 39.0,
-      "tags": [
-        "retirement",
-        "excel template",
-        "stress test",
-        "drawdown",
-        "sequence risk",
-        "withdrawal rate"
-      ],
-      "description_chars": 2019,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "Gd1kA2f2SHxSJTMfoFTEMw==",
-      "name": "Roommate & Shared House Bill Splitter (Equal, Income or Room Size)",
-      "url": "https://aekraft.gumroad.com/l/zhgrkk",
-      "published": true,
-      "price_usd": 7.0,
-      "tags": [
-        "budget",
-        "roommate",
-        "excel template",
-        "bill splitter",
-        "shared expenses",
-        "house share"
-      ],
-      "description_chars": 1388,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "EY005HMHYVRKNTNobJE6nA==",
-      "name": "Small Business Valuation & Offer Price Model (SDE, DCF, Assets)",
-      "url": "https://aekraft.gumroad.com/l/duzghq",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "buy a business",
-        "excel template",
-        "dcf",
-        "business valuation",
-        "offer price",
-        "sde multiple"
-      ],
-      "description_chars": 1960,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
-      ],
-      "priority": "LOW"
-    },
-    {
-      "product_id": "vQEIyRYO5PLkFV1RpzE6wA==",
-      "name": "Vendor Onboarding & 1099-Readiness Pack for US Small Business",
-      "url": "https://aekraft.gumroad.com/l/ykwdfc",
-      "published": true,
-      "price_usd": 49.0,
-      "tags": [
-        "vendor onboarding",
-        "1099 filing",
-        "w-9 collection",
-        "nec vs misc",
-        "information returns",
-        "iris e-file",
-        "1099 deadline",
-        "backup withholding",
-        "vendor master",
-        "cpa package"
-      ],
-      "description_chars": 1782,
-      "has_cover": true,
-      "seo_score": 95,
-      "issues": [
-        "Title too long (>60 chars)"
       ],
       "priority": "LOW"
     },
@@ -753,6 +389,26 @@
       "priority": "LOW"
     },
     {
+      "product_id": "mHmzqPL-dpRO1DeOKX2Usg==",
+      "name": "Agency Utilization & Capacity Planner (Billable Hours)",
+      "url": "https://aekraft.gumroad.com/l/atynt",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "agency",
+        "hiring",
+        "excel template",
+        "capacity planning",
+        "utilization",
+        "billable hours"
+      ],
+      "description_chars": 1744,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "8uWrIqx8uhc8LMIkLEeKkA==",
       "name": "B2B Late-Payment Collections Operating System",
       "url": "https://aekraft.gumroad.com/l/wsbqr",
@@ -794,6 +450,26 @@
       "priority": "LOW"
     },
     {
+      "product_id": "k4fC9pxwdFbLDFVBNbHwWA==",
+      "name": "Brick-and-Mortar Opening Feasibility & Break-Even Model",
+      "url": "https://aekraft.gumroad.com/l/ogypx",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "retail",
+        "break even",
+        "excel template",
+        "startup costs",
+        "feasibility",
+        "store opening"
+      ],
+      "description_chars": 1840,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "-3jJcVkCfNPUKv8h7uQyDg==",
       "name": "Business Mileage Log & Deduction Tracker (US)",
       "url": "https://aekraft.gumroad.com/l/rlgdc",
@@ -816,6 +492,25 @@
       "priority": "LOW"
     },
     {
+      "product_id": "dyZ5uSfqjjN91f_1Ir0t6w==",
+      "name": "CCPA Compliance Action Kit for Small Business",
+      "url": "https://aekraft.gumroad.com/l/kaooj",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "action",
+        "business",
+        "guide",
+        "compliance",
+        "ccpa"
+      ],
+      "description_chars": 558,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "CL0s234DG4r2udkxHr7kLA==",
       "name": "Car Buy vs Lease Calculator: Total Cost Over the Same Period",
       "url": "https://aekraft.gumroad.com/l/bqnvfq",
@@ -832,6 +527,30 @@
         "car buy vs lease"
       ],
       "description_chars": 1549,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "5lnW5eWFdRK64-K-I8SNAw==",
+      "name": "Caregiver Command Kit: Emergency, Medication, Appointments",
+      "url": "https://aekraft.gumroad.com/l/swscqu",
+      "published": true,
+      "price_usd": 16.99,
+      "tags": [
+        "medical binder",
+        "caregiver tracker",
+        "medication tracker",
+        "caregiver planner",
+        "emergency binder",
+        "family care",
+        "caregiver binder",
+        "aging parent",
+        "caregiver gift",
+        "elder care organizer"
+      ],
+      "description_chars": 4005,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -1075,6 +794,25 @@
       "priority": "LOW"
     },
     {
+      "product_id": "MzZhoK8Uu-GEYHChAXcvdA==",
+      "name": "DTC Returns Abuse Playbook: Tiered Policy & Responses",
+      "url": "https://aekraft.gumroad.com/l/mrecoe",
+      "published": true,
+      "price_usd": 59.0,
+      "tags": [
+        "template",
+        "ecommerce",
+        "checklist",
+        "policy",
+        "returns"
+      ],
+      "description_chars": 2740,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "C02gYMrfCm5Kr-MeH3M7jA==",
       "name": "Data Center Colocation TCO & Power Contract Model",
       "url": "https://aekraft.gumroad.com/l/yzyni",
@@ -1126,6 +864,26 @@
         "verification"
       ],
       "description_chars": 1903,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "v3k2GBK351pOpEKfuJ_qSw==",
+      "name": "Digital Course Launch Break-Even Model (3 Scenarios)",
+      "url": "https://aekraft.gumroad.com/l/joytjk",
+      "published": true,
+      "price_usd": 29.0,
+      "tags": [
+        "break even",
+        "course launch",
+        "digital product",
+        "excel template",
+        "roas",
+        "launch plan"
+      ],
+      "description_chars": 1926,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -1202,6 +960,26 @@
         "ai compliance"
       ],
       "description_chars": 549,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "N7eHUPjcqOwN2O3UcL80cw==",
+      "name": "EU Accessibility Act Penalty Exposure Checker (11 Countries)",
+      "url": "https://aekraft.gumroad.com/l/mmpoh",
+      "published": true,
+      "price_usd": 19.0,
+      "tags": [
+        "accessibility",
+        "excel template",
+        "risk assessment",
+        "compliance",
+        "eaa",
+        "eu law"
+      ],
+      "description_chars": 1758,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -1328,6 +1106,26 @@
       "priority": "LOW"
     },
     {
+      "product_id": "a73yg1D_lYvLTbLnNfqPMA==",
+      "name": "Equipment Lease vs Buy Model (MACRS, US Tax Shield)",
+      "url": "https://aekraft.gumroad.com/l/pgoxt",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "equipment",
+        "excel template",
+        "depreciation",
+        "lease vs buy",
+        "macrs",
+        "tax shield"
+      ],
+      "description_chars": 2142,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "_8SDjm7RsdYva36DXyibpw==",
       "name": "Equipment Rent vs Buy & Residual Value Model",
       "url": "https://aekraft.gumroad.com/l/ynwlgf",
@@ -1424,6 +1222,30 @@
         "seller handbook"
       ],
       "description_chars": 1703,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "LzOV85deBGdLgNZmvpvYGw==",
+      "name": "Etsy Suspension: Triage & Appeal Bundle (25+ Pages)",
+      "url": "https://aekraft.gumroad.com/l/bfhpzl",
+      "published": true,
+      "price_usd": 79.0,
+      "tags": [
+        "ecommerce",
+        "etsy",
+        "small business",
+        "etsy seller",
+        "appeal letter",
+        "etsy policy",
+        "etsy appeal",
+        "etsy suspension",
+        "shop suspension",
+        "seller handbook"
+      ],
+      "description_chars": 3270,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -1542,6 +1364,26 @@
         "franchise fee"
       ],
       "description_chars": 1954,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "lcQ9eEXpJLX09C_3n76ZBQ==",
+      "name": "Freelance Project Profitability & Hourly Rate Tracker",
+      "url": "https://aekraft.gumroad.com/l/xiimbr",
+      "published": true,
+      "price_usd": 12.0,
+      "tags": [
+        "freelance",
+        "freelancer",
+        "profitability",
+        "excel template",
+        "project tracker",
+        "hourly rate"
+      ],
+      "description_chars": 1398,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -1841,6 +1683,25 @@
         "move-in"
       ],
       "description_chars": 1497,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "hQgyFvb26l7vadCGhTHF9Q==",
+      "name": "Landlord Rent Ledger: Court-Ready Records for Owners",
+      "url": "https://aekraft.gumroad.com/l/odqlk",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "checklist",
+        "landlord",
+        "tracker",
+        "rent",
+        "record-keeping"
+      ],
+      "description_chars": 1845,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -2306,6 +2167,26 @@
       "priority": "LOW"
     },
     {
+      "product_id": "Hv3bUT3g3eIlpN3gaZs1DA==",
+      "name": "Restaurant Menu Engineering Worksheet: Stars, Puzzles, Dogs",
+      "url": "https://aekraft.gumroad.com/l/kftdyp",
+      "published": true,
+      "price_usd": 19.0,
+      "tags": [
+        "restaurant",
+        "excel template",
+        "food cost",
+        "menu pricing",
+        "menu engineering",
+        "cafe owner"
+      ],
+      "description_chars": 1467,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "WwJC9C0KS5l9cNWNqobu1A==",
       "name": "Restaurant Prime Cost & Menu Profit Audit",
       "url": "https://aekraft.gumroad.com/l/vcwgnv",
@@ -2319,6 +2200,46 @@
         "prime cost"
       ],
       "description_chars": 1937,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "C10Z6GX6T227HNi19EiF9A==",
+      "name": "Retirement Drawdown Stress Test: Sequence Risk",
+      "url": "https://aekraft.gumroad.com/l/rwrcw",
+      "published": true,
+      "price_usd": 39.0,
+      "tags": [
+        "retirement",
+        "excel template",
+        "stress test",
+        "drawdown",
+        "sequence risk",
+        "withdrawal rate"
+      ],
+      "description_chars": 2019,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "Gd1kA2f2SHxSJTMfoFTEMw==",
+      "name": "Roommate & Shared House Bill Splitter (3 Methods)",
+      "url": "https://aekraft.gumroad.com/l/zhgrkk",
+      "published": true,
+      "price_usd": 7.0,
+      "tags": [
+        "budget",
+        "roommate",
+        "excel template",
+        "bill splitter",
+        "shared expenses",
+        "house share"
+      ],
+      "description_chars": 1388,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],
@@ -2647,6 +2568,26 @@
       "priority": "LOW"
     },
     {
+      "product_id": "EY005HMHYVRKNTNobJE6nA==",
+      "name": "Small Business Valuation Model (SDE, DCF, Assets)",
+      "url": "https://aekraft.gumroad.com/l/duzghq",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "buy a business",
+        "excel template",
+        "dcf",
+        "business valuation",
+        "offer price",
+        "sde multiple"
+      ],
+      "description_chars": 1960,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
       "product_id": "VTSGPxu8ih-e8XYrPyl97Q==",
       "name": "Small Farm Crop Enterprise Budget & Break-Even Planner",
       "url": "https://aekraft.gumroad.com/l/zzudjn",
@@ -2918,6 +2859,30 @@
         "trademark fees"
       ],
       "description_chars": 1793,
+      "has_cover": true,
+      "seo_score": 100,
+      "issues": [],
+      "priority": "LOW"
+    },
+    {
+      "product_id": "vQEIyRYO5PLkFV1RpzE6wA==",
+      "name": "Vendor Onboarding & 1099-Readiness Pack (US)",
+      "url": "https://aekraft.gumroad.com/l/ykwdfc",
+      "published": true,
+      "price_usd": 49.0,
+      "tags": [
+        "vendor onboarding",
+        "1099 filing",
+        "w-9 collection",
+        "nec vs misc",
+        "information returns",
+        "iris e-file",
+        "1099 deadline",
+        "backup withholding",
+        "vendor master",
+        "cpa package"
+      ],
+      "description_chars": 1782,
       "has_cover": true,
       "seo_score": 100,
       "issues": [],

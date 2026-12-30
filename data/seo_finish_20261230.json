@@ -1,0 +1,132 @@
+{
+ "generated_at": "2026-12-30T12:13:38.013340+00:00",
+ "actions": [
+  {
+   "slug": "atynt",
+   "product_id": "mHmzqPL-dpRO1DeOKX2Usg==",
+   "field": "name",
+   "before": "Agency Utilization & Capacity Planner (Billable Hours, Bench Cost, Hiring Trigger)",
+   "after": "Agency Utilization & Capacity Planner (Billable Hours)",
+   "result": "PASS"
+  },
+  {
+   "slug": "ogypx",
+   "product_id": "k4fC9pxwdFbLDFVBNbHwWA==",
+   "field": "name",
+   "before": "Brick-and-Mortar Store Opening Feasibility & Break-Even Model",
+   "after": "Brick-and-Mortar Opening Feasibility & Break-Even Model",
+   "result": "PASS"
+  },
+  {
+   "slug": "swscqu",
+   "product_id": "5lnW5eWFdRK64-K-I8SNAw==",
+   "field": "name",
+   "before": "Caregiver Command Kit: Emergency, Medication, and Appointment Organizer",
+   "after": "Caregiver Command Kit: Emergency, Medication, Appointments",
+   "result": "PASS"
+  },
+  {
+   "slug": "mrecoe",
+   "product_id": "MzZhoK8Uu-GEYHChAXcvdA==",
+   "field": "name",
+   "before": "DTC Returns Abuse Playbook: Fair Tiered Policy with Graduated Responses",
+   "after": "DTC Returns Abuse Playbook: Tiered Policy & Responses",
+   "result": "PASS"
+  },
+  {
+   "slug": "joytjk",
+   "product_id": "v3k2GBK351pOpEKfuJ_qSw==",
+   "field": "name",
+   "before": "Digital Course Launch Break-Even Model (Pessimistic, Base, Optimistic)",
+   "after": "Digital Course Launch Break-Even Model (3 Scenarios)",
+   "result": "PASS"
+  },
+  {
+   "slug": "pgoxt",
+   "product_id": "a73yg1D_lYvLTbLnNfqPMA==",
+   "field": "name",
+   "before": "Equipment Lease vs Buy Model with MACRS Depreciation & Tax Shield (US)",
+   "after": "Equipment Lease vs Buy Model (MACRS, US Tax Shield)",
+   "result": "PASS"
+  },
+  {
+   "slug": "bfhpzl",
+   "product_id": "LzOV85deBGdLgNZmvpvYGw==",
+   "field": "name",
+   "before": "Etsy Suspension: Triage + Appeal Bundle (Both Steps, 25+ Pages)",
+   "after": "Etsy Suspension: Triage & Appeal Bundle (25+ Pages)",
+   "result": "PASS"
+  },
+  {
+   "slug": "mmpoh",
+   "product_id": "N7eHUPjcqOwN2O3UcL80cw==",
+   "field": "name",
+   "before": "European Accessibility Act Penalty Exposure Checker (11 EU Countries)",
+   "after": "EU Accessibility Act Penalty Exposure Checker (11 Countries)",
+   "result": "PASS"
+  },
+  {
+   "slug": "xiimbr",
+   "product_id": "lcQ9eEXpJLX09C_3n76ZBQ==",
+   "field": "name",
+   "before": "Freelance Project Profitability & Effective Hourly Rate Tracker",
+   "after": "Freelance Project Profitability & Hourly Rate Tracker",
+   "result": "PASS"
+  },
+  {
+   "slug": "odqlk",
+   "product_id": "hQgyFvb26l7vadCGhTHF9Q==",
+   "field": "name",
+   "before": "Landlord Rent Ledger: Court-Ready Records for Self-Managing Owners",
+   "after": "Landlord Rent Ledger: Court-Ready Records for Owners",
+   "result": "PASS"
+  },
+  {
+   "slug": "kftdyp",
+   "product_id": "Hv3bUT3g3eIlpN3gaZs1DA==",
+   "field": "name",
+   "before": "Restaurant Menu Engineering Worksheet (Stars, Plowhorses, Puzzles, Dogs)",
+   "after": "Restaurant Menu Engineering Worksheet: Stars, Puzzles, Dogs",
+   "result": "PASS"
+  },
+  {
+   "slug": "rwrcw",
+   "product_id": "C10Z6GX6T227HNi19EiF9A==",
+   "field": "name",
+   "before": "Retirement Drawdown Stress Test: Sequence-of-Returns Scenarios",
+   "after": "Retirement Drawdown Stress Test: Sequence Risk",
+   "result": "PASS"
+  },
+  {
+   "slug": "zhgrkk",
+   "product_id": "Gd1kA2f2SHxSJTMfoFTEMw==",
+   "field": "name",
+   "before": "Roommate & Shared House Bill Splitter (Equal, Income or Room Size)",
+   "after": "Roommate & Shared House Bill Splitter (3 Methods)",
+   "result": "PASS"
+  },
+  {
+   "slug": "duzghq",
+   "product_id": "EY005HMHYVRKNTNobJE6nA==",
+   "field": "name",
+   "before": "Small Business Valuation & Offer Price Model (SDE, DCF, Assets)",
+   "after": "Small Business Valuation Model (SDE, DCF, Assets)",
+   "result": "PASS"
+  },
+  {
+   "slug": "ykwdfc",
+   "product_id": "vQEIyRYO5PLkFV1RpzE6wA==",
+   "field": "name",
+   "before": "Vendor Onboarding & 1099-Readiness Pack for US Small Business",
+   "after": "Vendor Onboarding & 1099-Readiness Pack (US)",
+   "result": "PASS"
+  },
+  {
+   "slug": "kaooj",
+   "product_id": "dyZ5uSfqjjN91f_1Ir0t6w==",
+   "field": "description",
+   "result": "PASS",
+   "length_after": 559
+  }
+ ]
+}
