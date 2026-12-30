@@ -1,0 +1,103 @@
+{
+  "id": "B13-003",
+  "slug": "caregiver-command-kit",
+  "title": "Caregiver Command Kit: Emergency, Medication, Appointments",
+  "price_cents": 1699,
+  "price_status": "PLANNING_TARGET_NOT_FOUNDER_APPROVED",
+  "batch": "batch13",
+  "files": {
+    "workbook": {
+      "path": "books/batch13/B13-003_caregiver_command_kit.xlsx",
+      "bytes": 32518,
+      "sha256": "37d0f7919340b4ed9855020e60e9d0e2b4eb04766c261243248d72df35031036"
+    },
+    "guide": {
+      "path": "books/batch13/B13-003_caregiver_command_kit_guide.pdf",
+      "bytes": 55506,
+      "sha256": "6cb4290981b53692bd47eea69aaeb353a65ec5316d28ff13af1474a7adababd8"
+    },
+    "cover": {
+      "path": "reports/B13-003/B13-003.png",
+      "bytes": 75768,
+      "sha256": "58a801185d3980b326b3a18886b08b4441227779d6da021b722fe10d3e758e5a"
+    },
+    "bundle": {
+      "path": "books/batch13/caregiver-command-kit_bundle.zip",
+      "bytes": 67613,
+      "sha256": "e24a9435b74fd7e8f80e22ab99793e30df82b7abb5764e2d9e614c8ea1fb033a"
+    }
+  },
+  "qa": {
+    "ok": true,
+    "gate": {
+      "status": "PASS",
+      "verdict": "APPROVED",
+      "checked_at": "2026-10-24T07:39:53+00:00",
+      "price_checked_usd": 16.99,
+      "core_value": 100,
+      "content_quality": 100,
+      "market_reality": 70,
+      "source": "reports/B13-003/GATE_FINAL_2026-10-24.json"
+    },
+    "guide": {
+      "status": "PASS",
+      "pages": 30,
+      "source": "reports/B13-003/GUIDE_INSPECTION_2026-10-24.json"
+    },
+    "workbook": {
+      "status": "PASS",
+      "sheets": 14,
+      "formulas": 162,
+      "data_validations": 6,
+      "excel_error_cells": 0,
+      "source": "reports/B13-003/WORKBOOK_QA_2026-10-24.json"
+    },
+    "value": {
+      "status": "PASS",
+      "fields_compared": 24,
+      "mismatches": [],
+      "source": "reports/B13-003/VALUE_INDEPENDENT_CHECK_2026-10-24.json"
+    },
+    "listing": {
+      "description_html": "<p>When the phone rings at 2 a.m., you do not need another app. You need the facts in one place.</p><p>This kit is a 14-sheet Excel workbook plus a 30-page PDF guide for the family caregiver who is holding medication schedules, appointment notes, emergency contacts, insurance details, and document locations in their head. It is built for the handoff: the aide on Monday, the sibling on the weekend, the triage nurse at midnight.</p><p><strong>What's included</strong></p><p>Inside the 14-sheet Excel workbook (162 live formulas, no macros):</p><ul><li>Start Here - the color key, the privacy rule, and the order to fill the file</li><li>Care Profile - stable facts: legal and preferred name, diagnoses, allergies, mobility, baseline, clinicians, contacts, and care wishes</li><li>Emergency One-Pager - a printable page for the refrigerator or go-bag, with the current medication list and what the ER should know</li><li>Medications - name, dose, purpose, prescriber, schedule, pharmacy, refill date, status, last reconciled, and days to refill</li><li>Appointments - date, provider, purpose, questions to ask, transport, after-visit notes, next step, and follow-up</li><li>Care Team - the people and organizations a fill-in helper may need to call, with role, phone, portal, and preferred contact method</li><li>Daily Log - a short daily record of mood, appetite, sleep, mobility, pain, hydration, what changed, and caregiver initials</li><li>Hospital &amp; Discharge - a go-bag checklist and an admission-to-discharge task list with owners and status</li><li>Documents &amp; Access - where each important document lives, who holds it, and when it was last reviewed (locations, not passwords or account numbers)</li><li>Insurance &amp; Benefits - plan, customer service, card location, renewal date, prior authorization notes, status, and days to renewal</li><li>Expenses &amp; Mileage - dated costs, category, paid to, amount, reimbursable flag, miles, mileage value, and notes</li><li>Respite &amp; Backup - who can cover what, when, and with how much notice</li><li>Questions &amp; Decisions - the decision log: question, options, who decides, decision, review date, status, and days to review</li><li>Summary - one page with twelve integrity checks that counts what is current and flags missing doses, missing prescribers, missing providers, missing owners, missing allergies, stale documents, stale decisions, and past-due refills</li></ul><p><strong>Who it's for</strong></p><ul><li>For the family caregiver holding medication schedules, appointment notes, emergency contacts, insurance details and document locations in one place.</li></ul><p>The workbook ships with one worked example: an older adult with mild cognitive impairment and several chronic conditions, five active medications, a family and neighbor support network, a clinic visit, a refill review, an eye exam, and a short daily log. Every name, date, contact, and amount is illustrative. Replace the yellow rows with your own facts, keep the blue formula rows, and delete the examples you do not need.</p><p>Also included: a 30-page PDF guide. It covers the first 20 minutes, the emergency page, medication reconciliation, appointment preparation, the care-team directory, the daily log, hospital admission and discharge, document locations, insurance calls, expenses and mileage, respite and backup coverage, family decisions, cognitive changes and falls, privacy, legal boundaries, and the weekly reset. The guide includes a worked example, a one-page care plan, a family meeting agenda, a clinician call script, a hospital go-bag list, and a first-week checklist.</p><p>Built for Excel. The workbook uses standard formulas only, no macros and no add-ins. LibreOffice Calc and Google Sheets have not been tested by me, so if anything misbehaves, reply to your receipt and I will fix it.</p><p>This is an organizing and handoff tool, not medical, legal, or financial advice. It does not replace a clinician, a pharmacist, an attorney, or the official advance directive. In an emergency, call 911. Confirm medication and care decisions with a qualified professional.</p><p>New product from Galaxy Forge: no sales recorded yet, no reviews. Support: reply to your Gumroad receipt email.</p>",
+      "source": "drafts/b13_003_listing_copy.txt",
+      "chars": 4029
+    },
+    "bundle": {
+      "files": [
+        "caregiver-command-kit/B13-003_caregiver_command_kit.xlsx",
+        "caregiver-command-kit/B13-003_caregiver_command_kit_guide.pdf"
+      ],
+      "corrupt_member": null
+    }
+  },
+  "state": "READY_FOR_AUTHORIZATION",
+  "authorization_status": "NOT_GRANTED",
+  "publication_status": "NOT_PUBLISHED",
+  "published": false,
+  "sales_observed": 0,
+  "tags": [
+    "caregiver binder",
+    "caregiver planner",
+    "medication tracker",
+    "emergency binder",
+    "elder care organizer",
+    "aging parent",
+    "caregiver spreadsheet",
+    "medical binder",
+    "family care",
+    "caregiver gift"
+  ],
+  "category": "Lifestyle > Home & Family / Caregiving",
+  "currency": "USD",
+  "pricing_evidence": {
+    "basis": "Existing B13 price gate and price-realism review; no external market study was performed.",
+    "gate_verdict": "APPROVED",
+    "price_checked_usd": 16.99,
+    "rationale": "At exactly 30 pages, $16.99 clears the per-page ceiling, the short-book ceiling does not apply at 30 pages, and the digital profit floor passes with $15.29 net against a $2.50 floor. The premium tier's $25.00 net floor does not pass at $16.99 ($15.29 net), so gumroad_digital is the only tier where this planning price is both realistic and profitable today. This is a computed option, not a founder decision.",
+    "sources": [
+      "reports/B13-003/GATE_FINAL_2026-10-24.json",
+      "reports/B13-003/LISTING_PAYLOAD_2026-10-24.json"
+    ]
+  }
+}

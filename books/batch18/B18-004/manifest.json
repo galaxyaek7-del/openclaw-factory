@@ -1,7 +1,7 @@
 {
  "id": "B18-004",
  "slug": "agency-utilization-capacity-planner",
- "title": "Agency Utilization & Capacity Planner (Billable Hours, Bench Cost, Hiring Trigger)",
+ "title": "Agency Utilization & Capacity Planner (Billable Hours)",
  "price_cents": 3900,
  "files": {
   "workbook": {

@@ -1,7 +1,7 @@
 {
  "id": "B18-006",
  "slug": "retirement-drawdown-stress-test",
- "title": "Retirement Drawdown Stress Test: Sequence-of-Returns Scenarios",
+ "title": "Retirement Drawdown Stress Test: Sequence Risk",
  "price_cents": 3900,
  "files": {
   "workbook": {
