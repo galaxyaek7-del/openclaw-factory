@@ -1,0 +1,746 @@
+{
+ "generated_at": "2026-12-30T12:05:34.116287+00:00",
+ "source": "keywords present in each listing title/description, plus title words; no external or invented claims",
+ "actions": [
+  {
+   "slug": "uubnbi",
+   "product_id": "P43t_52yRtWP4_s4D_Ed0g==",
+   "name": "Zero-Based Monthly Budget Planner",
+   "tags_before": [
+    "monthly budget",
+    "personal finance",
+    "budget planner",
+    "zero based budget"
+   ],
+   "tags_after": [
+    "monthly budget",
+    "personal finance",
+    "budget planner",
+    "excel template",
+    "zero based budget"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "mcwusn",
+   "product_id": "49bs32IwUFlq4jv-tIei1w==",
+   "name": "Startup Runway & Burn Planner",
+   "tags_before": [
+    "startup",
+    "cash flow",
+    "runway",
+    "burn rate"
+   ],
+   "tags_after": [
+    "startup",
+    "cash flow",
+    "runway",
+    "excel template",
+    "burn rate"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "qevzns",
+   "product_id": "dvU4mMSDmnRL7TmKL_Sedg==",
+   "name": "Client Pipeline & Proposal Tracker",
+   "tags_before": [
+    "freelancer",
+    "crm",
+    "proposals",
+    "sales pipeline"
+   ],
+   "tags_after": [
+    "freelancer",
+    "crm",
+    "proposals",
+    "excel template",
+    "sales pipeline"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "jydqg",
+   "product_id": "fJ-hUH0SGHvrCtR_H5XLAA==",
+   "name": "Inventory Reorder Point & Stock Tracker",
+   "tags_before": [
+    "ecommerce",
+    "inventory",
+    "stock tracker",
+    "reorder point"
+   ],
+   "tags_after": [
+    "ecommerce",
+    "inventory",
+    "excel template",
+    "stock tracker",
+    "reorder point"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "czhxhu",
+   "product_id": "Hb8TH-s7cxGstm4QEEgVQQ==",
+   "name": "Service Business Pricing & Break-Even Calculator",
+   "tags_before": [
+    "pricing",
+    "break even",
+    "calculator",
+    "service business"
+   ],
+   "tags_after": [
+    "pricing",
+    "break even",
+    "calculator",
+    "excel template",
+    "service business"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "ntbvq",
+   "product_id": "sJSccVv73KZuXMHiI9yobA==",
+   "name": "Etsy & Shopify Product Profit Calculator",
+   "tags_before": [
+    "ecommerce",
+    "etsy",
+    "shopify",
+    "profit margin"
+   ],
+   "tags_after": [
+    "ecommerce",
+    "etsy",
+    "shopify",
+    "excel template",
+    "profit margin"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "ydgbnh",
+   "product_id": "_-vV2F76nlPPhIhCXeIyog==",
+   "name": "Self-Employed Quarterly Tax Set-Aside Planner (US, 2026)",
+   "tags_before": [
+    "self employed",
+    "tax planning",
+    "quarterly taxes",
+    "us taxes"
+   ],
+   "tags_after": [
+    "self employed",
+    "tax planning",
+    "excel template",
+    "quarterly taxes",
+    "us taxes"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "ebuszz",
+   "product_id": "lcJ2lwjpD3HR5am_3bfptA==",
+   "name": "Debt Payoff Planner (Avalanche or Snowball)",
+   "tags_before": [
+    "personal finance",
+    "debt snowball",
+    "debt payoff",
+    "debt avalanche"
+   ],
+   "tags_after": [
+    "personal finance",
+    "debt snowball",
+    "excel template",
+    "debt payoff",
+    "debt avalanche"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "mfpqin",
+   "product_id": "JyKW6Ok1C3Ha1fjAjc8G9w==",
+   "name": "Rental Property Deal Analyzer",
+   "tags_before": [
+    "real estate",
+    "investment",
+    "cash flow",
+    "rental property"
+   ],
+   "tags_after": [
+    "real estate",
+    "investment",
+    "cash flow",
+    "excel template",
+    "rental property"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "dliccs",
+   "product_id": "1t5RKMmSW9x7m0p2rsepnQ==",
+   "name": "13-Week Cash Flow Forecast for Small Business",
+   "tags_before": [
+    "finance",
+    "small business",
+    "forecast",
+    "cash flow"
+   ],
+   "tags_after": [
+    "finance",
+    "small business",
+    "forecast",
+    "cash flow",
+    "excel template"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "gzbdaz",
+   "product_id": "Mk8k3QvpcL5Hf6ll_8CcAg==",
+   "name": "Landlord Move-In Inspection Pack",
+   "tags_before": [
+    "landlord",
+    "inspection",
+    "move-in"
+   ],
+   "tags_after": [
+    "template",
+    "checklist",
+    "landlord",
+    "inspection",
+    "move-in"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "ursxh",
+   "product_id": "to7fbH3OvYu68ggvK9bGGg==",
+   "name": "Cottage Food Compliance Kit",
+   "tags_before": [
+    "cottage food",
+    "compliance",
+    "labeling"
+   ],
+   "tags_after": [
+    "checklist",
+    "tracker",
+    "cottage food",
+    "compliance",
+    "labeling"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "volqjv",
+   "product_id": "uUo9QfyfAyqf8-nZb9G7Og==",
+   "name": "Homebuyer Inspection Action Kit",
+   "tags_before": [
+    "real estate",
+    "inspection",
+    "homebuyer"
+   ],
+   "tags_after": [
+    "real estate",
+    "checklist",
+    "tracker",
+    "inspection",
+    "homebuyer"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "diboaf",
+   "product_id": "iJOXxUlufzNyZFndUreFHA==",
+   "name": "Dental Insurance Verification Kit",
+   "tags_before": [
+    "insurance",
+    "dental",
+    "verification"
+   ],
+   "tags_after": [
+    "checklist",
+    "insurance",
+    "tracker",
+    "dental",
+    "verification"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "vwlmeo",
+   "product_id": "2NIVAf0Nu4SE2DgAL9buYw==",
+   "name": "Real Estate Transaction Deadline Kit",
+   "tags_before": [
+    "real estate",
+    "transaction",
+    "deadlines"
+   ],
+   "tags_after": [
+    "real estate",
+    "checklist",
+    "tracker",
+    "transaction",
+    "deadlines"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "oerot",
+   "product_id": "Opfzi3JcKHx-hiwJT3tHrA==",
+   "name": "Fleet Maintenance and Damage Documentation Bundle",
+   "tags_before": [
+    "maintenance",
+    "documentation",
+    "fleet"
+   ],
+   "tags_after": [
+    "maintenance",
+    "tracker",
+    "documentation",
+    "excel template",
+    "fleet"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "xwacbo",
+   "product_id": "2HC2OvtsS7gdfVF1lQQSTQ==",
+   "name": "Salon Commission Pay Kit",
+   "tags_before": [
+    "commission",
+    "payroll",
+    "salon"
+   ],
+   "tags_after": [
+    "template",
+    "commission",
+    "calculator",
+    "payroll",
+    "salon"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "swkgd",
+   "product_id": "M55I0tATHuFRNHia1tiiAg==",
+   "name": "Restaurant Food Cost Control Kit",
+   "tags_before": [
+    "restaurant",
+    "inventory",
+    "food cost"
+   ],
+   "tags_after": [
+    "guide",
+    "restaurant",
+    "inventory",
+    "excel template",
+    "food cost"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "uyzuu",
+   "product_id": "C4xKqsgTA37Zd-rysSqmeQ==",
+   "name": "EU Green Claims Review Kit",
+   "tags_before": [
+    "eu",
+    "compliance",
+    "green claims"
+   ],
+   "tags_after": [
+    "guide",
+    "tracker",
+    "eu",
+    "compliance",
+    "green claims"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "brwrta",
+   "product_id": "qxjGLQkyK0CQ3WVuLc-7Kg==",
+   "name": "EUDR Due Diligence Starter",
+   "tags_before": [
+    "compliance",
+    "due diligence",
+    "eudr"
+   ],
+   "tags_after": [
+    "guide",
+    "starter",
+    "compliance",
+    "due diligence",
+    "eudr"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "cdfdcy",
+   "product_id": "bBfEKkiaOp-HZcfQaGdIIw==",
+   "name": "Food Truck Permit Navigator",
+   "tags_before": [
+    "food truck",
+    "licensing",
+    "permits"
+   ],
+   "tags_after": [
+    "checklist",
+    "food truck",
+    "tracker",
+    "licensing",
+    "permits"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "fydjid",
+   "product_id": "3B99PVyD77qKqh0cAPcsDA==",
+   "name": "Handbook Acknowledgment Tracker",
+   "tags_before": [
+    "handbook",
+    "hr",
+    "compliance"
+   ],
+   "tags_after": [
+    "small business",
+    "checklist",
+    "handbook",
+    "hr",
+    "compliance"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "mrecoe",
+   "product_id": "MzZhoK8Uu-GEYHChAXcvdA==",
+   "name": "DTC Returns Abuse Playbook: Fair Tiered Policy with Graduated Responses",
+   "tags_before": [
+    "ecommerce",
+    "policy",
+    "returns"
+   ],
+   "tags_after": [
+    "template",
+    "ecommerce",
+    "checklist",
+    "policy",
+    "returns"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "odqlk",
+   "product_id": "hQgyFvb26l7vadCGhTHF9Q==",
+   "name": "Landlord Rent Ledger: Court-Ready Records for Self-Managing Owners",
+   "tags_before": [
+    "landlord",
+    "rent",
+    "record-keeping"
+   ],
+   "tags_after": [
+    "checklist",
+    "landlord",
+    "tracker",
+    "rent",
+    "record-keeping"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "uqmqnu",
+   "product_id": "68zZcBRo9nevkZGYP5lTDg==",
+   "name": "DSAR Response Kit ($59)",
+   "tags_before": [
+    "privacy",
+    "gdpr",
+    "dsar"
+   ],
+   "tags_after": [
+    "privacy",
+    "checklist",
+    "excel template",
+    "gdpr",
+    "dsar"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "ziiur",
+   "product_id": "NHlV8fguLAZLwpkRi5KyIA==",
+   "name": "Freelancer Scope Control Kit",
+   "tags_before": [
+    "freelancer",
+    "contracts",
+    "scope control"
+   ],
+   "tags_after": [
+    "checklist",
+    "freelancer",
+    "contracts",
+    "excel template",
+    "scope control"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "eiztlg",
+   "product_id": "K5oIlu_UgDH0k1NXKP4fHw==",
+   "name": "Clinic No-Show Reduction Kit",
+   "tags_before": [
+    "clinic",
+    "healthcare",
+    "scheduling"
+   ],
+   "tags_after": [
+    "template",
+    "clinic",
+    "tracker",
+    "healthcare",
+    "scheduling"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "qezxe",
+   "product_id": "F0aW62vvcQcU8CzRDhiFIQ==",
+   "name": "PCI SAQ Readiness Kit for Small Merchants",
+   "tags_before": [
+    "small business",
+    "compliance",
+    "pci"
+   ],
+   "tags_after": [
+    "template",
+    "small business",
+    "planner",
+    "compliance",
+    "pci"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "uucxer",
+   "product_id": "h9G-1Ec29FPRtsDc-k04XA==",
+   "name": "Sales Tax Nexus Tracker",
+   "tags_before": [
+    "sales tax",
+    "nexus",
+    "compliance"
+   ],
+   "tags_after": [
+    "template",
+    "tracker",
+    "sales tax",
+    "nexus",
+    "compliance"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "xouyjy",
+   "product_id": "2ZvRp79aLQiOBEVCYwnZMQ==",
+   "name": "Subscription Renewal Compliance Kit",
+   "tags_before": [
+    "subscription",
+    "renewal",
+    "compliance"
+   ],
+   "tags_after": [
+    "template",
+    "checklist",
+    "subscription",
+    "renewal",
+    "compliance"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "behmhy",
+   "product_id": "N9TrQZXO5NMMk8otX5g7Zg==",
+   "name": "Home-Service Quoting & Deposit Protection System",
+   "tags_before": [
+    "protection",
+    "deposit",
+    "quoting",
+    "home-service"
+   ],
+   "tags_after": [
+    "template",
+    "protection",
+    "deposit",
+    "quoting",
+    "home-service"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "vunrqm",
+   "product_id": "D4JC45lly7EjsY-CO5FKyQ==",
+   "name": "Severance Agreement Review Checklist",
+   "tags_before": [
+    "checklist",
+    "review",
+    "agreement",
+    "severance"
+   ],
+   "tags_after": [
+    "guide",
+    "checklist",
+    "review",
+    "agreement",
+    "severance"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "yiqba",
+   "product_id": "0uieIt-Pn09q9Xz-Hp1DEQ==",
+   "name": "Security Deposit Demand Kit for Tenants",
+   "tags_before": [
+    "security",
+    "deposit",
+    "tenants",
+    "demand"
+   ],
+   "tags_after": [
+    "security",
+    "checklist",
+    "deposit",
+    "tenants",
+    "demand"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "jibnyt",
+   "product_id": "mx6XSGrElB5b-NLSHfEryg==",
+   "name": "Mechanics Lien Filing Kit for Contractors",
+   "tags_before": [
+    "mechanics",
+    "contractors",
+    "lien",
+    "filing"
+   ],
+   "tags_after": [
+    "checklist",
+    "mechanics",
+    "contractors",
+    "lien",
+    "filing"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "ceiwk",
+   "product_id": "F3Q5fUqOCxy3n7k6eVTWqw==",
+   "name": "Stripe Chargeback Defense Kit for Digital Sellers",
+   "tags_before": [
+    "stripe",
+    "digital sellers",
+    "chargeback",
+    "representment"
+   ],
+   "tags_after": [
+    "checklist",
+    "stripe",
+    "digital sellers",
+    "chargeback",
+    "representment"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "kaooj",
+   "product_id": "dyZ5uSfqjjN91f_1Ir0t6w==",
+   "name": "CCPA Compliance Action Kit for Small Business",
+   "tags_before": [
+    "action",
+    "business",
+    "compliance",
+    "ccpa"
+   ],
+   "tags_after": [
+    "action",
+    "business",
+    "guide",
+    "compliance",
+    "ccpa"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "dyjavs",
+   "product_id": "f542PZ92SUPOjV9F5GJh-Q==",
+   "name": "Diminished Value Claim Kit",
+   "tags_before": [
+    "auto",
+    "insurance claim",
+    "car accident",
+    "diminished value"
+   ],
+   "tags_after": [
+    "excel template",
+    "auto",
+    "insurance claim",
+    "car accident",
+    "diminished value"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "edgiq",
+   "product_id": "A1LlQxtJJkdWbhrWG8tyww==",
+   "name": "UK Deposit Recovery Action Pack",
+   "tags_before": [
+    "landlord",
+    "tenants",
+    "deposit protection",
+    "uk deposit"
+   ],
+   "tags_after": [
+    "landlord",
+    "tenants",
+    "excel template",
+    "deposit protection",
+    "uk deposit"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "nmasnb",
+   "product_id": "FbwR2Vq8XY2ZjbZ-JmQHrg==",
+   "name": "Section 8 Notice Validity System (England)",
+   "tags_before": [
+    "section 8",
+    "housing association",
+    "notice validity",
+    "uk landlords"
+   ],
+   "tags_after": [
+    "checklist",
+    "section 8",
+    "housing association",
+    "notice validity",
+    "uk landlords"
+   ],
+   "result": "PASS"
+  },
+  {
+   "slug": "jvuelq",
+   "product_id": "_H7FbvlTPITBmT0V6lyPeg==",
+   "name": "Mindfulness Journal for Stress Relief",
+   "tags_before": [
+    "mindfulness",
+    "stress relief",
+    "journal",
+    "journaling"
+   ],
+   "tags_after": [
+    "mindfulness",
+    "guide",
+    "stress relief",
+    "journal",
+    "journaling"
+   ],
+   "result": "PASS"
+  }
+ ]
+}
