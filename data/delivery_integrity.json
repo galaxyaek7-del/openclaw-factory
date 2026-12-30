@@ -9,6 +9,52 @@
   },
   "results": [
     {
+      "short_id": "ship-voyage-charter-tce-model",
+      "meta_http": 200,
+      "title": "Ship Voyage Charter TCE & Breakeven Model",
+      "price_cents": 9900,
+      "published": true,
+      "url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
+      "sales_count": 0,
+      "file_count": 1,
+      "files": [
+        {
+          "declared_bytes": 13768,
+          "declared_type": "zip",
+          "name": null,
+          "fetch_http": 200,
+          "actual_bytes": 13768,
+          "sha256": "70e071fdb1c24967cbbbfe3000ce326f189185f2c96d2013e0c521c9456bcfc4",
+          "size_matches_declared": true,
+          "magic": "504b0304",
+          "type": "zip",
+          "entries": [
+            {
+              "name": "ship-voyage-charter-tce-model/README.txt",
+              "bytes": 593,
+              "readable": true
+            },
+            {
+              "name": "ship-voyage-charter-tce-model/ship-voyage-charter-tce-model.xlsx",
+              "bytes": 7204,
+              "readable": true
+            },
+            {
+              "name": "ship-voyage-charter-tce-model/ship-voyage-charter-tce-model_guide.pdf",
+              "bytes": 9447,
+              "readable": true
+            }
+          ],
+          "entry_count": 3,
+          "uncompressed_bytes": 17244,
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS",
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "nxKM_hSRaUdPjf2cYmicqw=="
+    },
+    {
       "short_id": "prfbht",
       "meta_http": 200,
       "title": "Customs Duty Drawback & Landed Cost Recovery Model",
@@ -51,7 +97,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "aKjKXfAzaxFMnE8EVKUfKA=="
     },
     {
       "short_id": "bnpkuw",
@@ -96,7 +143,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "LTAoeKRjTrPLk-q3Fa7nQA=="
     },
     {
       "short_id": "fdfhow",
@@ -141,7 +189,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "d4-ZPdogzjlDXaNF-0vQTg=="
     },
     {
       "short_id": "ejnlji",
@@ -186,7 +235,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "AIuMFM9fnhXTnJM01f7GvA=="
     },
     {
       "short_id": "erjbxm",
@@ -231,7 +281,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "TDXO30WB4fb5loZ9eQGpQA=="
     },
     {
       "short_id": "ukznrw",
@@ -276,7 +327,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "oI-S-kDLSPmQJOr7Gj52Mw=="
     },
     {
       "short_id": "yzyni",
@@ -321,7 +373,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "C02gYMrfCm5Kr-MeH3M7jA=="
     },
     {
       "short_id": "slvtcv",
@@ -366,7 +419,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "zKP9wypG47e2Ogmw23rm9w=="
     },
     {
       "short_id": "gelpvf",
@@ -411,7 +465,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "qyTL4nKaEGnYqSHugD2DjA=="
     },
     {
       "short_id": "dkkkcq",
@@ -456,7 +511,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "sKlMUhBQMh85z904QLn9sQ=="
     },
     {
       "short_id": "arquvu",
@@ -501,7 +557,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "8C8CRX-cKATJm4gijmgyAQ=="
     },
     {
       "short_id": "ynwlgf",
@@ -546,7 +603,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "_8SDjm7RsdYva36DXyibpw=="
     },
     {
       "short_id": "yvvxcg",
@@ -591,7 +649,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "7DcEs3WYHEZhgvZmSu82zg=="
     },
     {
       "short_id": "dmgddj",
@@ -636,7 +695,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "8AjbOQR3MXGFuc506PpRRQ=="
     },
     {
       "short_id": "jifzsa",
@@ -681,7 +741,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "aJhbuzYYgDTcyFrDrFuXZA=="
     },
     {
       "short_id": "vcwgnv",
@@ -726,7 +787,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "WwJC9C0KS5l9cNWNqobu1A=="
     },
     {
       "short_id": "trhrw",
@@ -771,7 +833,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "NTJ6ikCi-Kt8uxo_LPm8NA=="
     },
     {
       "short_id": "ygpjjr",
@@ -816,7 +879,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "s1BXTxDoqDgDLVBLd4YBdA=="
     },
     {
       "short_id": "gunwie",
@@ -861,7 +925,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "mFGnPpMAblLNJFPsICBfxA=="
     },
     {
       "short_id": "hpnrjs",
@@ -906,12 +971,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "kSjV_XOWrQ5Sybl1NQEf7A=="
     },
     {
       "short_id": "mmpoh",
       "meta_http": 200,
-      "title": "European Accessibility Act Penalty Exposure Checker (11 EU Countries)",
+      "title": "EU Accessibility Act Penalty Exposure Checker (11 Countries)",
       "price_cents": 1900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/mmpoh",
@@ -951,12 +1017,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "N7eHUPjcqOwN2O3UcL80cw=="
     },
     {
       "short_id": "joytjk",
       "meta_http": 200,
-      "title": "Digital Course Launch Break-Even Model (Pessimistic, Base, Optimistic)",
+      "title": "Digital Course Launch Break-Even Model (3 Scenarios)",
       "price_cents": 2900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/joytjk",
@@ -996,7 +1063,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "v3k2GBK351pOpEKfuJ_qSw=="
     },
     {
       "short_id": "yzmmz",
@@ -1041,7 +1109,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "DzFb6-McvT_0vyUgwApD8A=="
     },
     {
       "short_id": "zzudjn",
@@ -1086,12 +1155,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "VTSGPxu8ih-e8XYrPyl97Q=="
     },
     {
       "short_id": "ogypx",
       "meta_http": 200,
-      "title": "Brick-and-Mortar Store Opening Feasibility & Break-Even Model",
+      "title": "Brick-and-Mortar Opening Feasibility & Break-Even Model",
       "price_cents": 3900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/ogypx",
@@ -1131,12 +1201,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "k4fC9pxwdFbLDFVBNbHwWA=="
     },
     {
       "short_id": "rwrcw",
       "meta_http": 200,
-      "title": "Retirement Drawdown Stress Test: Sequence-of-Returns Scenarios",
+      "title": "Retirement Drawdown Stress Test: Sequence Risk",
       "price_cents": 3900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/rwrcw",
@@ -1176,12 +1247,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "C10Z6GX6T227HNi19EiF9A=="
     },
     {
       "short_id": "pgoxt",
       "meta_http": 200,
-      "title": "Equipment Lease vs Buy Model with MACRS Depreciation & Tax Shield (US)",
+      "title": "Equipment Lease vs Buy Model (MACRS, US Tax Shield)",
       "price_cents": 3900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/pgoxt",
@@ -1221,12 +1293,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "a73yg1D_lYvLTbLnNfqPMA=="
     },
     {
       "short_id": "atynt",
       "meta_http": 200,
-      "title": "Agency Utilization & Capacity Planner (Billable Hours, Bench Cost, Hiring Trigger)",
+      "title": "Agency Utilization & Capacity Planner (Billable Hours)",
       "price_cents": 3900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/atynt",
@@ -1266,12 +1339,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "mHmzqPL-dpRO1DeOKX2Usg=="
     },
     {
       "short_id": "duzghq",
       "meta_http": 200,
-      "title": "Small Business Valuation & Offer Price Model (SDE, DCF, Assets)",
+      "title": "Small Business Valuation Model (SDE, DCF, Assets)",
       "price_cents": 4900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/duzghq",
@@ -1311,7 +1385,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "EY005HMHYVRKNTNobJE6nA=="
     },
     {
       "short_id": "ryzoro",
@@ -1356,7 +1431,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "SB6uFVyyMlDxQ48J0VjElQ=="
     },
     {
       "short_id": "ytaqjk",
@@ -1401,7 +1477,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "rGawgyq6wdy3gVyJtYIt0A=="
     },
     {
       "short_id": "khqbui",
@@ -1446,12 +1523,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "a_83LYQwi12HMW7O8uiisg=="
     },
     {
       "short_id": "zhgrkk",
       "meta_http": 200,
-      "title": "Roommate & Shared House Bill Splitter (Equal, Income or Room Size)",
+      "title": "Roommate & Shared House Bill Splitter (3 Methods)",
       "price_cents": 700,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/zhgrkk",
@@ -1491,12 +1569,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "Gd1kA2f2SHxSJTMfoFTEMw=="
     },
     {
       "short_id": "kftdyp",
       "meta_http": 200,
-      "title": "Restaurant Menu Engineering Worksheet (Stars, Plowhorses, Puzzles, Dogs)",
+      "title": "Restaurant Menu Engineering Worksheet: Stars, Puzzles, Dogs",
       "price_cents": 1900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/kftdyp",
@@ -1536,12 +1615,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "Hv3bUT3g3eIlpN3gaZs1DA=="
     },
     {
       "short_id": "xiimbr",
       "meta_http": 200,
-      "title": "Freelance Project Profitability & Effective Hourly Rate Tracker",
+      "title": "Freelance Project Profitability & Hourly Rate Tracker",
       "price_cents": 1200,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/xiimbr",
@@ -1581,7 +1661,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "lcQ9eEXpJLX09C_3n76ZBQ=="
     },
     {
       "short_id": "qhmtd",
@@ -1626,7 +1707,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "54huoJb9O_0cNw082vIZpg=="
     },
     {
       "short_id": "jorsyy",
@@ -1671,7 +1753,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "cLKKwcQ6QCCKWcdYXBA65Q=="
     },
     {
       "short_id": "dhtppr",
@@ -1716,7 +1799,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "8XdiDpEEqLAH9Ga2tySC7g=="
     },
     {
       "short_id": "gwwpri",
@@ -1761,7 +1845,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "eJhjR5fM5Br17ppT_fYw5Q=="
     },
     {
       "short_id": "zbvxmr",
@@ -1806,7 +1891,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "sRyzz1NDSQMGNuszNIsDsw=="
     },
     {
       "short_id": "ffsehk",
@@ -1851,12 +1937,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "38WirAIvIlaJbaiYsQ9FAA=="
     },
     {
       "short_id": "swscqu",
       "meta_http": 200,
-      "title": "Caregiver Command Kit: Emergency, Medication, and Appointment Organizer",
+      "title": "Caregiver Command Kit: Emergency, Medication, Appointments",
       "price_cents": 1699,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/swscqu",
@@ -1891,7 +1978,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "5lnW5eWFdRK64-K-I8SNAw=="
     },
     {
       "short_id": "plvoxx",
@@ -1931,7 +2019,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "HnQnD3q-tg3Otr-qOhGm3A=="
     },
     {
       "short_id": "wsfwvz",
@@ -1971,7 +2060,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "caoIucb1iZO4tTSFrTv0gA=="
     },
     {
       "short_id": "fdjqyp",
@@ -2016,7 +2106,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "-wmI77eNf-3TzDfGBe1Jgg=="
     },
     {
       "short_id": "krrtdf",
@@ -2061,7 +2152,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "UDcPST0OQGjcOK87hFo5kg=="
     },
     {
       "short_id": "rlgdc",
@@ -2106,7 +2198,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "-3jJcVkCfNPUKv8h7uQyDg=="
     },
     {
       "short_id": "ucgjwf",
@@ -2151,7 +2244,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "Pe6E3FUlWedlcUMhec-2jg=="
     },
     {
       "short_id": "xmbbls",
@@ -2196,7 +2290,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "GHzrD5U78JUlmKFXMeQmfg=="
     },
     {
       "short_id": "sfcpyb",
@@ -2241,7 +2336,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "yc_cbXmlKOtJfNndSsezYA=="
     },
     {
       "short_id": "ghszog",
@@ -2286,7 +2382,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "S0eTeiZhhVFonDvm2mFb_g=="
     },
     {
       "short_id": "kidohv",
@@ -2331,7 +2428,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "gt5WvCt8cwo9khRvVDINBg=="
     },
     {
       "short_id": "bqnvfq",
@@ -2376,7 +2474,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "CL0s234DG4r2udkxHr7kLA=="
     },
     {
       "short_id": "ckwqjc",
@@ -2421,7 +2520,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "2ghb4qzdl5JhAKGeXF0akg=="
     },
     {
       "short_id": "uubnbi",
@@ -2466,7 +2566,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "P43t_52yRtWP4_s4D_Ed0g=="
     },
     {
       "short_id": "mcwusn",
@@ -2511,7 +2612,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "49bs32IwUFlq4jv-tIei1w=="
     },
     {
       "short_id": "qevzns",
@@ -2556,7 +2658,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "dvU4mMSDmnRL7TmKL_Sedg=="
     },
     {
       "short_id": "jydqg",
@@ -2601,7 +2704,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "fJ-hUH0SGHvrCtR_H5XLAA=="
     },
     {
       "short_id": "czhxhu",
@@ -2646,7 +2750,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "Hb8TH-s7cxGstm4QEEgVQQ=="
     },
     {
       "short_id": "ntbvq",
@@ -2691,7 +2796,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "sJSccVv73KZuXMHiI9yobA=="
     },
     {
       "short_id": "ydgbnh",
@@ -2736,7 +2842,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "_-vV2F76nlPPhIhCXeIyog=="
     },
     {
       "short_id": "ebuszz",
@@ -2781,7 +2888,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "lcJ2lwjpD3HR5am_3bfptA=="
     },
     {
       "short_id": "mfpqin",
@@ -2826,7 +2934,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "JyKW6Ok1C3Ha1fjAjc8G9w=="
     },
     {
       "short_id": "dliccs",
@@ -2871,7 +2980,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "1t5RKMmSW9x7m0p2rsepnQ=="
     },
     {
       "short_id": "svlky",
@@ -2987,7 +3097,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "TFeaaWXO3zySimrs2Jbjbw=="
     },
     {
       "short_id": "ieashv",
@@ -3098,7 +3209,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "-cbRBfZyJMTKpl-Xk8Oz3Q=="
     },
     {
       "short_id": "blayvb",
@@ -3203,12 +3315,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "W9FpZXpQB-fNiVCteT6Cow=="
     },
     {
       "short_id": "bfhpzl",
       "meta_http": 200,
-      "title": "Etsy Suspension: Triage + Appeal Bundle (Both Steps, 25+ Pages)",
+      "title": "Etsy Suspension: Triage & Appeal Bundle (25+ Pages)",
       "price_cents": 7900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/bfhpzl",
@@ -3263,7 +3376,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "LzOV85deBGdLgNZmvpvYGw=="
     },
     {
       "short_id": "sjrjxq",
@@ -3293,7 +3407,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "P5k2ptcnUohhKUir5Aq5hg=="
     },
     {
       "short_id": "akxaae",
@@ -3323,7 +3438,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "rMOopS7Q7LHxwaPTY462uw=="
     },
     {
       "short_id": "owtmpe",
@@ -3335,7 +3451,8 @@
       "sales_count": 0,
       "file_count": 0,
       "verdict": "PASS",
-      "reason": "free listing, no attachment"
+      "reason": "free listing, no attachment",
+      "product_id": "IW58tjt2zS14fPYrWZOuxg=="
     },
     {
       "short_id": "drtaj",
@@ -3365,7 +3482,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "AB1xLDjN-l7q7yjcmiRmIw=="
     },
     {
       "short_id": "gzbdaz",
@@ -3425,7 +3543,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "Mk8k3QvpcL5Hf6ll_8CcAg=="
     },
     {
       "short_id": "ursxh",
@@ -3485,7 +3604,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "to7fbH3OvYu68ggvK9bGGg=="
     },
     {
       "short_id": "volqjv",
@@ -3545,7 +3665,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "uUo9QfyfAyqf8-nZb9G7Og=="
     },
     {
       "short_id": "diboaf",
@@ -3610,7 +3731,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "iJOXxUlufzNyZFndUreFHA=="
     },
     {
       "short_id": "vwlmeo",
@@ -3670,7 +3792,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "2NIVAf0Nu4SE2DgAL9buYw=="
     },
     {
       "short_id": "oerot",
@@ -3730,7 +3853,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "Opfzi3JcKHx-hiwJT3tHrA=="
     },
     {
       "short_id": "xwacbo",
@@ -3790,7 +3914,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "2HC2OvtsS7gdfVF1lQQSTQ=="
     },
     {
       "short_id": "swkgd",
@@ -3850,7 +3975,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "M55I0tATHuFRNHia1tiiAg=="
     },
     {
       "short_id": "uyzuu",
@@ -3915,7 +4041,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "C4xKqsgTA37Zd-rysSqmeQ=="
     },
     {
       "short_id": "brwrta",
@@ -3980,7 +4107,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "qxjGLQkyK0CQ3WVuLc-7Kg=="
     },
     {
       "short_id": "cdfdcy",
@@ -4045,7 +4173,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "bBfEKkiaOp-HZcfQaGdIIw=="
     },
     {
       "short_id": "fydjid",
@@ -4110,12 +4239,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "3B99PVyD77qKqh0cAPcsDA=="
     },
     {
       "short_id": "mrecoe",
       "meta_http": 200,
-      "title": "DTC Returns Abuse Playbook: Fair Tiered Policy with Graduated Responses",
+      "title": "DTC Returns Abuse Playbook: Tiered Policy & Responses",
       "price_cents": 5900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/mrecoe",
@@ -4175,12 +4305,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "MzZhoK8Uu-GEYHChAXcvdA=="
     },
     {
       "short_id": "odqlk",
       "meta_http": 200,
-      "title": "Landlord Rent Ledger: Court-Ready Records for Self-Managing Owners",
+      "title": "Landlord Rent Ledger: Court-Ready Records for Owners",
       "price_cents": 4900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/odqlk",
@@ -4235,7 +4366,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "hQgyFvb26l7vadCGhTHF9Q=="
     },
     {
       "short_id": "uqmqnu",
@@ -4305,7 +4437,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "68zZcBRo9nevkZGYP5lTDg=="
     },
     {
       "short_id": "ziiur",
@@ -4370,7 +4503,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "NHlV8fguLAZLwpkRi5KyIA=="
     },
     {
       "short_id": "eiztlg",
@@ -4440,7 +4574,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "K5oIlu_UgDH0k1NXKP4fHw=="
     },
     {
       "short_id": "qezxe",
@@ -4500,7 +4635,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "F0aW62vvcQcU8CzRDhiFIQ=="
     },
     {
       "short_id": "uucxer",
@@ -4560,7 +4696,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "h9G-1Ec29FPRtsDc-k04XA=="
     },
     {
       "short_id": "xouyjy",
@@ -4620,7 +4757,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "2ZvRp79aLQiOBEVCYwnZMQ=="
     },
     {
       "short_id": "iwbcmi",
@@ -4685,7 +4823,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "KzZbStETfJeJsc-O3cQjsA=="
     },
     {
       "short_id": "tjbly",
@@ -4750,12 +4889,13 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "nwqwR1RJ8rJlZqZE-vj4pw=="
     },
     {
       "short_id": "ykwdfc",
       "meta_http": 200,
-      "title": "Vendor Onboarding & 1099-Readiness Pack for US Small Business",
+      "title": "Vendor Onboarding & 1099-Readiness Pack (US)",
       "price_cents": 4900,
       "published": true,
       "url": "https://aekraft.gumroad.com/l/ykwdfc",
@@ -4815,7 +4955,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "vQEIyRYO5PLkFV1RpzE6wA=="
     },
     {
       "short_id": "wsbqr",
@@ -4885,7 +5026,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "8uWrIqx8uhc8LMIkLEeKkA=="
     },
     {
       "short_id": "pahxdv",
@@ -4950,7 +5092,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "sjnnlSPbFj44VCYoJpXxPw=="
     },
     {
       "short_id": "vzmswo",
@@ -5015,7 +5158,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "x5Cf-OfCwDvtC-nNlFe6BQ=="
     },
     {
       "short_id": "qpuagh",
@@ -5080,7 +5224,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "q63gLiL5xvdOAPIbNhxIcw=="
     },
     {
       "short_id": "xmbxpz",
@@ -5145,7 +5290,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "iTLlmVaVTM5rbXDn7vPyjg=="
     },
     {
       "short_id": "behmhy",
@@ -5215,7 +5361,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "N9TrQZXO5NMMk8otX5g7Zg=="
     },
     {
       "short_id": "xwbbb",
@@ -5285,7 +5432,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "iL2bwAwHI8OAmxKsFeZnQw=="
     },
     {
       "short_id": "fwxmms",
@@ -5315,7 +5463,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "WP6Vb-qltKfYXQ1KAb0Tog=="
     },
     {
       "short_id": "uldlwa",
@@ -5345,7 +5494,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "y4nX4cwydsCtWdxBA6uXJw=="
     },
     {
       "short_id": "sjmbrp",
@@ -5375,7 +5525,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "M5AZWbcXPFKzvgnzcrDqCg=="
     },
     {
       "short_id": "esnpki",
@@ -5405,7 +5556,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "Ag3pKi2eN5fiGQDmJ-fLxA=="
     },
     {
       "short_id": "vunrqm",
@@ -5435,7 +5587,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "D4JC45lly7EjsY-CO5FKyQ=="
     },
     {
       "short_id": "yiqba",
@@ -5465,7 +5618,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "0uieIt-Pn09q9Xz-Hp1DEQ=="
     },
     {
       "short_id": "jibnyt",
@@ -5495,7 +5649,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "mx6XSGrElB5b-NLSHfEryg=="
     },
     {
       "short_id": "ceiwk",
@@ -5525,7 +5680,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "F3Q5fUqOCxy3n7k6eVTWqw=="
     },
     {
       "short_id": "fgruzn",
@@ -5580,7 +5736,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "mvuoJTNLfsWsm0NF-CrZHw=="
     },
     {
       "short_id": "kaooj",
@@ -5610,7 +5767,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "dyZ5uSfqjjN91f_1Ir0t6w=="
     },
     {
       "short_id": "yhnyn",
@@ -5640,7 +5798,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "f3MRQnVlf3F2w_7n5LfBhw=="
     },
     {
       "short_id": "roxdbe",
@@ -5670,7 +5829,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "lac1TzWQPrNs1vdysJA0dA=="
     },
     {
       "short_id": "zjwpx",
@@ -5700,7 +5860,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "T8OiOrVH1ficDv1bN3ksfg=="
     },
     {
       "short_id": "eiebdt",
@@ -5730,7 +5891,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "LInf08ypx6myskvOgd8ryQ=="
     },
     {
       "short_id": "ldrdm",
@@ -5760,7 +5922,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "tHvtBhoJC0KJMPhQippBBA=="
     },
     {
       "short_id": "vyitxf",
@@ -5790,7 +5953,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "jIkPBKpLVF7Hk7_DCgMxcA=="
     },
     {
       "short_id": "bfdgx",
@@ -5820,7 +5984,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "GVqbXZ0k0Vfn7fhm2AEQXA=="
     },
     {
       "short_id": "hasjmp",
@@ -5860,7 +6025,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "ZFXJttaaGoJvEE10JOXbWg=="
     },
     {
       "short_id": "wteork",
@@ -5890,7 +6056,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "ylqF8rzW698iKeOuKFWQkw=="
     },
     {
       "short_id": "ciowwm",
@@ -5930,7 +6097,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "8Vlc3zY6AkxU4DCe7IRVDA=="
     },
     {
       "short_id": "palmdr",
@@ -5960,7 +6128,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "nLl2DJc7VcPu0aeD_CnHAA=="
     },
     {
       "short_id": "dyjavs",
@@ -6000,7 +6169,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "f542PZ92SUPOjV9F5GJh-Q=="
     },
     {
       "short_id": "gfsvu",
@@ -6030,7 +6200,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "8JM3qFgUuQznesYdiQFNXw=="
     },
     {
       "short_id": "pyzqa",
@@ -6060,7 +6231,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "J6ir7vCGTHsS-J4E_a_Lqg=="
     },
     {
       "short_id": "ppsluq",
@@ -6090,7 +6262,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "iPqoAaWMnZCWf8AvYusjxw=="
     },
     {
       "short_id": "vkqogv",
@@ -6130,7 +6303,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "KMNGNgO5gS85H_JppnygIg=="
     },
     {
       "short_id": "ekhza",
@@ -6160,7 +6334,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "OiBdFFTaLaZdDX52HxwezQ=="
     },
     {
       "short_id": "dvfvm",
@@ -6190,7 +6365,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "T41QMtEfZcuDKa7tGtnvgw=="
     },
     {
       "short_id": "adyvd",
@@ -6220,7 +6396,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "srd6CIjZc381be9FhiyHeA=="
     },
     {
       "short_id": "fetmu",
@@ -6260,7 +6437,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "VPYaNkAdv7Yocko-lIJsZQ=="
     },
     {
       "short_id": "edgiq",
@@ -6305,7 +6483,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "A1LlQxtJJkdWbhrWG8tyww=="
     },
     {
       "short_id": "nmasnb",
@@ -6350,7 +6529,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "FbwR2Vq8XY2ZjbZ-JmQHrg=="
     },
     {
       "short_id": "zfnagp",
@@ -6380,7 +6560,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "66fo53TSmA6Lu5cycxuHxQ=="
     },
     {
       "short_id": "fccqk",
@@ -6410,7 +6591,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "8gFbi-vE0ceqFacn3i3eMA=="
     },
     {
       "short_id": "jlxmez",
@@ -6460,7 +6642,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "yrSExa-YQe4fjWuIKV4vmQ=="
     },
     {
       "short_id": "uwyfje",
@@ -6490,7 +6673,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "_wJUrEKIuR0Y6cOj9Zqyqg=="
     },
     {
       "short_id": "fwrjot",
@@ -6520,7 +6704,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "YW18CUcSrghFoNioG8hFGA=="
     },
     {
       "short_id": "engiwk",
@@ -6550,7 +6735,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "tGGL1mqB2bp7uZ6k2THgwA=="
     },
     {
       "short_id": "tmhlb",
@@ -6580,7 +6766,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "AnZqjZBFNvMdpV0bto7jDw=="
     },
     {
       "short_id": "dxfwlu",
@@ -6606,7 +6793,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "20tVUV_UF9NOUf6aJ-GDRA=="
     },
     {
       "short_id": "jvuelq",
@@ -6636,7 +6824,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "_H7FbvlTPITBmT0V6lyPeg=="
     },
     {
       "short_id": "vhofn",
@@ -6666,7 +6855,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "9Zq9SGkALI0tjd7A97Pc_A=="
     },
     {
       "short_id": "lrmgml",
@@ -6696,7 +6886,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "VIKayqYEWqBV23ZMvKsdIg=="
     },
     {
       "short_id": "iaiyt",
@@ -6742,52 +6933,8 @@
         }
       ],
       "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
-    },
-    {
-      "short_id": "ship-voyage-charter-tce-model",
-      "meta_http": 200,
-      "title": "Ship Voyage Charter TCE & Breakeven Model",
-      "price_cents": 9900,
-      "published": true,
-      "url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
-      "sales_count": 0,
-      "file_count": 1,
-      "files": [
-        {
-          "declared_bytes": 13768,
-          "declared_type": "zip",
-          "name": null,
-          "fetch_http": 200,
-          "actual_bytes": 13768,
-          "sha256": "70e071fdb1c24967cbbbfe3000ce326f189185f2c96d2013e0c521c9456bcfc4",
-          "size_matches_declared": true,
-          "magic": "504b0304",
-          "type": "zip",
-          "entries": [
-            {
-              "name": "ship-voyage-charter-tce-model/README.txt",
-              "bytes": 593,
-              "readable": true
-            },
-            {
-              "name": "ship-voyage-charter-tce-model/ship-voyage-charter-tce-model.xlsx",
-              "bytes": 7204,
-              "readable": true
-            },
-            {
-              "name": "ship-voyage-charter-tce-model/ship-voyage-charter-tce-model_guide.pdf",
-              "bytes": 9447,
-              "readable": true
-            }
-          ],
-          "entry_count": 3,
-          "uncompressed_bytes": 17244,
-          "verdict": "PASS"
-        }
-      ],
-      "verdict": "PASS",
-      "reason": "every attachment fetched, hashed, parsed and size-matched"
+      "reason": "every attachment fetched, hashed, parsed and size-matched",
+      "product_id": "pzTmMb4v8cih3nbWTj5TeA=="
     }
   ]
 }

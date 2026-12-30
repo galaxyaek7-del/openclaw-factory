@@ -15,7 +15,11 @@ For every product checked, this:
 Read-only. GET only, $0. Writes only its own JSON output.
 
 Run:  python scripts/verify_delivery_integrity.py [short_id ...]
-      python scripts/verify_delivery_integrity.py --all
+      python scripts/verify_delivery_integrity.py --all   # every live Gumroad product
+
+--all resolves each product by its Gumroad product_id (which works for every
+listing) and reports the public slug as short_id. Explicit short_ids still
+work unchanged; no flags falls back to the legacy cycle81 snapshot.
 """
 
 from __future__ import annotations
@@ -178,22 +182,78 @@ def check(sid: str, token: str) -> dict:
     return row
 
 
+def _all_product_ids(token: str) -> list[tuple[str, str | None]]:
+    """(product_id, slug) for every live product, following Gumroad pagination."""
+    out, seen_ids, seen_keys = [], set(), set()
+    page_key = None
+    for _ in range(50):
+        url = API + (f"?page_key={urllib.parse.quote(page_key)}" if page_key else "")
+        st, raw = _fetch(url, {"Authorization": "Bearer " + token,
+                               "Accept": "application/json"})
+        if st != 200:
+            break
+        try:
+            data = json.loads(raw.decode("utf-8", "replace"))
+        except Exception:  # noqa: BLE001
+            break
+        items = data.get("products") or []
+        for p in items:
+            pid = p.get("id")
+            if not pid or pid in seen_ids:
+                continue
+            seen_ids.add(pid)
+            slug = (p.get("short_url") or "").rstrip("/").rsplit("/", 1)[-1] or None
+            out.append((pid, slug))
+        page_key = data.get("next_page_key")
+        if not page_key or page_key in seen_keys:
+            break
+        seen_keys.add(page_key)
+    if out:
+        return out
+    reg = ROOT / "data" / "product_registry.json"
+    try:
+        items = json.loads(reg.read_text(encoding="utf-8")).get("products", [])
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for p in items:
+        pid = (p.get("external_ids") or {}).get("gumroad")
+        if not pid:
+            continue
+        slug = (p.get("short_url") or "").rstrip("/").rsplit("/", 1)[-1] or None
+        out.append((pid, slug))
+    return out
+
+
 def main() -> int:
     token = _token()
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if not args:
-        snap = ROOT / "data" / "cycle81_delivery_audit.json"
-        if snap.exists():
-            args = [p["short_id"] for p in json.load(
-                open(snap, encoding="utf-8"))["products"]]
-        else:
-            print("no ids and no snapshot; pass short_ids explicitly")
-            return 1
-
+    argv = sys.argv[1:]
     rows = []
-    for sid in args:
-        rows.append(check(sid, token))
-        time.sleep(0.05)
+    if "--all" in argv:
+        pairs = _all_product_ids(token)
+        if not pairs:
+            print("no live products found; pass short_ids explicitly")
+            return 1
+        for pid, slug in pairs:
+            row = check(pid, token)
+            row["product_id"] = pid
+            if slug:
+                row["short_id"] = slug
+            rows.append(row)
+            time.sleep(0.05)
+    else:
+        args = [a for a in argv if not a.startswith("--")]
+        if not args:
+            snap = ROOT / "data" / "cycle81_delivery_audit.json"
+            if snap.exists():
+                args = [p["short_id"] for p in json.load(
+                    open(snap, encoding="utf-8"))["products"]]
+            else:
+                print("no ids and no snapshot; pass short_ids explicitly")
+                return 1
+        for sid in args:
+            rows.append(check(sid, token))
+            time.sleep(0.05)
 
     summary = {}
     for r in rows:
