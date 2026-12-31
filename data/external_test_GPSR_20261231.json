@@ -1,0 +1,23 @@
+{
+ "status": "sent",
+ "event_id": "430c9694a580eeca37c897625d1105f072cb196530cdf711df5ac16bafb74f06",
+ "content_hash": "1f9ea8ba47c8c7b0",
+ "acks": {
+  "relay.damus.io": "[\"OK\",\"430c9694a580eeca37c897625d1105f072cb196530cdf711df5ac16bafb74f06\",true,\"\"]",
+  "relay.primal.net": "[\"OK\",\"430c9694a580eeca37c897625d1105f072cb196530cdf711df5ac16bafb74f06\",true,\"\"]",
+  "nos.lol": "[\"AUTH\",\"dDUnGpZFVEqb88HhSBL6LL\"]",
+  "relay.nostr.band": "FAIL:TimeoutError",
+  "nostr-pub.wellorder.net": "FAIL:RuntimeError"
+ },
+ "relays_ok": 2,
+ "product": "GPSR EU Seller Action Kit",
+ "product_id": "GR-dd3b61adf3",
+ "product_slug": "fetmu",
+ "product_url": "https://aekraft.gumroad.com/l/fetmu?utm_source=nostr&utm_medium=post&utm_campaign=gpsr_20261231",
+ "free_checklist": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/gpsr-free-checklist.html",
+ "at": "2026-12-31T09:18:53Z",
+ "sales_at_posting": 0,
+ "verified_revenue_at_posting": 0,
+ "measurement_status": "NOT_MEASURED_YET",
+ "authorization": "Founder chat instruction 2026-12-31: run a real external test with one most-demand-backed product."
+}
