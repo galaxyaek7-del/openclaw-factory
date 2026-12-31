@@ -28,3 +28,17 @@ def test_probe_http_error_is_fail(monkeypatch):
     monkeypatch.setattr(sph.urllib.request, "urlopen", boom)
     r = sph.probe("https://x", "Ship Voyage Charter TCE")
     assert r["http"] == 404 and r["verdict"] == "FAIL"
+
+
+def test_gpsr_config_has_primary_and_backup():
+    cfg = sph.PRODUCTS["gpsr"]
+    assert cfg["primary"] in cfg["paths"]
+    assert cfg["backup"] in cfg["paths"]
+    assert cfg["paths"][cfg["primary"]] != cfg["paths"][cfg["backup"]]
+    assert cfg["expect"][cfg["primary"]] in ("GPSR",)
+
+
+def test_b20_default_config_keeps_offer_code_backup():
+    cfg = sph.PRODUCTS["b20"]
+    assert cfg["paths"][cfg["primary"]].endswith("/TCE50")
+    assert cfg["paths"][cfg["backup"]].endswith("/ship-voyage-charter-tce-model")

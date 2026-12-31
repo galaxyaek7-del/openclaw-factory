@@ -1,0 +1,48 @@
+{
+ "probe": "sales_path_health",
+ "product": "gpsr",
+ "read_only": true,
+ "cost_usd": 0,
+ "at": "2026-12-31T10:08:03.663171+00:00",
+ "overall": "PASS",
+ "primary": "https://aekraft.gumroad.com/l/fetmu?utm_source=nostr&utm_medium=post&utm_campaign=gpsr_20261231",
+ "backup": "https://aekraft.gumroad.com/l/fetmu",
+ "backup_ready": true,
+ "results": [
+  {
+   "url": "https://aekraft.gumroad.com/l/fetmu?utm_source=nostr&utm_medium=post&utm_campaign=gpsr_20261231",
+   "http": 200,
+   "expected_text": "GPSR",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://aekraft.gumroad.com/l/fetmu",
+   "http": 200,
+   "expected_text": "GPSR",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/gpsr-free-checklist.html",
+   "http": 200,
+   "expected_text": "GPSR",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/gpsr-landing.html",
+   "http": 200,
+   "expected_text": "GPSR EU Seller Action Kit",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://telegra.ph/GPSR-EU-Seller-Action-Kit-Non-EU-Seller-Compliance-Guide-2026-10-02",
+   "http": 200,
+   "expected_text": "GPSR",
+   "text_found": true,
+   "verdict": "PASS"
+  }
+ ]
+}

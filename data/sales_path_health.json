@@ -1,8 +1,9 @@
 {
  "probe": "sales_path_health",
+ "product": "b20",
  "read_only": true,
  "cost_usd": 0,
- "at": "2026-12-31T09:09:59.558042+00:00",
+ "at": "2026-12-31T10:08:05.535371+00:00",
  "overall": "PASS",
  "primary": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model/TCE50",
  "backup": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
