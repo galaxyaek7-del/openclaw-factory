@@ -186,16 +186,26 @@ def _all_product_ids(token: str) -> list[tuple[str, str | None]]:
     """(product_id, slug) for every live product, following Gumroad pagination."""
     out, seen_ids, seen_keys = [], set(), set()
     page_key = None
+    pages = 0
     for _ in range(50):
         url = API + (f"?page_key={urllib.parse.quote(page_key)}" if page_key else "")
         st, raw = _fetch(url, {"Authorization": "Bearer " + token,
                                "Accept": "application/json"})
         if st != 200:
+            if pages:
+                raise RuntimeError(
+                    f"Gumroad product pagination failed at HTTP {st} after {pages} page(s) "
+                    f"and {len(out)} product(s); refusing a partial --all inventory")
             break
         try:
             data = json.loads(raw.decode("utf-8", "replace"))
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            if pages:
+                raise RuntimeError(
+                    f"Gumroad product pagination returned unparseable JSON after {pages} "
+                    f"page(s): {type(e).__name__}") from e
             break
+        pages += 1
         items = data.get("products") or []
         for p in items:
             pid = p.get("id")
@@ -206,10 +216,17 @@ def _all_product_ids(token: str) -> list[tuple[str, str | None]]:
             out.append((pid, slug))
         page_key = data.get("next_page_key")
         if not page_key or page_key in seen_keys:
+            page_key = None
             break
         seen_keys.add(page_key)
+    else:
+        raise RuntimeError("Gumroad product pagination exceeded 50 pages; refusing partial --all inventory")
+    if page_key:
+        raise RuntimeError("Gumroad product pagination ended with an unresolved page key")
     if out:
         return out
+    if pages:
+        raise RuntimeError("Gumroad returned pages but no product ids; refusing empty --all inventory")
     reg = ROOT / "data" / "product_registry.json"
     try:
         items = json.loads(reg.read_text(encoding="utf-8")).get("products", [])
@@ -220,7 +237,8 @@ def _all_product_ids(token: str) -> list[tuple[str, str | None]]:
         pid = (p.get("external_ids") or {}).get("gumroad")
         if not pid:
             continue
-        slug = (p.get("short_url") or "").rstrip("/").rsplit("/", 1)[-1] or None
+        slug = ((p.get("short_url") or p.get("url") or "").rstrip("/")
+                .rsplit("/", 1)[-1] or None)
         out.append((pid, slug))
     return out
 
