@@ -19,5 +19,13 @@
  "sales_at_posting": 0,
  "verified_revenue_at_posting": 0,
  "measurement_status": "NOT_MEASURED_YET",
- "authorization": "Founder chat instruction 2026-12-31: run a real external test with one most-demand-backed product."
+ "authorization": "Founder chat instruction 2026-12-31: run a real external test with one most-demand-backed product.",
+ "measured_after": {
+  "at": "2026-12-31T10:05:47.094683+00:00",
+  "sales_count": 0,
+  "sales_usd_cents": 0,
+  "source": "Gumroad GET /v2/products (read-only)",
+  "page_views": "NOT_MEASURED",
+  "note": "0 sale at first post-test check; no fake traffic metric"
+ }
 }
