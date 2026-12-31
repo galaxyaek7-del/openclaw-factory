@@ -55,7 +55,7 @@
   "customer_site/etsy-suspension-appeal-kit.html": "72093e95a68e5cf8623d9e1d0b32ddd610c495e0",
   "customer_site/eu-ai-act-compliance-toolkit.html": "b6d9d6ab917064bc94151201bdaf390cd4e362f0",
   "customer_site/free-guides.html": "f8f9c221969e2ab1faa53bab112c1018db4d112f",
-  "customer_site/gpsr-free-checklist.html": "6c27871b05cd03da82be0db31bef29bb26e8d84e",
+  "customer_site/gpsr-free-checklist.html": "5eb6e0cf5fc245acdd62b3b445c9600d13b92730",
   "customer_site/gpsr-landing.html": "9a1090d1c8a2f0a7ed3a76e059bfd37c92f123bb",
   "customer_site/guide-adobe-affiliate.html": "e349443645fbd8b1083aeb316396fff499bba3f8",
   "customer_site/guide-amazon-associates-affiliate.html": "f6875c808d4eacdeb0520531833c6accdefdcf30",
@@ -89,13 +89,13 @@
   "customer_site/index.html": "ab98ab5e3c081949c62bc151329891c3dea5121b",
   "customer_site/interest.html": "20d442fa89559ad4147975b1677d3912d4e31a7f",
   "customer_site/offer-eu-ai-act-toolkit.html": "aa26b751ae2e16eab784cf12ef8cbe34096f2209",
-  "customer_site/products.html": "fb638c03019e91cf24d81c8d0b38ee9563c0d5fd",
+  "customer_site/products.html": "bf4ed5273e0b2fdc9ba56f0a1471fac71d238fe3",
   "customer_site/recommended.html": "d5c43381845b1644ca39afc6a4db6dd15dea2126",
   "customer_site/service-eu-deadline-briefing.html": "eaedeff58a443d32c6fa240f652e1b965f8a9f09",
   "customer_site/service-kdp-typesetting.html": "3040798e92f7061647dfa213f12f6b5d17e18f13",
   "customer_site/service-spreadsheet-cleanup-pilot.html": "25225575cd5db781aae68212d8b159b5a03c021b",
   "customer_site/service-verified-lead-lists.html": "75300f713ea3d8fc6a2e76d6232175b1ee9e2769",
-  "customer_site/solutions.html": "ddbe4f91b9c824180c879184b3c94a5b24d64f03",
+  "customer_site/solutions.html": "1ec4f2a0a4a23561fdcadf117387404687a7831c",
   "customer_site/tce-calculator.html": "7236a25c53cb43ec0923d75a4f005d05cc49a0c1",
   "customer_site/tool-13-week-cash-flow-forecast.html": "47744c60ed135856c1de883404c7f1b9b7b00ba3",
   "customer_site/tool-agency-utilization-capacity-planner.html": "d13a6dde69bd6ef4b804a1feceeb32e56585abe6",
@@ -145,7 +145,7 @@
   "customer_site/trial.html": "8cbc0f8cc0f83df48473395d7316ca3c2863b014",
   "customer_site/turo-guest-dispute-toolkit.html": "bf6d50e177d1fd081165a1f9ec6ece046cc0cb71",
   "public_site/market-validation.html": "16abb6635e016ae878e66832181274387af2e1be",
-  "sitemap.xml": "1611e5e5ff3281cd34bee469b3316c299b40f22b"
+  "sitemap.xml": "794a6db5294ede5f1ec175b7e13387624759d73f"
  },
  "last_day": "2026-12-31"
 }
