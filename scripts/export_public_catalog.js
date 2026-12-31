@@ -15,10 +15,12 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const catalog = require(path.join(ROOT, 'lib', 'public_catalog.js'));
 
-const limit = Number(process.argv[2] || 120);
+const requested = Number(process.argv[2] || 0);
 const target = process.argv[3] ? path.resolve(process.argv[3]) : path.join(ROOT, 'customer_site', 'catalog.json');
 const SITE_COVERS = path.join(ROOT, 'customer_site', 'assets', 'covers');
-const data = catalog.catalog({ root: ROOT, limit, featuredOnly: false, all: true });
+// No limit argument means the full published catalog (static storefront must
+// not silently omit products past 120). An explicit limit still works.
+const data = catalog.catalog({ root: ROOT, limit: requested || 120, featuredOnly: false, all: requested <= 0 });
 
 for (const product of data.products) {
   if (!product.cover_url) continue;
