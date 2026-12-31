@@ -1,0 +1,54 @@
+{
+ "probe": "sales_path_health",
+ "read_only": true,
+ "cost_usd": 0,
+ "at": "2026-12-31T09:09:59.558042+00:00",
+ "overall": "PASS",
+ "primary": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model/TCE50",
+ "backup": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
+ "backup_ready": true,
+ "results": [
+  {
+   "url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model/TCE50",
+   "http": 200,
+   "expected_text": "Ship Voyage Charter TCE",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://aekraft.gumroad.com/l/ship-voyage-charter-tce-model",
+   "http": 200,
+   "expected_text": "Ship Voyage Charter TCE",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/b20-006.html",
+   "http": 200,
+   "expected_text": "Ship Voyage Charter TCE",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/tce-calculator.html",
+   "http": 200,
+   "expected_text": "Voyage Charter TCE",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/blog-voyage-charter-tce-breakeven-example.html",
+   "http": 200,
+   "expected_text": "Voyage Charter TCE",
+   "text_found": true,
+   "verdict": "PASS"
+  },
+  {
+   "url": "https://telegra.ph/Voyage-Charter-TCE-and-Breakeven-Freight-A-Worked-Example-12-24",
+   "http": 200,
+   "expected_text": "Voyage Charter",
+   "text_found": true,
+   "verdict": "PASS"
+  }
+ ]
+}
