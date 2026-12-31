@@ -7,5 +7,14 @@
   "product": "GPSR EU Seller Action Kit (free-checklist funnel)",
   "utm_source": "telegraph",
   "angle": "takedown recovery (vs 2026-10-02 general compliance)",
-  "cta_destination": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/gpsr-landing.html?utm_source=telegraph&utm_medium=article&utm_campaign=s3_exec_06&utm_content=gpsr_takedown_recovery"
+  "cta_destination": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/gpsr-landing.html?utm_source=telegraph&utm_medium=article&utm_campaign=s3_exec_06&utm_content=gpsr_takedown_recovery",
+  "corrections": [
+    {
+      "at": "2026-10-09T13:07:16.837376+00:00",
+      "what": "opening paragraph: removed untraced January-2025/thousands figures, replaced with kit-verbatim marketplace-enforcement wording",
+      "method": "editPage, same URL/title/CTA"
+    }
+  ],
+  "updated_at": "2026-12-31T11:49:01.757290+00:00",
+  "kit_cta_added": "https://aekraft.gumroad.com/l/fetmu?utm_source=telegraph&utm_medium=article&utm_campaign=s3_exec_06&utm_content=gpsr_takedown_recovery_kit"
 }
