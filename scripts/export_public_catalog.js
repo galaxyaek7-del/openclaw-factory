@@ -18,7 +18,7 @@ const catalog = require(path.join(ROOT, 'lib', 'public_catalog.js'));
 const limit = Number(process.argv[2] || 120);
 const target = process.argv[3] ? path.resolve(process.argv[3]) : path.join(ROOT, 'customer_site', 'catalog.json');
 const SITE_COVERS = path.join(ROOT, 'customer_site', 'assets', 'covers');
-const data = catalog.catalog({ root: ROOT, limit });
+const data = catalog.catalog({ root: ROOT, limit, featuredOnly: false, all: true });
 
 for (const product of data.products) {
   if (!product.cover_url) continue;

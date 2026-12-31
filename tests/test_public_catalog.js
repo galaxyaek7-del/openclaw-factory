@@ -283,3 +283,20 @@ test('every page that lists products from /api/ can still render them on GitHub 
   assert.ok(checked.includes('index.html'), 'the homepage lists products');
   assert.ok(checked.includes('products.html'), 'the catalog page lists products');
 });
+
+
+test('static export can include every published product past the API 120 cap', () => {
+  const products = Array.from({ length: 121 }, (_, i) => ({
+    internal_id: 'B20-' + String(i + 1).padStart(3, '0'),
+    title: 'Product ' + (i + 1),
+    price_cents: 1000,
+    published: true,
+    url: 'https://aekraft.gumroad.com/l/p' + (i + 1),
+  }));
+  const d = catalog.catalog({
+    root: factory({ 'data/product_registry.json': { products } }),
+    limit: 120, featuredOnly: false, all: true,
+  });
+  assert.equal(d.counts.published_total, 121);
+  assert.equal(d.counts.returned, 121);
+});
