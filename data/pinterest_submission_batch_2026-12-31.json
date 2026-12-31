@@ -1,0 +1,252 @@
+{
+ "generated_at": "2026-12-31T07:13:10+00:00",
+ "source": "data/pinterest_queue.json (READY rows) + live HEAD on each image",
+ "executor": "Claude session with claude.ai connector Metricool_Social_Media_Management; tool createScheduledPostForReview only (createScheduledPost and updateScheduledPost are DENY)",
+ "rule": "per-item founder approval (data/gates.lock.json per_item_publish_approval=true); nothing here has been submitted",
+ "count": 10,
+ "window": {
+  "first": "2026-12-31T10:00:00",
+  "last": "2027-01-09T10:00:00"
+ },
+ "queue_ready": 99,
+ "skipped_past_slot": 0,
+ "skipped_image_unverified": 0,
+ "record_after_submit": "After Metricool confirms creation, run: python scripts/record_pinterest_attempt.py --batch C:/openclaw-dasgboard/data/pinterest_submission_batch_2026-12-31.json --n <N> --post-id <id> --response '<reply>' --verified-by '<how you read it back>'",
+ "warnings": [
+  "Dates are fixed wall-clock Europe/Paris times. If a slot has passed by the time the batch runs, rebuild the batch instead of forcing the old date.",
+  "Every payload carries autoPublish=true: approving it in Metricool publishes it at the scheduled time without a second review.",
+  "After a batch is submitted, re-run scripts/pinterest_queue.py --once then this script: booked pins keep their day and the rest continue from the next free day."
+ ],
+ "items": [
+  {
+   "n": 1,
+   "offer_id": "B13-002",
+   "ledger_offer_id": "b13-002",
+   "title": "Grant Endgame: No-Cost Extension & Unspent Funds Kit",
+   "scheduled_local": "2026-12-31T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b13-002.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/plvoxx?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b13-002-202612&utm_content=b13-002-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "ad3182f15be318e80c552516d08d16b574092736c5c08de4432570faffcbc184",
+   "call": {
+    "blogId": "6965613",
+    "date": "2026-12-31T10:00:00+01:00",
+    "info": "{\"text\": \"Most grant budgets do not fail because the math is hard. They fail in the last 120 days, when money is spread across lines, commitments are not in the bank balance, and the no-cost-extension notice window is already close. $19, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b13-002.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2026-12-31T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Grant Endgame: No-Cost Extension & Unspent Funds Kit\", \"pinLink\": \"https://aekraft.gumroad.com/l/plvoxx?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b13-002-202612&utm_content=b13-002-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 2,
+   "offer_id": "B13-003",
+   "ledger_offer_id": "b13-003",
+   "title": "Caregiver Command Kit: Emergency, Medication, Appointments",
+   "scheduled_local": "2027-01-01T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b13-003.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/swscqu?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b13-003-202612&utm_content=b13-003-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "4e840e8d981743c2dff04b084247bc6f4c7eede5724d6d3b9a59827b48318758",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-01T10:00:00+01:00",
+    "info": "{\"text\": \"When the phone rings at 2 a.m., you do not need another app. You need the facts in one place. $16.99, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b13-003.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-01T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Caregiver Command Kit: Emergency, Medication, Appointments\", \"pinLink\": \"https://aekraft.gumroad.com/l/swscqu?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b13-003-202612&utm_content=b13-003-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 3,
+   "offer_id": "B15-004",
+   "ledger_offer_id": "b15-004",
+   "title": "Wedding Budget & Vendor Payment Planner",
+   "scheduled_local": "2027-01-02T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-004.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/kidohv?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-004-202612&utm_content=b15-004-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "67f64890e2ea0b89636692748ba64ed02774671f91193d54e4801aabff265ce3",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-02T10:00:00+01:00",
+    "info": "{\"text\": \"Split your budget across categories, record every quote and contract, track deposits and the balances still due, and see at once which category has gone over. $12, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-004.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-02T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Wedding Budget & Vendor Payment Planner\", \"pinLink\": \"https://aekraft.gumroad.com/l/kidohv?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-004-202612&utm_content=b15-004-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 4,
+   "offer_id": "B15-005",
+   "ledger_offer_id": "b15-005",
+   "title": "Home Renovation Budget & Contractor Quote Comparison",
+   "scheduled_local": "2027-01-03T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-005.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/ghszog?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-005-202612&utm_content=b15-005-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "a5e365d8b51aec777ba638911bc0107321835629c9b596b482ef24f92b921dbc",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-03T10:00:00+01:00",
+    "info": "{\"text\": \"Compare contractor quotes line by line, catch the quote that leaves items out, choose per item, and see your total with a contingency against the budget. $14, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-005.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-03T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Home Renovation Budget & Contractor Quote Comparison\", \"pinLink\": \"https://aekraft.gumroad.com/l/ghszog?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-005-202612&utm_content=b15-005-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 5,
+   "offer_id": "B15-008",
+   "ledger_offer_id": "b15-008",
+   "title": "Shift Schedule & Labor Cost Planner",
+   "scheduled_local": "2027-01-04T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-008.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/ucgjwf?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-008-202612&utm_content=b15-008-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "2e8d3ba864748ade8b55e43df1a0d48f922319b48657b745957bb31bf9808ea8",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-04T10:00:00+01:00",
+    "info": "{\"text\": \"Plan the week's shifts, see each person's hours and overtime, and check the week's labor cost as a share of forecast sales before the schedule goes out. $14, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-008.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-04T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Shift Schedule & Labor Cost Planner\", \"pinLink\": \"https://aekraft.gumroad.com/l/ucgjwf?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-008-202612&utm_content=b15-008-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 6,
+   "offer_id": "B15-009",
+   "ledger_offer_id": "b15-009",
+   "title": "Business Mileage Log & Deduction Tracker (US)",
+   "scheduled_local": "2027-01-05T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-009.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/rlgdc?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-009-202612&utm_content=b15-009-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "72ecedacc049aabc1c611de747712a3ed7108c97241072ada8227ab4061aab68",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-05T10:00:00+01:00",
+    "info": "{\"text\": \"A trip-by-trip mileage log with the date, destination, purpose and odometer readings, totals by purpose, odometer error checks, and the standard-mileage deduction at the rate you enter. $9, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-009.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-05T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Business Mileage Log & Deduction Tracker (US)\", \"pinLink\": \"https://aekraft.gumroad.com/l/rlgdc?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-009-202612&utm_content=b15-009-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 7,
+   "offer_id": "B15-010",
+   "ledger_offer_id": "b15-010",
+   "title": "Sinking Funds & Emergency Fund Planner",
+   "scheduled_local": "2027-01-06T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-010.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/krrtdf?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-010-202612&utm_content=b15-010-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "09448c88b17493a73f9880184d33188e4cc9db324f23a365e4a47413b7387fd8",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-06T10:00:00+01:00",
+    "info": "{\"text\": \"Turn the irregular bills that wreck a budget (insurance, car repairs, holidays, gifts) into a fixed monthly amount, and see when your emergency fund will be complete with what is left. $9, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b15-010.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-06T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Sinking Funds & Emergency Fund Planner\", \"pinLink\": \"https://aekraft.gumroad.com/l/krrtdf?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b15-010-202612&utm_content=b15-010-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 8,
+   "offer_id": "B16-001",
+   "ledger_offer_id": "b16-001",
+   "title": "SAFE Conversion & Dilution Calculator (Post-Money SAFEs)",
+   "scheduled_local": "2027-01-07T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b16-001.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/ffsehk?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b16-001-202612&utm_content=b16-001-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "b55b4ca3148c7a5d035f77b284ebd6e2dfd6be0f835ad2f38f4433f26c6a3bbd",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-07T10:00:00+01:00",
+    "info": "{\"text\": \"Enter your post-money SAFEs and the terms of the priced round; see how many shares each SAFE converts into, the round price per share, and who owns what afterwards. $19, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b16-001.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-07T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"SAFE Conversion & Dilution Calculator (Post-Money SAFEs)\", \"pinLink\": \"https://aekraft.gumroad.com/l/ffsehk?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b16-001-202612&utm_content=b16-001-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 9,
+   "offer_id": "B16-002",
+   "ledger_offer_id": "b16-002",
+   "title": "Solar Panel Payback & 25-Year Savings Calculator",
+   "scheduled_local": "2027-01-08T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b16-002.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/zbvxmr?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b16-002-202612&utm_content=b16-002-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "ea3406654722455219128846322c23fe301ed777f14f4d84eb4d4e96376f7608",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-08T10:00:00+01:00",
+    "info": "{\"text\": \"Net system cost, year-by-year production with panel ageing, rising electricity prices, maintenance, and the year your panels pay for themselves. $12, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b16-002.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-08T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Solar Panel Payback & 25-Year Savings Calculator\", \"pinLink\": \"https://aekraft.gumroad.com/l/zbvxmr?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b16-002-202612&utm_content=b16-002-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  },
+  {
+   "n": 10,
+   "offer_id": "B16-003",
+   "ledger_offer_id": "b16-003",
+   "title": "Rent vs Buy Home Calculator: Net Worth Year by Year",
+   "scheduled_local": "2027-01-09T10:00:00",
+   "timezone": "Europe/Paris",
+   "image_url": "https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b16-003.jpg",
+   "image_http": 200,
+   "image_type": "image/jpeg",
+   "board_id": "1106619008379856440",
+   "destination_url": "https://aekraft.gumroad.com/l/gwwpri?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b16-003-202612&utm_content=b16-003-pinterest-v1",
+   "autoPublish_in_payload": true,
+   "payload_sha256": "85ba7df21221a59ba50a288c0f10d1dc4a016f5802ee24eedcd3cdabce56130c",
+   "call": {
+    "blogId": "6965613",
+    "date": "2027-01-09T10:00:00+01:00",
+    "info": "{\"text\": \"Compare buying a home with renting and investing the difference: net worth under each choice for every year up to 30, the break-even year, and the answer for the number of years you plan to stay. $12, one-time purchase.\", \"providers\": [{\"network\": \"pinterest\"}], \"media\": [\"https://galaxyaek7-del.github.io/openclaw-factory/customer_site/assets/pins/b16-003.jpg\"], \"autoPublish\": true, \"publicationDate\": {\"dateTime\": \"2027-01-09T10:00:00\", \"timezone\": \"Europe/Paris\"}, \"pinterestData\": {\"boardId\": \"1106619008379856440\", \"pinTitle\": \"Rent vs Buy Home Calculator: Net Worth Year by Year\", \"pinLink\": \"https://aekraft.gumroad.com/l/gwwpri?utm_source=pinterest&utm_medium=social_organic&utm_campaign=gf-b16-003-202612&utm_content=b16-003-pinterest-v1\"}}",
+    "reviewers": "aekgalaxy47@gmail.com",
+    "approvalSystem": "any",
+    "notify": true
+   }
+  }
+ ]
+}
